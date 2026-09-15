@@ -23,7 +23,7 @@ ENV DATABASE_URL=postgresql://build:build@localhost:5432/build?schema=public \
     SMTP_PORT=1025 \
     SMTP_SECURE=false \
     SMTP_FROM=build@example.invalid
-RUN npm run db:generate && npm run build
+RUN mkdir -p public && npm run db:generate && npm run build
 
 FROM dependencies AS migrator
 COPY prisma ./prisma
