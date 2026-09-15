@@ -1,0 +1,520 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  SUSPENDED
+}
+
+enum MembershipRole {
+  OWNER
+  ACCOUNTANT
+  VIEWER
+}
+
+enum SessionStatus {
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+enum MfaPurpose {
+  REGISTRATION
+  LOGIN
+  SENSITIVE_ACTION
+}
+
+enum ChallengeStatus {
+  PENDING
+  APPROVED
+  CONSUMED
+  EXPIRED
+  REVOKED
+}
+
+enum ClientType {
+  INDIVIDUAL
+  BUSINESS
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PARTIALLY_PAID
+  PAID
+  OVERDUE
+  CANCELED
+}
+
+enum QuoteStatus {
+  DRAFT
+  SENT
+  APPROVED
+  REJECTED
+  EXPIRED
+  CONVERTED
+}
+
+enum InvoiceLineType {
+  SERVICE
+  MATERIAL
+  EXPENSE
+  OTHER
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  CASH
+  CARD
+  OTHER
+}
+
+enum DocumentKind {
+  LOGO
+  INVOICE_PDF
+  INVOICE_XML
+  STATEMENT
+  OTHER
+}
+
+enum StatementSource {
+  MANUAL
+  CSV_IMPORT
+}
+
+model User {
+  id             String              @id @default(uuid()) @db.Uuid
+  email          String              @unique @db.VarChar(254)
+  displayName    String              @db.VarChar(160)
+  status         UserStatus          @default(PENDING_VERIFICATION)
+  emailVerifiedAt DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  credential     Credential?
+  sessions       Session[]
+  mfaChallenges  MfaChallenge[]
+  passwordResets PasswordReset[]
+  memberships    CompanyMembership[]
+  auditEvents    AuditEvent[]
+
+  @@map("users")
+}
+
+model Credential {
+  userId            String   @id @db.Uuid
+  passwordHash      String   @db.VarChar(255)
+  passwordChangedAt DateTime @default(now())
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("credentials")
+}
+
+model Session {
+  id              String        @id @default(uuid()) @db.Uuid
+  userId          String        @db.Uuid
+  tokenHash       String        @unique @db.Char(64)
+  status          SessionStatus @default(ACTIVE)
+  expiresAt       DateTime
+  idleExpiresAt   DateTime
+  lastSeenAt      DateTime      @default(now())
+  rotatedAt       DateTime?
+  revokedAt       DateTime?
+  ipAddressHash   String?       @db.Char(64)
+  userAgent       String?       @db.VarChar(500)
+  createdAt       DateTime      @default(now())
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model MfaChallenge {
+  id             String          @id @default(uuid()) @db.Uuid
+  userId         String          @db.Uuid
+  selector       String          @unique @db.VarChar(64)
+  verifierHash   String          @db.Char(64)
+  purpose        MfaPurpose
+  status         ChallengeStatus @default(PENDING)
+  attemptCount   Int             @default(0)
+  expiresAt      DateTime
+  approvedAt     DateTime?
+  consumedAt     DateTime?
+  requestedIpHash String?        @db.Char(64)
+  createdAt      DateTime        @default(now())
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([expiresAt])
+  @@map("mfa_challenges")
+}
+
+model PasswordReset {
+  id           String          @id @default(uuid()) @db.Uuid
+  userId       String          @db.Uuid
+  selector     String          @unique @db.VarChar(64)
+  verifierHash String          @db.Char(64)
+  status       ChallengeStatus @default(PENDING)
+  expiresAt    DateTime
+  consumedAt   DateTime?
+  createdAt    DateTime        @default(now())
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@map("password_resets")
+}
+
+model Company {
+  id                  String              @id @default(uuid()) @db.Uuid
+  name                String              @db.VarChar(200)
+  taxNumber           String              @db.VarChar(16)
+  registrationNumber  String              @db.VarChar(20)
+  iban                String              @db.VarChar(34)
+  addressLine1        String              @db.VarChar(240)
+  postalCode          String              @db.VarChar(16)
+  city                String              @db.VarChar(120)
+  countryCode         String              @default("SI") @db.Char(2)
+  email               String              @db.VarChar(254)
+  phone               String?             @db.VarChar(40)
+  website             String?             @db.VarChar(300)
+  logoDocumentId      String?             @unique @db.Uuid
+  defaultCurrency     String              @default("EUR") @db.Char(3)
+  defaultPaymentDays  Int                 @default(8)
+  isVatRegistered     Boolean             @default(false)
+  legalNote           String              @default("DDV ni obračunan na podlagi 1. odstavka 94. člena ZDDV-1 (nismo zavezanci za DDV).") @db.VarChar(500)
+  invoicePlace        String?             @db.VarChar(120)
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  memberships         CompanyMembership[]
+  clients             Client[]
+  invoiceSeries       InvoiceSeries[]
+  invoices            Invoice[]
+  quoteSeries         QuoteSeries[]
+  quotes              Quote[]
+  statements          Statement[]
+  documents           Document[]          @relation("CompanyDocuments")
+  logoDocument        Document?           @relation("CompanyLogo", fields: [logoDocumentId], references: [id], onDelete: SetNull)
+  auditEvents         AuditEvent[]
+  legacyImports       LegacyImportRecord[]
+
+  @@unique([countryCode, taxNumber])
+  @@unique([countryCode, registrationNumber])
+  @@map("companies")
+}
+
+model CompanyMembership {
+  id        String         @id @default(uuid()) @db.Uuid
+  userId    String         @db.Uuid
+  companyId String         @db.Uuid
+  role      MembershipRole @default(ACCOUNTANT)
+  createdAt DateTime       @default(now())
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company   Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, companyId])
+  @@index([companyId, role])
+  @@map("company_memberships")
+}
+
+model Client {
+  id                 String      @id @default(uuid()) @db.Uuid
+  companyId          String      @db.Uuid
+  type               ClientType
+  displayName        String      @db.VarChar(200)
+  firstName          String?     @db.VarChar(100)
+  lastName           String?     @db.VarChar(100)
+  businessName       String?     @db.VarChar(200)
+  taxNumber          String?     @db.VarChar(16)
+  registrationNumber String?     @db.VarChar(20)
+  addressLine1       String?     @db.VarChar(240)
+  postalCode         String?     @db.VarChar(16)
+  city               String?     @db.VarChar(120)
+  countryCode        String      @default("SI") @db.Char(2)
+  email              String?     @db.VarChar(254)
+  phone              String?     @db.VarChar(40)
+  notes              String?     @db.Text
+  legacyId           Int?
+  archivedAt         DateTime?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+  company            Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  invoices           Invoice[]
+  quotes             Quote[]
+
+  @@unique([companyId, legacyId])
+  @@index([companyId, displayName])
+  @@index([companyId, taxNumber])
+  @@map("clients")
+}
+
+model InvoiceSeries {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  year       Int
+  prefix     String   @db.VarChar(20)
+  nextNumber Int      @default(1)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, year, prefix])
+  @@map("invoice_series")
+}
+
+model Invoice {
+  id                 String        @id @default(uuid()) @db.Uuid
+  companyId          String        @db.Uuid
+  clientId           String        @db.Uuid
+  number             String?       @db.VarChar(50)
+  sequenceNumber     Int?
+  year               Int?
+  status             InvoiceStatus @default(DRAFT)
+  place              String        @db.VarChar(120)
+  issueDate          DateTime      @db.Date
+  serviceDate        DateTime      @db.Date
+  dueDate            DateTime      @db.Date
+  workLocationName   String?       @db.VarChar(200)
+  workLocationAddress String?      @db.VarChar(300)
+  notes              String?       @db.Text
+  currency           String        @default("EUR") @db.Char(3)
+  subtotal           Decimal       @default(0) @db.Decimal(15, 2)
+  taxTotal           Decimal       @default(0) @db.Decimal(15, 2)
+  total              Decimal       @default(0) @db.Decimal(15, 2)
+  paidAmount         Decimal       @default(0) @db.Decimal(15, 2)
+  issuerSnapshot     Json
+  clientSnapshot     Json
+  issuedAt           DateTime?
+  paidAt             DateTime?
+  canceledAt         DateTime?
+  legacyId           Int?
+  legacyXml          String?       @db.Text
+  sourceQuoteId      String?       @unique @db.Uuid
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  company            Company       @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  client             Client        @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  lines              InvoiceLine[]
+  payments           Payment[]
+  documents          Document[]
+  statementEntries   StatementEntry[]
+  sourceQuote        Quote?        @relation("QuoteConversion", fields: [sourceQuoteId], references: [id], onDelete: SetNull)
+
+  @@unique([companyId, number])
+  @@unique([companyId, legacyId])
+  @@index([companyId, status, dueDate])
+  @@index([clientId, issueDate])
+  @@map("invoices")
+}
+
+model QuoteSeries {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  year       Int
+  prefix     String   @default("P") @db.VarChar(20)
+  nextNumber Int      @default(1)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, year, prefix])
+  @@map("quote_series")
+}
+
+model Quote {
+  id                  String      @id @default(uuid()) @db.Uuid
+  companyId           String      @db.Uuid
+  clientId            String      @db.Uuid
+  number              String      @db.VarChar(50)
+  sequenceNumber      Int
+  year                Int
+  status              QuoteStatus @default(DRAFT)
+  place               String      @db.VarChar(120)
+  issueDate           DateTime    @db.Date
+  validUntil          DateTime    @db.Date
+  workLocationName    String?     @db.VarChar(200)
+  workLocationAddress String?     @db.VarChar(300)
+  notes               String?     @db.Text
+  terms               String?     @db.Text
+  currency            String      @default("EUR") @db.Char(3)
+  subtotal            Decimal     @default(0) @db.Decimal(15, 2)
+  taxTotal            Decimal     @default(0) @db.Decimal(15, 2)
+  total               Decimal     @default(0) @db.Decimal(15, 2)
+  issuerSnapshot      Json
+  clientSnapshot      Json
+  sentAt              DateTime?
+  approvedAt          DateTime?
+  rejectedAt          DateTime?
+  expiredAt           DateTime?
+  convertedAt         DateTime?
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  company             Company     @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  client              Client      @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  lines               QuoteLine[]
+  convertedInvoice    Invoice?    @relation("QuoteConversion")
+
+  @@unique([companyId, number])
+  @@unique([companyId, year, sequenceNumber])
+  @@index([companyId, status, validUntil])
+  @@index([clientId, issueDate])
+  @@map("quotes")
+}
+
+model QuoteLine {
+  id          String          @id @default(uuid()) @db.Uuid
+  quoteId     String          @db.Uuid
+  sortOrder   Int
+  type        InvoiceLineType @default(SERVICE)
+  description String          @db.VarChar(500)
+  quantity    Decimal         @default(1) @db.Decimal(15, 4)
+  unit        String          @default("kos") @db.VarChar(20)
+  unitPrice   Decimal         @default(0) @db.Decimal(15, 4)
+  lineTotal   Decimal         @default(0) @db.Decimal(15, 2)
+  notes       String?         @db.Text
+  createdAt   DateTime        @default(now())
+  quote       Quote           @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+
+  @@unique([quoteId, sortOrder])
+  @@map("quote_lines")
+}
+
+model InvoiceLine {
+  id          String          @id @default(uuid()) @db.Uuid
+  invoiceId   String          @db.Uuid
+  sortOrder   Int
+  type        InvoiceLineType @default(SERVICE)
+  description String          @db.VarChar(500)
+  quantity    Decimal         @default(1) @db.Decimal(15, 4)
+  unit        String          @default("kos") @db.VarChar(20)
+  unitPrice   Decimal         @default(0) @db.Decimal(15, 4)
+  lineTotal   Decimal         @default(0) @db.Decimal(15, 2)
+  notes       String?         @db.Text
+  legacyId    Int?
+  createdAt   DateTime        @default(now())
+  invoice     Invoice         @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@unique([invoiceId, sortOrder])
+  @@unique([invoiceId, legacyId])
+  @@map("invoice_lines")
+}
+
+model Payment {
+  id          String        @id @default(uuid()) @db.Uuid
+  invoiceId   String        @db.Uuid
+  amount      Decimal       @db.Decimal(15, 2)
+  paidAt      DateTime      @db.Date
+  method      PaymentMethod @default(BANK_TRANSFER)
+  reference   String?       @db.VarChar(100)
+  notes       String?       @db.Text
+  createdAt   DateTime      @default(now())
+  invoice     Invoice       @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId, paidAt])
+  @@map("payments")
+}
+
+model Statement {
+  id          String          @id @default(uuid()) @db.Uuid
+  companyId   String          @db.Uuid
+  source      StatementSource
+  periodStart DateTime?       @db.Date
+  periodEnd   DateTime?       @db.Date
+  fileName    String?         @db.VarChar(255)
+  importedAt  DateTime        @default(now())
+  company     Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  entries     StatementEntry[]
+
+  @@index([companyId, importedAt])
+  @@map("statements")
+}
+
+model StatementEntry {
+  id            String    @id @default(uuid()) @db.Uuid
+  statementId   String    @db.Uuid
+  invoiceId     String?   @db.Uuid
+  bookedAt      DateTime  @db.Date
+  amount        Decimal   @db.Decimal(15, 2)
+  payerName     String?   @db.VarChar(200)
+  payerIban     String?   @db.VarChar(34)
+  reference     String?   @db.VarChar(100)
+  description   String?   @db.VarChar(500)
+  matchedAt     DateTime?
+  statement     Statement @relation(fields: [statementId], references: [id], onDelete: Cascade)
+  invoice       Invoice?  @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+
+  @@index([statementId, bookedAt])
+  @@index([invoiceId])
+  @@map("statement_entries")
+}
+
+model Document {
+  id          String       @id @default(uuid()) @db.Uuid
+  companyId   String       @db.Uuid
+  invoiceId   String?      @db.Uuid
+  kind        DocumentKind
+  storageKey  String       @unique @db.VarChar(500)
+  fileName    String       @db.VarChar(255)
+  mimeType    String       @db.VarChar(120)
+  byteSize    Int
+  sha256      String       @db.Char(64)
+  createdAt   DateTime     @default(now())
+  company     Company      @relation("CompanyDocuments", fields: [companyId], references: [id], onDelete: Cascade)
+  invoice     Invoice?     @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  companyLogo Company?     @relation("CompanyLogo")
+
+  @@index([companyId, kind])
+  @@index([invoiceId])
+  @@map("documents")
+}
+
+model LegacyImportRecord {
+  id          String   @id @default(uuid()) @db.Uuid
+  companyId   String   @db.Uuid
+  sourceTable String   @db.VarChar(80)
+  sourceId    String   @db.VarChar(80)
+  targetId    String   @db.Uuid
+  importedAt  DateTime @default(now())
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, sourceTable, sourceId])
+  @@map("legacy_import_records")
+}
+
+model AuditEvent {
+  id          String   @id @default(uuid()) @db.Uuid
+  companyId   String?  @db.Uuid
+  actorUserId String?  @db.Uuid
+  action      String   @db.VarChar(100)
+  entityType  String?  @db.VarChar(80)
+  entityId    String?  @db.VarChar(80)
+  metadata    Json?
+  ipHash      String?  @db.Char(64)
+  createdAt   DateTime @default(now())
+  company     Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  actor       User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@map("audit_events")
+}
+
+model AuthRateLimit {
+  id              String    @id @default(uuid()) @db.Uuid
+  keyHash         String    @db.Char(64)
+  action          String    @db.VarChar(40)
+  attemptCount    Int       @default(0)
+  windowStartedAt DateTime  @default(now())
+  blockedUntil    DateTime?
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([keyHash, action])
+  @@index([blockedUntil])
+  @@map("auth_rate_limits")
+}

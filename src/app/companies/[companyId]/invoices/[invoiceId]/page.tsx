@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Check, Download, ExternalLink, FileText, Pencil } from "lucide-react";
+import { DeleteInvoiceForm } from "@/components/delete-invoice-form";
+import { db } from "@/server/db/client";
+import { requireCompanyAccess } from "@/server/auth/session";
+import { formatDate, formatEuro, invoiceStatus } from "@/lib/format";
+import { issueInvoiceAction, markInvoicePaidAction } from "../actions";
+
+function snapshotValue(snapshot: unknown, key: string, fallback = "-") {
+  if (snapshot && typeof snapshot === "object" && !Array.isArray(snapshot)) {
+    const value = (snapshot as Record<string, unknown>)[key];
+    if (typeof value === "string" && value.trim()) return value;
+  }
+  return fallback;
+}
+
+export default async function InvoiceDetailPage({ params, searchParams }: PageProps<"/companies/[companyId]/invoices/[invoiceId]">) {
+  const { companyId, invoiceId } = await params;
+  const query = await searchParams;
+  const { role } = await requireCompanyAccess(companyId);
+  const invoice = await db.invoice.findFirst({
+    where: { id: invoiceId, companyId },
+    include: {
+      lines: { orderBy: { sortOrder: "asc" } },
+      client: { select: { displayName: true } },
+      sourceQuote: { select: { id: true, number: true } },
+    },
+  });
+  if (!invoice) notFound();
+
+  const state = invoiceStatus(invoice.status, invoice.dueDate);
+  const pdfUrl = `/api/companies/${companyId}/invoices/${invoice.id}/pdf`;
+  const editUrl = `/companies/${companyId}/invoices/${invoice.id}/edit`;
+  const issueForCompany = issueInvoiceAction.bind(null, companyId);
+  const paidForCompany = markInvoicePaidAction.bind(null, companyId);
+
+  return <>
+    <Link className="back-link" href={`/companies/${companyId}/invoices`}><ArrowLeft size={17} />Nazaj na račune</Link>
+    <section className="page-heading invoice-detail-heading">
+      <div><span className="eyebrow">Pregled računa</span><h1>{invoice.number ?? "Osnutek računa"}</h1><p>{invoice.client.displayName} · izdan {formatDate(invoice.issueDate)}</p></div>
+      <div className="heading-actions">
+        {invoice.status === "DRAFT" && role !== "VIEWER" && <Link className="secondary-button" href={editUrl}><Pencil size={16} />Uredi osnutek</Link>}
+        <a className="secondary-button" href={pdfUrl} target="_blank" rel="noreferrer"><ExternalLink size={16} />Odpri PDF</a>
+        <a className="primary-button" href={`${pdfUrl}?download=1`}><Download size={16} />Prenesi PDF</a>
+      </div>
+    </section>
+    {query.updated === "1" && <div className="form-message success page-message">Spremembe osnutka so shranjene.</div>}
+    {invoice.sourceQuote && <div className="form-message success page-message">Ta osnutek je nastal iz ponudbe <Link href={`/companies/${companyId}/quotes/${invoice.sourceQuote.id}`}>{invoice.sourceQuote.number} →</Link></div>}
+    <section className="invoice-detail-grid">
+      <article className="panel invoice-preview-card">
+        <div className="invoice-preview-top"><div><span className="eyebrow">Izdajatelj</span><h2>{snapshotValue(invoice.issuerSnapshot, "name")}</h2><p>{snapshotValue(invoice.issuerSnapshot, "addressLine1")}<br />{snapshotValue(invoice.issuerSnapshot, "postalCode", "")} {snapshotValue(invoice.issuerSnapshot, "city", "")}</p></div><span className={`status ${state.tone}`}>{state.label}</span></div>
+        <div className="invoice-party"><span>Prejemnik</span><strong>{snapshotValue(invoice.clientSnapshot, "displayName", invoice.client.displayName)}</strong><p>{snapshotValue(invoice.clientSnapshot, "addressLine1")}<br />{snapshotValue(invoice.clientSnapshot, "postalCode", "")} {snapshotValue(invoice.clientSnapshot, "city", "")}</p></div>
+        <div className="invoice-meta-row"><div><span>Kraj izdaje</span><strong>{invoice.place}</strong></div><div><span>Datum izdaje</span><strong>{formatDate(invoice.issueDate)}</strong></div><div><span>Datum storitve</span><strong>{formatDate(invoice.serviceDate)}</strong></div><div><span>Rok plačila</span><strong>{formatDate(invoice.dueDate)}</strong></div></div>
+        {(invoice.workLocationName || invoice.workLocationAddress) && <div className="invoice-work-location"><span>Objekt / lokacija dela</span><strong>{invoice.workLocationName}</strong><p>{invoice.workLocationAddress}</p></div>}
+        <div className="table-wrap"><table><thead><tr><th>Poz.</th><th>Opis</th><th>Količina</th><th>Enota</th><th>Cena</th><th>Skupaj</th></tr></thead><tbody>{invoice.lines.map((line) => <tr key={line.id}><td>{line.sortOrder}</td><td><strong>{line.description}</strong>{line.notes && <small className="invoice-line-notes">{line.notes}</small>}</td><td>{Number(line.quantity).toLocaleString("sl-SI")}</td><td>{line.unit}</td><td>{formatEuro(line.unitPrice)}</td><td><strong>{formatEuro(line.lineTotal)}</strong></td></tr>)}</tbody></table></div>
+        <div className="invoice-preview-bottom"><div>{invoice.notes && <><span>Opomba</span><p>{invoice.notes}</p></>}</div><div><span>Vmesni znesek <strong>{formatEuro(invoice.subtotal)}</strong></span><span>DDV <strong>{formatEuro(invoice.taxTotal)}</strong></span><span className="preview-total">Skupaj <strong>{formatEuro(invoice.total)}</strong></span></div></div>
+      </article>
+      <aside className="right-column">
+        <article className="panel settings-card"><h2>Dokumenti</h2><p>PDF se ustvari iz shranjenih podatkov računa.</p><div className="document-actions"><a href={pdfUrl} target="_blank" rel="noreferrer"><FileText size={18} /><span><strong>Predogled PDF</strong><small>Odpri v novem zavihku</small></span><ExternalLink size={15} /></a><a href={`${pdfUrl}?download=1`}><Download size={18} /><span><strong>Prenesi račun</strong><small>Datoteka PDF</small></span></a></div></article>
+        {role !== "VIEWER" && <article className="panel settings-card invoice-actions-card">
+          <h2>Dejanja</h2>
+          <p>Uredite stanje ali trajno izbrišite račun.</p>
+          <div className="invoice-state-actions">
+            {invoice.status === "DRAFT" ? <>
+              <Link className="secondary-button wide-button" href={editUrl}><Pencil size={16} />Uredi osnutek</Link>
+              <form action={issueForCompany}><input type="hidden" name="invoiceId" value={invoice.id} /><button className="primary-button wide-button" type="submit">Izdaj račun</button></form>
+            </> : ["ISSUED", "PARTIALLY_PAID", "OVERDUE"].includes(invoice.status) ? <form action={paidForCompany}><input type="hidden" name="invoiceId" value={invoice.id} /><button className="primary-button wide-button" type="submit"><Check size={16} />Označi plačano</button></form> : <p>Za stanje računa ni dodatnih dejanj.</p>}
+          </div>
+          <div className="danger-zone"><DeleteInvoiceForm companyId={companyId} invoiceId={invoice.id} expectedConfirmation={invoice.number ?? "OSNUTEK"} /></div>
+        </article>}
+      </aside>
+    </section>
+  </>;
+}

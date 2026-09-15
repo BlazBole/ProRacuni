@@ -1,0 +1,130 @@
+# ProRačuni
+
+Produkcijsko usmerjeno ogrodje računovodske aplikacije za manjša slovenska podjetja, ki niso zavezanci za DDV. Uporabniški vmesnik je slovenski, koda in podatkovni model pa sta poenotena v angleščini.
+
+Različica 0.4.1 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, račune ter sledljive ponudbe oziroma predračune. Ponudbe in račune je mogoče varno izbrisati s potrditvijo številke brez preskoka v številčni seriji. PDF-ji ohranjajo poznano obliko, barve in strukturo dokumentov iz stare aplikacije.
+
+## Tehnologije
+
+- Next.js 16 App Router, React 19 in TypeScript
+- PostgreSQL 17 in Prisma ORM 7
+- Tailwind CSS 4 ter lastni oblikovni sistem
+- podatkovno podprte neprozorne seje, Argon2id in e-poštna MFA zasnova
+- Docker Compose, Caddy za HTTPS in Mailpit za razvojno pošto
+
+## Hiter začetek v VS Code
+
+Potrebujete Node.js 24 LTS, Docker Desktop oziroma Docker Engine z dodatkom Compose in VS Code.
+
+1. Odprite mapo `proracuni` v VS Code.
+2. Kopirajte `.env.example` v `.env`.
+3. V `.env` zamenjajte vse vrednosti `CHANGE_ME`. Vsaka vrednost `SESSION_PEPPER`, `MFA_CODE_PEPPER` in `IP_HASH_PEPPER` mora biti drugačna. Geslo v `DATABASE_URL` mora biti enako `POSTGRES_PASSWORD` in URL-kodirano, če vsebuje posebne znake. Naključno vrednost lahko v PowerShellu ustvarite z:
+
+   ```powershell
+   node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
+   ```
+4. Zaženite PostgreSQL in razvojni poštni predal:
+
+   ```bash
+   docker compose --profile development up -d database mailpit
+   ```
+
+5. Namestite odvisnosti in pripravite bazo:
+
+   ```bash
+   npm ci
+   npm run db:generate
+   npm run db:migrate
+   ```
+
+6. Zaženite aplikacijo:
+
+   ```bash
+   npm run dev
+   ```
+
+7. Odprite `http://localhost:3000/register` in ustvarite račun računovodje. Razvojna MFA e-pošta s šestmestno kodo se prikaže v Mailpitu na `http://localhost:8025`. Prisma Studio zaženete z `npm run db:studio`.
+
+## Kaj je v tej različici že povezano
+
+- registracija računovodje in potrditev e-pošte s šestmestno kodo;
+- prijava z geslom in obvezno MFA kodo ob vsaki novi seji;
+- neprozoren `HttpOnly` sejni piškotek, zgoščen žeton in preklic seje v PostgreSQL;
+- omejevanje prijavnih poskusov, pet poskusov kode in desetminutna veljavnost;
+- nadzorna plošča računovodje z vsemi podjetji;
+- dodajanje podjetja, zasebni logotip in članstvo `OWNER`;
+- pogled podjetja z dejanskimi statistikami, strankami in računi;
+- dodajanje fizične ali pravne osebe;
+- shranjevanje osnutka računa z delom, materialom, stroški, lokacijo in opombo;
+- naknadno urejanje vseh podatkov in postavk shranjenega osnutka;
+- posamezni materiali oziroma dodatni opisi kot alineje pod pripadajočo postavko;
+- transakcijska izdaja s številčenjem `2026-1` ter ročna označitev plačila;
+- urejanje naziva, davčne in matične številke, TRR-ja, naslova, kontaktov, roka plačila, pravne opombe in logotipa;
+- pregled posameznega računa iz osnovne plošče ali seznama računov;
+- dinamični PDF v klasični Letter predlogi stare aplikacije za osnutke in izdane račune;
+- objekt pod podatki naslovnika in skupna opomba pod vsemi postavkami;
+- barvni poudarki PDF-ja, povzeti iz logotipa podjetja;
+- UPN QR z ISO-8859-2 ECI, ki se prikaže po izdaji računa;
+- odpiranje PDF-ja v novem zavihku in neposreden prenos;
+- zgodovinski posnetek podatkov izdajatelja in logotipa ob izdaji računa;
+- potrjen trajni izbris osnutka ali zadnjega izdanega računa v letu;
+- varna vrnitev števca po izbrisu zadnjega izdanega računa, brez preskočene številke;
+- ločena letna serija ponudb v obliki `P-2026-1`;
+- statusi ponudbe: osnutek, poslana, odobrena, zavrnjena, potekla in pretvorjena;
+- ustvarjanje, urejanje, pregled in PDF predračuna z rokom veljavnosti;
+- samodejna označitev poslane ponudbe kot potekle po roku;
+- enkratna pretvorba odobrene ponudbe v urejljiv osnutek računa;
+- trajna povezava med ponudbo in računom ter zapisa v revizijski sledi.
+
+## Preverjanje
+
+```bash
+npm run check
+npm run build
+```
+
+`npm run check` izvede ESLint, TypeScript in teste poslovnih pravil. Test UPN QR preveri tudi napako iz stare aplikacije: znesek se pretvori v cente in zapis vsebuje natanko 20 polj.
+
+Vzorec PDF-ja za vizualno preverjanje lahko ustvarite z `npm run pdf:sample`; shrani se v `tmp/pdfs/` in ni del produkcijskih podatkov. Vzorec ponudbe ustvarite z `npm run pdf:sample-quote`.
+
+## Zagon celotnega okolja v Dockerju
+
+```bash
+docker compose --profile development up --build -d
+```
+
+Aplikacija je lokalno na `http://localhost:3000`. Za javni strežnik nastavite pravo domeno v `APP_DOMAIN`, `APP_URL=https://vasa-domena.si`, produkcijski SMTP in nato zaženite:
+
+```bash
+docker compose --profile production up --build -d
+```
+
+DNS zapis domene mora kazati na strežnik, vrata 80 in 443 morajo biti odprta, aplikacijskih vrat 3000 pa ne izpostavljajte internetu. Caddy sam pridobi in obnavlja TLS certifikat. Za Raspberry Pi uporabite 64-bitni Raspberry Pi OS; uporabljene slike imajo `arm64` različice.
+
+## Struktura in naslednji koraki
+
+- [Arhitektura](docs/ARCHITECTURE.md)
+- [Selitev stare baze](docs/MIGRATION.md)
+- [Načrt po fazah](docs/ROADMAP.md)
+- [Varnostno opozorilo](SECURITY.md)
+- Podatkovni model: `prisma/schema.prisma`
+- Migrator: `scripts/migrate-legacy.ts`
+- UPN podatki: `src/domain/payments/upn.ts`
+
+Najbolj smiselna naslednja faza je urejanje strank, delna plačila, preklic/podvajanje računa in pošiljanje PDF-ja po e-pošti.
+
+### Drop-in nadgradnja iz različice 0.2 ali 0.3
+
+1. Razširite ZIP in vsebino mape `proracuni` prekopirajte čez obstoječo mapo. Datoteka `.env` ni vključena in ostane nespremenjena.
+2. Zaženite `docker compose --profile development up --build -d`.
+3. Preverite stanje z `docker compose --profile development ps -a`.
+
+Ta različica vsebuje novo migracijo za ponudbe. Storitev `migrate` jo ob Docker zagonu izvede samodejno in se mora zaključiti z `Exited (0)`. Obstoječi računi in podatki ostanejo ohranjeni.
+
+## Pomembne meje te faze
+
+- Geslo je mogoče ponastaviti samo s skrbniškim posegom; uporabniški tok »pozabljeno geslo« sledi v naslednji fazi.
+- Urejanje podjetij je vključeno; urejanje in arhiviranje strank sledi v naslednji fazi.
+- Račun je mogoče shraniti, izdati in v celoti označiti kot plačan; delna plačila in preklic sledijo.
+- UPN QR se izriše v PDF-ju z ECI ISO-8859-2. Pred produkcijsko uporabo ga je treba preizkusiti v več slovenskih mobilnih bankah.
+- Migrator se najprej požene na kopiji stare baze in po kontrolnem poročilu dopolni za dejansko shemo.
