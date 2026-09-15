@@ -295,6 +295,10 @@ model Invoice {
   canceledAt         DateTime?
   legacyId           Int?
   legacyXml          String?       @db.Text
+  legacyOriginalNumber String?     @db.VarChar(50)
+  legacyMetadata     Json?
+  isLegacyReadOnly   Boolean       @default(false)
+  paymentStatusKnown Boolean       @default(true)
   sourceQuoteId      String?       @unique @db.Uuid
   createdAt          DateTime      @default(now())
   updatedAt          DateTime      @updatedAt
@@ -309,6 +313,7 @@ model Invoice {
   @@unique([companyId, number])
   @@unique([companyId, legacyId])
   @@index([companyId, status, dueDate])
+  @@index([companyId, isLegacyReadOnly])
   @@index([clientId, issueDate])
   @@map("invoices")
 }

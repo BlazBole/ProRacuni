@@ -48,6 +48,7 @@ export async function GET(request: Request, { params }: RouteContext<"/api/compa
     },
   });
   if (!invoice) return new Response("Not found", { status: 404 });
+  if (invoice.isLegacyReadOnly) return new Response("PDF za arhivski račun ni na voljo.", { status: 409 });
 
   const issuerSnapshot = jsonObject(invoice.issuerSnapshot);
   const clientSnapshot = jsonObject(invoice.clientSnapshot);

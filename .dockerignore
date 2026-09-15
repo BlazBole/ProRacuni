@@ -5,6 +5,7 @@ node_modules
 .env.*
 !.env.example
 data
+legacy-data
 legacy-reference
 tmp
 npm-debug.log*

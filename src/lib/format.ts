@@ -9,7 +9,8 @@ export function formatDate(value: Date) {
   return dateFormatter.format(value);
 }
 
-export function invoiceStatus(status: string, dueDate?: Date) {
+export function invoiceStatus(status: string, dueDate?: Date, paymentStatusKnown = true) {
+  if (!paymentStatusKnown) return { label: "Plačilo ni znano", tone: "amber" };
   if (status === "ISSUED" && dueDate && dueDate < new Date()) return { label: "Zapadlo", tone: "red" };
   return ({
     DRAFT: { label: "Osnutek", tone: "violet" },

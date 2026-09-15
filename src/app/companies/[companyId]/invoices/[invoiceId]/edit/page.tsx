@@ -23,7 +23,7 @@ export default async function EditInvoicePage({ params }: EditInvoicePageProps) 
   });
 
   if (!invoice) notFound();
-  if (invoice.status !== "DRAFT" || role === "VIEWER") {
+  if (invoice.status !== "DRAFT" || invoice.isLegacyReadOnly || role === "VIEWER") {
     redirect(`/companies/${companyId}/invoices/${invoiceId}`);
   }
 

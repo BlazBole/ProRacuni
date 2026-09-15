@@ -2,7 +2,7 @@
 
 Produkcijsko usmerjeno ogrodje računovodske aplikacije za manjša slovenska podjetja, ki niso zavezanci za DDV. Uporabniški vmesnik je slovenski, koda in podatkovni model pa sta poenotena v angleščini.
 
-Različica 0.4.2 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, račune ter sledljive ponudbe oziroma predračune. Dodana je varna ločitev DEV in LOCAL LIVE okolja ter samodejno sestavljanje pravilno kodiranih PostgreSQL URL-jev.
+Različica 0.5.0 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, račune ter sledljive ponudbe oziroma predračune. Dodan je preverljiv in ponovljiv uvoz starih SQL izvozov za ProInstrukcije in Stantehniko.
 
 ## Tehnologije
 
@@ -81,6 +81,10 @@ Potrebujete Node.js 24 LTS, Docker Desktop oziroma Docker Engine z dodatkom Comp
 - samodejna označitev poslane ponudbe kot potekle po roku;
 - enkratna pretvorba odobrene ponudbe v urejljiv osnutek računa;
 - trajna povezava med ponudbo in računom ter zapisa v revizijski sledi.
+- dry-run in transakcijski uvoz starih strank, računov, postavk ter materiala iz SQL datotek;
+- arhivska zaščita uvoženih računov pred urejanjem, brisanjem, spremembo plačila in PDF-izvozom;
+- oznaka neznanega plačila za Stantehniko brez napačnega povečevanja odprtih terjatev;
+- revizijsko ohranjena poprava starega računa ID 42 iz `2024-3` v `2025-3`.
 
 ## Preverjanje
 
@@ -112,6 +116,7 @@ DNS zapis domene mora kazati na strežnik, vrata 80 in 443 morajo biti odprta, a
 - [Arhitektura](docs/ARCHITECTURE.md)
 - [DEV in LOCAL LIVE okolje](docs/LOCAL-ENVIRONMENTS.md)
 - [Selitev stare baze](docs/MIGRATION.md)
+- [Uvoz priloženih SQL izvozov](docs/LEGACY-SQL-IMPORT.md)
 - [Načrt po fazah](docs/ROADMAP.md)
 - [Varnostno opozorilo](SECURITY.md)
 - Podatkovni model: `prisma/schema.prisma`

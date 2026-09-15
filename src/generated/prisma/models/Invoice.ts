@@ -71,6 +71,9 @@ export type InvoiceMinAggregateOutputType = {
   canceledAt: Date | null
   legacyId: number | null
   legacyXml: string | null
+  legacyOriginalNumber: string | null
+  isLegacyReadOnly: boolean | null
+  paymentStatusKnown: boolean | null
   sourceQuoteId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -101,6 +104,9 @@ export type InvoiceMaxAggregateOutputType = {
   canceledAt: Date | null
   legacyId: number | null
   legacyXml: string | null
+  legacyOriginalNumber: string | null
+  isLegacyReadOnly: boolean | null
+  paymentStatusKnown: boolean | null
   sourceQuoteId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -133,6 +139,10 @@ export type InvoiceCountAggregateOutputType = {
   canceledAt: number
   legacyId: number
   legacyXml: number
+  legacyOriginalNumber: number
+  legacyMetadata: number
+  isLegacyReadOnly: number
+  paymentStatusKnown: number
   sourceQuoteId: number
   createdAt: number
   updatedAt: number
@@ -185,6 +195,9 @@ export type InvoiceMinAggregateInputType = {
   canceledAt?: true
   legacyId?: true
   legacyXml?: true
+  legacyOriginalNumber?: true
+  isLegacyReadOnly?: true
+  paymentStatusKnown?: true
   sourceQuoteId?: true
   createdAt?: true
   updatedAt?: true
@@ -215,6 +228,9 @@ export type InvoiceMaxAggregateInputType = {
   canceledAt?: true
   legacyId?: true
   legacyXml?: true
+  legacyOriginalNumber?: true
+  isLegacyReadOnly?: true
+  paymentStatusKnown?: true
   sourceQuoteId?: true
   createdAt?: true
   updatedAt?: true
@@ -247,6 +263,10 @@ export type InvoiceCountAggregateInputType = {
   canceledAt?: true
   legacyId?: true
   legacyXml?: true
+  legacyOriginalNumber?: true
+  legacyMetadata?: true
+  isLegacyReadOnly?: true
+  paymentStatusKnown?: true
   sourceQuoteId?: true
   createdAt?: true
   updatedAt?: true
@@ -366,6 +386,10 @@ export type InvoiceGroupByOutputType = {
   canceledAt: Date | null
   legacyId: number | null
   legacyXml: string | null
+  legacyOriginalNumber: string | null
+  legacyMetadata: runtime.JsonValue | null
+  isLegacyReadOnly: boolean
+  paymentStatusKnown: boolean
   sourceQuoteId: string | null
   createdAt: Date
   updatedAt: Date
@@ -421,6 +445,10 @@ export type InvoiceWhereInput = {
   canceledAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   legacyId?: Prisma.IntNullableFilter<"Invoice"> | number | null
   legacyXml?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  legacyOriginalNumber?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  legacyMetadata?: Prisma.JsonNullableFilter<"Invoice">
+  isLegacyReadOnly?: Prisma.BoolFilter<"Invoice"> | boolean
+  paymentStatusKnown?: Prisma.BoolFilter<"Invoice"> | boolean
   sourceQuoteId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
@@ -460,6 +488,10 @@ export type InvoiceOrderByWithRelationInput = {
   canceledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   legacyId?: Prisma.SortOrderInput | Prisma.SortOrder
   legacyXml?: Prisma.SortOrderInput | Prisma.SortOrder
+  legacyOriginalNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  legacyMetadata?: Prisma.SortOrderInput | Prisma.SortOrder
+  isLegacyReadOnly?: Prisma.SortOrder
+  paymentStatusKnown?: Prisma.SortOrder
   sourceQuoteId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -505,6 +537,10 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   canceledAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   legacyId?: Prisma.IntNullableFilter<"Invoice"> | number | null
   legacyXml?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  legacyOriginalNumber?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  legacyMetadata?: Prisma.JsonNullableFilter<"Invoice">
+  isLegacyReadOnly?: Prisma.BoolFilter<"Invoice"> | boolean
+  paymentStatusKnown?: Prisma.BoolFilter<"Invoice"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -543,6 +579,10 @@ export type InvoiceOrderByWithAggregationInput = {
   canceledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   legacyId?: Prisma.SortOrderInput | Prisma.SortOrder
   legacyXml?: Prisma.SortOrderInput | Prisma.SortOrder
+  legacyOriginalNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  legacyMetadata?: Prisma.SortOrderInput | Prisma.SortOrder
+  isLegacyReadOnly?: Prisma.SortOrder
+  paymentStatusKnown?: Prisma.SortOrder
   sourceQuoteId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -583,6 +623,10 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   canceledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
   legacyId?: Prisma.IntNullableWithAggregatesFilter<"Invoice"> | number | null
   legacyXml?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
+  legacyOriginalNumber?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
+  legacyMetadata?: Prisma.JsonNullableWithAggregatesFilter<"Invoice">
+  isLegacyReadOnly?: Prisma.BoolWithAggregatesFilter<"Invoice"> | boolean
+  paymentStatusKnown?: Prisma.BoolWithAggregatesFilter<"Invoice"> | boolean
   sourceQuoteId?: Prisma.UuidNullableWithAggregatesFilter<"Invoice"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
@@ -613,6 +657,10 @@ export type InvoiceCreateInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutInvoicesInput
@@ -651,6 +699,10 @@ export type InvoiceUncheckedCreateInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -685,6 +737,10 @@ export type InvoiceUpdateInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutInvoicesNestedInput
@@ -723,6 +779,10 @@ export type InvoiceUncheckedUpdateInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceQuoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -759,6 +819,10 @@ export type InvoiceCreateManyInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -789,6 +853,10 @@ export type InvoiceUpdateManyMutationInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -820,6 +888,10 @@ export type InvoiceUncheckedUpdateManyInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceQuoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -872,6 +944,10 @@ export type InvoiceCountOrderByAggregateInput = {
   canceledAt?: Prisma.SortOrder
   legacyId?: Prisma.SortOrder
   legacyXml?: Prisma.SortOrder
+  legacyOriginalNumber?: Prisma.SortOrder
+  legacyMetadata?: Prisma.SortOrder
+  isLegacyReadOnly?: Prisma.SortOrder
+  paymentStatusKnown?: Prisma.SortOrder
   sourceQuoteId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -912,6 +988,9 @@ export type InvoiceMaxOrderByAggregateInput = {
   canceledAt?: Prisma.SortOrder
   legacyId?: Prisma.SortOrder
   legacyXml?: Prisma.SortOrder
+  legacyOriginalNumber?: Prisma.SortOrder
+  isLegacyReadOnly?: Prisma.SortOrder
+  paymentStatusKnown?: Prisma.SortOrder
   sourceQuoteId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -942,6 +1021,9 @@ export type InvoiceMinOrderByAggregateInput = {
   canceledAt?: Prisma.SortOrder
   legacyId?: Prisma.SortOrder
   legacyXml?: Prisma.SortOrder
+  legacyOriginalNumber?: Prisma.SortOrder
+  isLegacyReadOnly?: Prisma.SortOrder
+  paymentStatusKnown?: Prisma.SortOrder
   sourceQuoteId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1180,6 +1262,10 @@ export type InvoiceCreateWithoutCompanyInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutInvoicesInput
@@ -1216,6 +1302,10 @@ export type InvoiceUncheckedCreateWithoutCompanyInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1281,6 +1371,10 @@ export type InvoiceScalarWhereInput = {
   canceledAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   legacyId?: Prisma.IntNullableFilter<"Invoice"> | number | null
   legacyXml?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  legacyOriginalNumber?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  legacyMetadata?: Prisma.JsonNullableFilter<"Invoice">
+  isLegacyReadOnly?: Prisma.BoolFilter<"Invoice"> | boolean
+  paymentStatusKnown?: Prisma.BoolFilter<"Invoice"> | boolean
   sourceQuoteId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
@@ -1311,6 +1405,10 @@ export type InvoiceCreateWithoutClientInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutInvoicesInput
@@ -1347,6 +1445,10 @@ export type InvoiceUncheckedCreateWithoutClientInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1407,6 +1509,10 @@ export type InvoiceCreateWithoutSourceQuoteInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutInvoicesInput
@@ -1444,6 +1550,10 @@ export type InvoiceUncheckedCreateWithoutSourceQuoteInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutInvoiceInput
@@ -1493,6 +1603,10 @@ export type InvoiceUpdateWithoutSourceQuoteInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutInvoicesNestedInput
@@ -1530,6 +1644,10 @@ export type InvoiceUncheckedUpdateWithoutSourceQuoteInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutInvoiceNestedInput
@@ -1563,6 +1681,10 @@ export type InvoiceCreateWithoutLinesInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutInvoicesInput
@@ -1600,6 +1722,10 @@ export type InvoiceUncheckedCreateWithoutLinesInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1649,6 +1775,10 @@ export type InvoiceUpdateWithoutLinesInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutInvoicesNestedInput
@@ -1686,6 +1816,10 @@ export type InvoiceUncheckedUpdateWithoutLinesInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceQuoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1719,6 +1853,10 @@ export type InvoiceCreateWithoutPaymentsInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutInvoicesInput
@@ -1756,6 +1894,10 @@ export type InvoiceUncheckedCreateWithoutPaymentsInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1805,6 +1947,10 @@ export type InvoiceUpdateWithoutPaymentsInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutInvoicesNestedInput
@@ -1842,6 +1988,10 @@ export type InvoiceUncheckedUpdateWithoutPaymentsInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceQuoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1875,6 +2025,10 @@ export type InvoiceCreateWithoutStatementEntriesInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutInvoicesInput
@@ -1912,6 +2066,10 @@ export type InvoiceUncheckedCreateWithoutStatementEntriesInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1961,6 +2119,10 @@ export type InvoiceUpdateWithoutStatementEntriesInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutInvoicesNestedInput
@@ -1998,6 +2160,10 @@ export type InvoiceUncheckedUpdateWithoutStatementEntriesInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceQuoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2031,6 +2197,10 @@ export type InvoiceCreateWithoutDocumentsInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutInvoicesInput
@@ -2068,6 +2238,10 @@ export type InvoiceUncheckedCreateWithoutDocumentsInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2117,6 +2291,10 @@ export type InvoiceUpdateWithoutDocumentsInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutInvoicesNestedInput
@@ -2154,6 +2332,10 @@ export type InvoiceUncheckedUpdateWithoutDocumentsInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceQuoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2188,6 +2370,10 @@ export type InvoiceCreateManyCompanyInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2218,6 +2404,10 @@ export type InvoiceUpdateWithoutCompanyInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutInvoicesNestedInput
@@ -2254,6 +2444,10 @@ export type InvoiceUncheckedUpdateWithoutCompanyInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceQuoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2289,6 +2483,10 @@ export type InvoiceUncheckedUpdateManyWithoutCompanyInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceQuoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2320,6 +2518,10 @@ export type InvoiceCreateManyClientInput = {
   canceledAt?: Date | string | null
   legacyId?: number | null
   legacyXml?: string | null
+  legacyOriginalNumber?: string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2350,6 +2552,10 @@ export type InvoiceUpdateWithoutClientInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutInvoicesNestedInput
@@ -2386,6 +2592,10 @@ export type InvoiceUncheckedUpdateWithoutClientInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceQuoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2421,6 +2631,10 @@ export type InvoiceUncheckedUpdateManyWithoutClientInput = {
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   legacyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   legacyXml?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyOriginalNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyMetadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isLegacyReadOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentStatusKnown?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sourceQuoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2511,6 +2725,10 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   canceledAt?: boolean
   legacyId?: boolean
   legacyXml?: boolean
+  legacyOriginalNumber?: boolean
+  legacyMetadata?: boolean
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2551,6 +2769,10 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   canceledAt?: boolean
   legacyId?: boolean
   legacyXml?: boolean
+  legacyOriginalNumber?: boolean
+  legacyMetadata?: boolean
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2586,6 +2808,10 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   canceledAt?: boolean
   legacyId?: boolean
   legacyXml?: boolean
+  legacyOriginalNumber?: boolean
+  legacyMetadata?: boolean
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2621,12 +2847,16 @@ export type InvoiceSelectScalar = {
   canceledAt?: boolean
   legacyId?: boolean
   legacyXml?: boolean
+  legacyOriginalNumber?: boolean
+  legacyMetadata?: boolean
+  isLegacyReadOnly?: boolean
+  paymentStatusKnown?: boolean
   sourceQuoteId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "clientId" | "number" | "sequenceNumber" | "year" | "status" | "place" | "issueDate" | "serviceDate" | "dueDate" | "workLocationName" | "workLocationAddress" | "notes" | "currency" | "subtotal" | "taxTotal" | "total" | "paidAmount" | "issuerSnapshot" | "clientSnapshot" | "issuedAt" | "paidAt" | "canceledAt" | "legacyId" | "legacyXml" | "sourceQuoteId" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
+export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "clientId" | "number" | "sequenceNumber" | "year" | "status" | "place" | "issueDate" | "serviceDate" | "dueDate" | "workLocationName" | "workLocationAddress" | "notes" | "currency" | "subtotal" | "taxTotal" | "total" | "paidAmount" | "issuerSnapshot" | "clientSnapshot" | "issuedAt" | "paidAt" | "canceledAt" | "legacyId" | "legacyXml" | "legacyOriginalNumber" | "legacyMetadata" | "isLegacyReadOnly" | "paymentStatusKnown" | "sourceQuoteId" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
 export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
@@ -2686,6 +2916,10 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     canceledAt: Date | null
     legacyId: number | null
     legacyXml: string | null
+    legacyOriginalNumber: string | null
+    legacyMetadata: runtime.JsonValue | null
+    isLegacyReadOnly: boolean
+    paymentStatusKnown: boolean
     sourceQuoteId: string | null
     createdAt: Date
     updatedAt: Date
@@ -3145,6 +3379,10 @@ export interface InvoiceFieldRefs {
   readonly canceledAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly legacyId: Prisma.FieldRef<"Invoice", 'Int'>
   readonly legacyXml: Prisma.FieldRef<"Invoice", 'String'>
+  readonly legacyOriginalNumber: Prisma.FieldRef<"Invoice", 'String'>
+  readonly legacyMetadata: Prisma.FieldRef<"Invoice", 'Json'>
+  readonly isLegacyReadOnly: Prisma.FieldRef<"Invoice", 'Boolean'>
+  readonly paymentStatusKnown: Prisma.FieldRef<"Invoice", 'Boolean'>
   readonly sourceQuoteId: Prisma.FieldRef<"Invoice", 'String'>
   readonly createdAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Invoice", 'DateTime'>

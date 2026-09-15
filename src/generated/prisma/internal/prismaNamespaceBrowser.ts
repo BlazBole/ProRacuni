@@ -265,6 +265,10 @@ export const InvoiceScalarFieldEnum = {
   canceledAt: 'canceledAt',
   legacyId: 'legacyId',
   legacyXml: 'legacyXml',
+  legacyOriginalNumber: 'legacyOriginalNumber',
+  legacyMetadata: 'legacyMetadata',
+  isLegacyReadOnly: 'isLegacyReadOnly',
+  paymentStatusKnown: 'paymentStatusKnown',
   sourceQuoteId: 'sourceQuoteId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

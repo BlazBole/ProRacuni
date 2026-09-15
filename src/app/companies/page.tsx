@@ -13,7 +13,7 @@ export default async function CompaniesPage() {
     select: { role: true, company: { select: { id: true, name: true, taxNumber: true, city: true, logoDocumentId: true, _count: { select: { clients: true, invoices: true } } } } },
   });
   const companyIds = memberships.map((membership) => membership.company.id);
-  const openInvoices = companyIds.length ? await db.invoice.count({ where: { companyId: { in: companyIds }, status: { in: ["ISSUED", "PARTIALLY_PAID", "OVERDUE"] } } }) : 0;
+  const openInvoices = companyIds.length ? await db.invoice.count({ where: { companyId: { in: companyIds }, paymentStatusKnown: true, status: { in: ["ISSUED", "PARTIALLY_PAID", "OVERDUE"] } } }) : 0;
   const firstName = user.displayName.split(" ")[0];
 
   return <AppShell user={user}>

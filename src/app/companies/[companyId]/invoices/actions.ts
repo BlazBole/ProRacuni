@@ -102,7 +102,7 @@ export async function updateInvoiceAction(companyId: string, invoiceId: string, 
   }));
   const total = preparedLines.reduce((sum, line) => sum + Number(line.lineTotal), 0).toFixed(2);
   const updated = await db.$transaction(async (transaction) => {
-    const updateResult = await transaction.invoice.updateMany({ where: { id: invoiceId, companyId, status: "DRAFT" }, data: {
+    const updateResult = await transaction.invoice.updateMany({ where: { id: invoiceId, companyId, status: "DRAFT", isLegacyReadOnly: false }, data: {
       clientId: client.id,
       place: result.data.place,
       issueDate: result.data.issueDate,
@@ -136,7 +136,7 @@ export async function issueInvoiceAction(companyId: string, formData: FormData) 
   const { user, role, company } = await requireCompanyAccess(companyId);
   if (role === "VIEWER") return;
   const invoiceId = z.string().uuid().parse(formData.get("invoiceId"));
-  const invoice = await db.invoice.findFirst({ where: { id: invoiceId, companyId, status: "DRAFT" }, select: { id: true, issueDate: true } });
+  const invoice = await db.invoice.findFirst({ where: { id: invoiceId, companyId, status: "DRAFT", isLegacyReadOnly: false }, select: { id: true, issueDate: true } });
   if (!invoice) return;
   const year = invoice.issueDate.getUTCFullYear();
 
@@ -144,7 +144,7 @@ export async function issueInvoiceAction(companyId: string, formData: FormData) 
     await transaction.invoiceSeries.upsert({ where: { companyId_year_prefix: { companyId, year, prefix: "" } }, update: {}, create: { companyId, year, prefix: "", nextNumber: 1 } });
     const series = await transaction.invoiceSeries.update({ where: { companyId_year_prefix: { companyId, year, prefix: "" } }, data: { nextNumber: { increment: 1 } }, select: { nextNumber: true } });
     const sequenceNumber = series.nextNumber - 1;
-    const updated = await transaction.invoice.updateMany({ where: { id: invoice.id, companyId, status: "DRAFT" }, data: {
+    const updated = await transaction.invoice.updateMany({ where: { id: invoice.id, companyId, status: "DRAFT", isLegacyReadOnly: false }, data: {
       number: formatInvoiceNumber(year, sequenceNumber),
       year,
       sequenceNumber,
@@ -163,12 +163,12 @@ export async function markInvoicePaidAction(companyId: string, formData: FormDat
   const { user, role } = await requireCompanyAccess(companyId);
   if (role === "VIEWER") return;
   const invoiceId = z.string().uuid().parse(formData.get("invoiceId"));
-  const invoice = await db.invoice.findFirst({ where: { id: invoiceId, companyId, status: { in: ["ISSUED", "PARTIALLY_PAID", "OVERDUE"] } }, select: { id: true, total: true, paidAmount: true } });
+  const invoice = await db.invoice.findFirst({ where: { id: invoiceId, companyId, isLegacyReadOnly: false, paymentStatusKnown: true, status: { in: ["ISSUED", "PARTIALLY_PAID", "OVERDUE"] } }, select: { id: true, total: true, paidAmount: true } });
   if (!invoice) return;
   const remaining = Number(invoice.total) - Number(invoice.paidAmount);
   if (remaining <= 0) return;
   await db.$transaction(async (transaction) => {
-    const updated = await transaction.invoice.updateMany({ where: { id: invoiceId, companyId, status: { in: ["ISSUED", "PARTIALLY_PAID", "OVERDUE"] } }, data: { paidAmount: invoice.total, status: "PAID", paidAt: new Date() } });
+    const updated = await transaction.invoice.updateMany({ where: { id: invoiceId, companyId, isLegacyReadOnly: false, paymentStatusKnown: true, status: { in: ["ISSUED", "PARTIALLY_PAID", "OVERDUE"] } }, data: { paidAmount: invoice.total, status: "PAID", paidAt: new Date() } });
     if (updated.count !== 1) throw new Error("Invoice was already paid.");
     await transaction.payment.create({ data: { invoiceId, amount: remaining.toFixed(2), paidAt: new Date(), method: "BANK_TRANSFER", notes: "Ročno označeno kot plačano" } });
     await transaction.auditEvent.create({ data: { companyId, actorUserId: user.id, action: "INVOICE_MARKED_PAID", entityType: "Invoice", entityId: invoiceId } });
@@ -186,8 +186,9 @@ export async function deleteInvoiceAction(companyId: string, invoiceId: string, 
   const confirmation = String(formData.get("confirmation") || "").trim();
 
   const outcome = await db.$transaction(async (transaction) => {
-    const invoice = await transaction.invoice.findFirst({ where: { id: invoiceId, companyId }, select: { id: true, number: true, sequenceNumber: true, year: true, status: true, sourceQuoteId: true } });
+    const invoice = await transaction.invoice.findFirst({ where: { id: invoiceId, companyId }, select: { id: true, number: true, sequenceNumber: true, year: true, status: true, sourceQuoteId: true, isLegacyReadOnly: true } });
     if (!invoice) return "NOT_FOUND" as const;
+    if (invoice.isLegacyReadOnly) return "LEGACY_READ_ONLY" as const;
 
     const expectedConfirmation = invoice.number ?? "OSNUTEK";
     if (confirmation !== expectedConfirmation) return "INVALID_CONFIRMATION" as const;
@@ -228,6 +229,7 @@ export async function deleteInvoiceAction(companyId: string, invoiceId: string, 
   }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
 
   if (outcome === "NOT_FOUND") return { message: "Račun ne obstaja ali je bil že izbrisan." };
+  if (outcome === "LEGACY_READ_ONLY") return { message: "Arhivskega računa ni mogoče izbrisati." };
   if (outcome === "INVALID_CONFIRMATION") return { message: "Vpisana številka se ne ujema. Račun ni bil izbrisan." };
   if (outcome === "NOT_LATEST") return { message: "Izbrišete lahko samo zadnji izdani račun v posameznem letu, da v številčenju ne nastane luknja." };
 

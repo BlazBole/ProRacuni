@@ -1,6 +1,6 @@
-# ProRačuni 0.4.2 - varen DEV in LOCAL LIVE, drop-in nadgradnja
+# ProRačuni 0.5.0 - arhivski SQL uvoz, drop-in nadgradnja
 
-Ta paket ohrani vse funkcije različice 0.4.1 in doda ločena vrata ter Compose imena za DEV in LOCAL LIVE. PostgreSQL URL-ja se sestavita z namenskim ukazom, zato posebni znaki v geslu ne pokvarijo povezave.
+Ta paket ohrani vse dosedanje funkcije in doda varen uvoz starih SQL izvozov za ProInstrukcije in Stantehniko. Uvoženi računi so arhivski, nespremenljivi in ločeni od novih računov; stanje plačila Stantehnike ne vpliva na odprte terjatve.
 
 Paket vsebuje tudi vse funkcije različice 0.4.0: ponudbe imajo lastno številčno serijo, statuse, PDF, rok veljavnosti in sledljivo pretvorbo v osnutek računa. Obstoječi računi, PDF-ji in podatki ostanejo ohranjeni.
 
@@ -9,17 +9,18 @@ Paket vsebuje tudi vse funkcije različice 0.4.0: ponudbe imajo lastno številč
 1. Razširite ZIP.
 2. Vsebino mape `proracuni` prekopirajte čez obstoječo mapo projekta.
 3. Obstoječe datoteke `.env` ne brišite in je ne prepisujte. V ZIP-u ni vključena.
-4. V PowerShellu v vsaki delovni mapi enkrat zaženite:
+4. V PowerShellu v DEV mapi zaženite:
 
    ```powershell
    npm ci
-   npm run env:sync-db-urls
+   npm run db:generate
+   npm run db:deploy
    ```
 
-5. V LIVE mapi nato zaženite:
+5. Navodila za pripravo in uvoz so v `docs/LEGACY-SQL-IMPORT.md`. Najprej vedno izvedite:
 
    ```powershell
-   docker compose --profile development up --build -d
+   npm run legacy:inspect
    ```
 
 6. Preverite stanje:
@@ -47,4 +48,4 @@ Pri postavki vrste `Material` vnesite posamezne materiale v polje za podrobnosti
 
 UPN QR je prikazan na izdanem računu ter poslani ali odobreni ponudbi. PDF osnutka je jasno označen in ni namenjen plačilu.
 
-Nova migracija ustvari tabele za ponudbe in povezavo ponudba-račun. Docker storitev `migrate` jo izvede samodejno. Pravilno stanje po zagonu je `migrate` kot `Exited (0)`.
+Nova migracija doda oznako arhivskega računa, informacijo o znanem stanju plačila in revizijske metapodatke. Docker storitev `migrate` jo ob naslednjem Docker zagonu izvede samodejno; za lokalni DEV jo namesti `npm run db:deploy`.
