@@ -12,6 +12,17 @@ RUN npm ci
 FROM base AS builder
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
+# Next.js imports server routes while collecting build metadata. These values are
+# build-only placeholders; Compose supplies the real runtime secrets to `app`.
+ENV DATABASE_URL=postgresql://build:build@localhost:5432/build?schema=public \
+    APP_URL=http://localhost:3000 \
+    SESSION_PEPPER=build-only-session-pepper-000000000000000000 \
+    MFA_CODE_PEPPER=build-only-mfa-pepper-000000000000000000000 \
+    IP_HASH_PEPPER=build-only-ip-pepper-0000000000000000000000 \
+    SMTP_HOST=localhost \
+    SMTP_PORT=1025 \
+    SMTP_SECURE=false \
+    SMTP_FROM=build@example.invalid
 RUN npm run db:generate && npm run build
 
 FROM dependencies AS migrator

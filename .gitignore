@@ -19,9 +19,6 @@
 
 # production
 /build
-/data/
-/backups/
-/legacy-data/
 
 # misc
 .DS_Store

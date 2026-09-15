@@ -1,6 +1,6 @@
-# ProRačuni 0.4.1 - brisanje ponudb, drop-in nadgradnja
+# ProRačuni 0.4.2 - varen DEV in LOCAL LIVE, drop-in nadgradnja
 
-Ta paket nadgradi različico 0.4.0 z varnim izbrisom ponudbe. Na pregledu ponudbe je treba ponovno vpisati njeno točno številko. Izbrisati je mogoče samo zadnjo ponudbo posameznega leta, zato se njena številka pravilno vrne v serijo in pri naslednji ponudbi ni preskoka. Ponudbo s povezanim računom je mogoče izbrisati šele po izbrisu tega računa.
+Ta paket ohrani vse funkcije različice 0.4.1 in doda ločena vrata ter Compose imena za DEV in LOCAL LIVE. PostgreSQL URL-ja se sestavita z namenskim ukazom, zato posebni znaki v geslu ne pokvarijo povezave.
 
 Paket vsebuje tudi vse funkcije različice 0.4.0: ponudbe imajo lastno številčno serijo, statuse, PDF, rok veljavnosti in sledljivo pretvorbo v osnutek računa. Obstoječi računi, PDF-ji in podatki ostanejo ohranjeni.
 
@@ -9,13 +9,20 @@ Paket vsebuje tudi vse funkcije različice 0.4.0: ponudbe imajo lastno številč
 1. Razširite ZIP.
 2. Vsebino mape `proracuni` prekopirajte čez obstoječo mapo projekta.
 3. Obstoječe datoteke `.env` ne brišite in je ne prepisujte. V ZIP-u ni vključena.
-4. V PowerShellu v mapi projekta zaženite:
+4. V PowerShellu v vsaki delovni mapi enkrat zaženite:
+
+   ```powershell
+   npm ci
+   npm run env:sync-db-urls
+   ```
+
+5. V LIVE mapi nato zaženite:
 
    ```powershell
    docker compose --profile development up --build -d
    ```
 
-5. Preverite stanje:
+6. Preverite stanje:
 
    ```powershell
    docker compose --profile development ps -a

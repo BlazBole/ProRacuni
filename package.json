@@ -1,6 +1,6 @@
 {
   "name": "proracuni",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "allowScripts": {
     "@prisma/engines@7.10.0": true,
@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
     "check": "npm run lint && npm run typecheck && npm run test",
+    "env:sync-db-urls": "node scripts/sync-database-urls.mjs",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",

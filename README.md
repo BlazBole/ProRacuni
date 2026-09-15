@@ -2,7 +2,7 @@
 
 Produkcijsko usmerjeno ogrodje računovodske aplikacije za manjša slovenska podjetja, ki niso zavezanci za DDV. Uporabniški vmesnik je slovenski, koda in podatkovni model pa sta poenotena v angleščini.
 
-Različica 0.4.1 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, račune ter sledljive ponudbe oziroma predračune. Ponudbe in račune je mogoče varno izbrisati s potrditvijo številke brez preskoka v številčni seriji. PDF-ji ohranjajo poznano obliko, barve in strukturo dokumentov iz stare aplikacije.
+Različica 0.4.2 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, račune ter sledljive ponudbe oziroma predračune. Dodana je varna ločitev DEV in LOCAL LIVE okolja ter samodejno sestavljanje pravilno kodiranih PostgreSQL URL-jev.
 
 ## Tehnologije
 
@@ -18,18 +18,24 @@ Potrebujete Node.js 24 LTS, Docker Desktop oziroma Docker Engine z dodatkom Comp
 
 1. Odprite mapo `proracuni` v VS Code.
 2. Kopirajte `.env.example` v `.env`.
-3. V `.env` zamenjajte vse vrednosti `CHANGE_ME`. Vsaka vrednost `SESSION_PEPPER`, `MFA_CODE_PEPPER` in `IP_HASH_PEPPER` mora biti drugačna. Geslo v `DATABASE_URL` mora biti enako `POSTGRES_PASSWORD` in URL-kodirano, če vsebuje posebne znake. Naključno vrednost lahko v PowerShellu ustvarite z:
+3. V `.env` zamenjajte vse vrednosti `CHANGE_ME`. Vsaka vrednost `SESSION_PEPPER`, `MFA_CODE_PEPPER` in `IP_HASH_PEPPER` mora biti drugačna. Naključno vrednost lahko v PowerShellu ustvarite z:
 
    ```powershell
-   node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
+   node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
    ```
-4. Zaženite PostgreSQL in razvojni poštni predal:
+4. Samodejno ustvarite oba pravilno kodirana PostgreSQL URL-ja:
+
+   ```powershell
+   npm run env:sync-db-urls
+   ```
+
+5. Zaženite PostgreSQL in razvojni poštni predal:
 
    ```bash
    docker compose --profile development up -d database mailpit
    ```
 
-5. Namestite odvisnosti in pripravite bazo:
+6. Namestite odvisnosti in pripravite bazo:
 
    ```bash
    npm ci
@@ -37,13 +43,13 @@ Potrebujete Node.js 24 LTS, Docker Desktop oziroma Docker Engine z dodatkom Comp
    npm run db:migrate
    ```
 
-6. Zaženite aplikacijo:
+7. Zaženite aplikacijo:
 
    ```bash
    npm run dev
    ```
 
-7. Odprite `http://localhost:3000/register` in ustvarite račun računovodje. Razvojna MFA e-pošta s šestmestno kodo se prikaže v Mailpitu na `http://localhost:8025`. Prisma Studio zaženete z `npm run db:studio`.
+8. Odprite naslov, določen z `APP_URL`, in ustvarite račun računovodje. Razvojna MFA e-pošta se prikaže na vratih `MAILPIT_UI_PORT`. Prisma Studio zaženete z `npm run db:studio`.
 
 ## Kaj je v tej različici že povezano
 
@@ -104,6 +110,7 @@ DNS zapis domene mora kazati na strežnik, vrata 80 in 443 morajo biti odprta, a
 ## Struktura in naslednji koraki
 
 - [Arhitektura](docs/ARCHITECTURE.md)
+- [DEV in LOCAL LIVE okolje](docs/LOCAL-ENVIRONMENTS.md)
 - [Selitev stare baze](docs/MIGRATION.md)
 - [Načrt po fazah](docs/ROADMAP.md)
 - [Varnostno opozorilo](SECURITY.md)
