@@ -1,13 +1,24 @@
-# ProRačuni 0.6.0 - profil, geslo in filtri računov
+# ProRačuni 0.8.0 - napredna statistika in obvestila
 
-Ta paket ohrani vse funkcije različice 0.5.0 in doda varno obnovitev gesla z e-poštno kodo, profil računovodje, zaščiteno spremembo gesla ter strežniško filtriranje in paginacijo računov.
+Ta paket ohrani vse funkcije različice 0.7.0 ter statistiko nadgradi v interaktiven poslovni pregled.
 
-- Zahteva za pozabljeno geslo ne razkrije, ali uporabnik obstaja.
-- Koda velja 10 minut in dovoljuje največ pet napačnih poskusov.
-- Po spremembi gesla se prekličejo vse obstoječe seje.
-- Sprememba iz profila zahteva tudi trenutno geslo.
-- Račune je mogoče filtrirati po številki ali stranki, statusu, letu, obdobju in izvoru.
-- Nova migracija `20260916150000_password_recovery` razširi varnostne zahteve.
+- klik ali dotik posameznega meseca pokaže točen znesek izdanih računov in evidentiranih plačil;
+- mesečni pregled pokaže tudi število računov, povprečno vrednost in odprti znesek;
+- letni filter omogoča pregled vseh let, ki imajo račune;
+- ključne kartice ločijo vrednost izdanih računov, evidentirana plačila in odprte terjatve;
+- dodani so mediana računa, primerjava z enakim obdobjem prejšnjega leta in čas do plačila;
+- prikazane so največje stranke, struktura postavk ter plačani, odprti, zapadli in arhivski računi z neznanim plačilom;
+- sprememba statistike ne potrebuje nove migracije baze.
+
+## Obvestila iz različice 0.7.0
+
+- prvi opomnik za mesečno akontacijo se ustvari 10. v mesecu;
+- drugi in zadnji opomnik se ustvari 18. v mesecu za rok plačila do 20.;
+- oznaka `Akontacija je opravljena` zaključi oba opomnika istega podjetja in meseca;
+- zgodnje DDV opozorilo se prikaže pri 50.000 EUR ocenjenega prometa;
+- zakonski opozorili se prikažeta ob preseženih 60.000 EUR in 66.000 EUR;
+- nastavitvi za akontacijo in DDV je mogoče upravljati pri vsakem podjetju;
+- nova migracija `20260916200000_accountant_notifications` ohrani vse obstoječe podatke.
 
 ## Funkcije iz različice 0.5.0
 
@@ -28,10 +39,11 @@ Paket vsebuje tudi vse funkcije različice 0.4.0: ponudbe imajo lastno številč
    npm run db:deploy
    ```
 
-5. Navodila za pripravo in uvoz so v `docs/LEGACY-SQL-IMPORT.md`. Najprej vedno izvedite:
+5. Zaženite preverjanja:
 
    ```powershell
-   npm run legacy:inspect
+   npm run check
+   npm run build
    ```
 
 6. Preverite stanje:
@@ -44,6 +56,13 @@ Pravilno stanje je `database` in `app` kot `Up (healthy)`, `mailpit` kot `Up (he
 
 ## Preizkus
 
+- Statistika: `Podjetje -> Statistika`.
+- Kliknite poljuben mesečni stolpec in preverite natančne zneske nad grafom.
+- Zamenjajte leto v zgornjem desnem izbirniku.
+- Zvonček: odprite zgornji desni zvonček po prijavi.
+- Vsa obvestila: `Moja podjetja -> Obvestila`.
+- Zaključitev akontacije: `Obvestila -> Akontacija je opravljena`.
+- Nastavitve: `Podjetje -> Nastavitve podjetja -> Obvestila računovodje`.
 - Pozabljeno geslo: `Prijava -> Pozabljeno geslo?`
 - Profil računovodje: `Moja podjetja -> Moj profil`
 - Varna sprememba gesla: `Moj profil -> Sprememba gesla`
@@ -63,4 +82,6 @@ Pri postavki vrste `Material` vnesite posamezne materiale v polje za podrobnosti
 
 UPN QR je prikazan na izdanem računu ter poslani ali odobreni ponudbi. PDF osnutka je jasno označen in ni namenjen plačilu.
 
-Nova migracija doda namen, število poskusov in varnostni odtis zahtevi za spremembo gesla. Docker storitev `migrate` jo ob naslednjem Docker zagonu izvede samodejno; za lokalni DEV jo namesti `npm run db:deploy`.
+DDV ocena uporablja izdane, delno plačane, plačane in zapadle račune tekočega koledarskega leta. Osnutki in preklicani računi niso vključeni. Ocena je informativna in ni nadomestilo za preverjanje uradnih evidenc ter davčne obravnave posameznega prometa.
+
+Docker storitev `migrate` novo migracijo ob naslednjem Docker zagonu izvede samodejno; za lokalni DEV jo namesti `npm run db:deploy`.

@@ -2,7 +2,7 @@
 
 Produkcijsko usmerjeno ogrodje računovodske aplikacije za manjša slovenska podjetja, ki niso zavezanci za DDV. Uporabniški vmesnik je slovenski, koda in podatkovni model pa sta poenotena v angleščini.
 
-Različica 0.6.0 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, varno obnovitev in spremembo gesla, profil računovodje, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, filtriranje računov ter sledljive ponudbe oziroma predračune. Dodan je preverljiv in ponovljiv uvoz starih SQL izvozov za ProInstrukcije in Stantehniko.
+Različica 0.8.0 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, varno obnovitev in spremembo gesla, profil računovodje, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, filtriranje računov, sledljive ponudbe, računovodska obvestila ter napredno interaktivno statistiko.
 
 ## Tehnologije
 
@@ -89,6 +89,14 @@ Potrebujete Node.js 24 LTS, Docker Desktop oziroma Docker Engine z dodatkom Comp
 - arhivska zaščita uvoženih računov pred urejanjem, brisanjem, spremembo plačila in PDF-izvozom;
 - oznaka neznanega plačila za Stantehniko brez napačnega povečevanja odprtih terjatev;
 - revizijsko ohranjena poprava starega računa ID 42 iz `2024-3` v `2025-3`.
+- osebni predal obvestil in števec neprebranih opozoril v zvončku;
+- opomnika za mesečno akontacijo 10. in 18. v mesecu z možnostjo zaključitve opravila;
+- ocena letnega prometa iz izdanih računov ter opozorila pri 50.000 EUR, nad 60.000 EUR in nad 66.000 EUR;
+- ločeni nastavitvi opomnikov za akontacijo in spremljanja DDV mej za vsako podjetje.
+- interaktivni mesečni graf z natančnim zneskom ob kliku, dotiku ali fokusu tipkovnice;
+- ločen prikaz izdanih računov in dejansko evidentiranih plačil;
+- letni filter, primerjava s prejšnjim letom, povprečje in mediana računa;
+- največje stranke, struktura postavk, odprte in zapadle terjatve ter stanje arhivskih plačil.
 
 ## Preverjanje
 
@@ -119,6 +127,8 @@ DNS zapis domene mora kazati na strežnik, vrata 80 in 443 morajo biti odprta, a
 
 - [Arhitektura](docs/ARCHITECTURE.md)
 - [DEV in LOCAL LIVE okolje](docs/LOCAL-ENVIRONMENTS.md)
+- [Obvestila računovodje](docs/NOTIFICATIONS.md)
+- [Statistika in pomen metrik](docs/ANALYTICS.md)
 - [Selitev stare baze](docs/MIGRATION.md)
 - [Uvoz priloženih SQL izvozov](docs/LEGACY-SQL-IMPORT.md)
 - [Načrt po fazah](docs/ROADMAP.md)
@@ -129,13 +139,13 @@ DNS zapis domene mora kazati na strežnik, vrata 80 in 443 morajo biti odprta, a
 
 Najbolj smiselna naslednja faza je urejanje strank, delna plačila, preklic/podvajanje računa in pošiljanje PDF-ja po e-pošti.
 
-### Drop-in nadgradnja iz različice 0.5.0
+### Drop-in nadgradnja iz različice 0.7.0
 
 1. Razširite ZIP in vsebino mape `proracuni` prekopirajte čez obstoječo mapo. Datoteka `.env` ni vključena in ostane nespremenjena.
 2. Zaženite `docker compose --profile development up --build -d`.
 3. Preverite stanje z `docker compose --profile development ps -a`.
 
-Ta različica vsebuje novo migracijo za varen tok spremembe gesla. Storitev `migrate` jo ob Docker zagonu izvede samodejno in se mora zaključiti z `Exited (0)`. Obstoječi uporabniki, podjetja, računi in podatki ostanejo ohranjeni.
+Prenova statistike ne dodaja nove migracije. Paket še vedno vsebuje migracijo obvestil iz različice 0.7.0, zato jo bo storitev `migrate` namestila, če še ni bila izvedena. Obstoječi uporabniki, podjetja, računi in podatki ostanejo ohranjeni.
 
 ## Pomembne meje te faze
 

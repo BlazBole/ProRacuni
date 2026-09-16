@@ -51,6 +51,8 @@ export type CompanyMinAggregateOutputType = {
   defaultCurrency: string | null
   defaultPaymentDays: number | null
   isVatRegistered: boolean | null
+  advancePaymentReminderEnabled: boolean | null
+  vatMonitoringEnabled: boolean | null
   legalNote: string | null
   invoicePlace: string | null
   createdAt: Date | null
@@ -74,6 +76,8 @@ export type CompanyMaxAggregateOutputType = {
   defaultCurrency: string | null
   defaultPaymentDays: number | null
   isVatRegistered: boolean | null
+  advancePaymentReminderEnabled: boolean | null
+  vatMonitoringEnabled: boolean | null
   legalNote: string | null
   invoicePlace: string | null
   createdAt: Date | null
@@ -97,6 +101,8 @@ export type CompanyCountAggregateOutputType = {
   defaultCurrency: number
   defaultPaymentDays: number
   isVatRegistered: number
+  advancePaymentReminderEnabled: number
+  vatMonitoringEnabled: number
   legalNote: number
   invoicePlace: number
   createdAt: number
@@ -130,6 +136,8 @@ export type CompanyMinAggregateInputType = {
   defaultCurrency?: true
   defaultPaymentDays?: true
   isVatRegistered?: true
+  advancePaymentReminderEnabled?: true
+  vatMonitoringEnabled?: true
   legalNote?: true
   invoicePlace?: true
   createdAt?: true
@@ -153,6 +161,8 @@ export type CompanyMaxAggregateInputType = {
   defaultCurrency?: true
   defaultPaymentDays?: true
   isVatRegistered?: true
+  advancePaymentReminderEnabled?: true
+  vatMonitoringEnabled?: true
   legalNote?: true
   invoicePlace?: true
   createdAt?: true
@@ -176,6 +186,8 @@ export type CompanyCountAggregateInputType = {
   defaultCurrency?: true
   defaultPaymentDays?: true
   isVatRegistered?: true
+  advancePaymentReminderEnabled?: true
+  vatMonitoringEnabled?: true
   legalNote?: true
   invoicePlace?: true
   createdAt?: true
@@ -286,6 +298,8 @@ export type CompanyGroupByOutputType = {
   defaultCurrency: string
   defaultPaymentDays: number
   isVatRegistered: boolean
+  advancePaymentReminderEnabled: boolean
+  vatMonitoringEnabled: boolean
   legalNote: string
   invoicePlace: string | null
   createdAt: Date
@@ -332,6 +346,8 @@ export type CompanyWhereInput = {
   defaultCurrency?: Prisma.StringFilter<"Company"> | string
   defaultPaymentDays?: Prisma.IntFilter<"Company"> | number
   isVatRegistered?: Prisma.BoolFilter<"Company"> | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFilter<"Company"> | boolean
+  vatMonitoringEnabled?: Prisma.BoolFilter<"Company"> | boolean
   legalNote?: Prisma.StringFilter<"Company"> | string
   invoicePlace?: Prisma.StringNullableFilter<"Company"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
@@ -347,6 +363,7 @@ export type CompanyWhereInput = {
   logoDocument?: Prisma.XOR<Prisma.DocumentNullableScalarRelationFilter, Prisma.DocumentWhereInput> | null
   auditEvents?: Prisma.AuditEventListRelationFilter
   legacyImports?: Prisma.LegacyImportRecordListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }
 
 export type CompanyOrderByWithRelationInput = {
@@ -366,6 +383,8 @@ export type CompanyOrderByWithRelationInput = {
   defaultCurrency?: Prisma.SortOrder
   defaultPaymentDays?: Prisma.SortOrder
   isVatRegistered?: Prisma.SortOrder
+  advancePaymentReminderEnabled?: Prisma.SortOrder
+  vatMonitoringEnabled?: Prisma.SortOrder
   legalNote?: Prisma.SortOrder
   invoicePlace?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -381,6 +400,7 @@ export type CompanyOrderByWithRelationInput = {
   logoDocument?: Prisma.DocumentOrderByWithRelationInput
   auditEvents?: Prisma.AuditEventOrderByRelationAggregateInput
   legacyImports?: Prisma.LegacyImportRecordOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
 }
 
 export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -405,6 +425,8 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   defaultCurrency?: Prisma.StringFilter<"Company"> | string
   defaultPaymentDays?: Prisma.IntFilter<"Company"> | number
   isVatRegistered?: Prisma.BoolFilter<"Company"> | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFilter<"Company"> | boolean
+  vatMonitoringEnabled?: Prisma.BoolFilter<"Company"> | boolean
   legalNote?: Prisma.StringFilter<"Company"> | string
   invoicePlace?: Prisma.StringNullableFilter<"Company"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
@@ -420,6 +442,7 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   logoDocument?: Prisma.XOR<Prisma.DocumentNullableScalarRelationFilter, Prisma.DocumentWhereInput> | null
   auditEvents?: Prisma.AuditEventListRelationFilter
   legacyImports?: Prisma.LegacyImportRecordListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }, "id" | "logoDocumentId" | "countryCode_taxNumber" | "countryCode_registrationNumber">
 
 export type CompanyOrderByWithAggregationInput = {
@@ -439,6 +462,8 @@ export type CompanyOrderByWithAggregationInput = {
   defaultCurrency?: Prisma.SortOrder
   defaultPaymentDays?: Prisma.SortOrder
   isVatRegistered?: Prisma.SortOrder
+  advancePaymentReminderEnabled?: Prisma.SortOrder
+  vatMonitoringEnabled?: Prisma.SortOrder
   legalNote?: Prisma.SortOrder
   invoicePlace?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -470,6 +495,8 @@ export type CompanyScalarWhereWithAggregatesInput = {
   defaultCurrency?: Prisma.StringWithAggregatesFilter<"Company"> | string
   defaultPaymentDays?: Prisma.IntWithAggregatesFilter<"Company"> | number
   isVatRegistered?: Prisma.BoolWithAggregatesFilter<"Company"> | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolWithAggregatesFilter<"Company"> | boolean
+  vatMonitoringEnabled?: Prisma.BoolWithAggregatesFilter<"Company"> | boolean
   legalNote?: Prisma.StringWithAggregatesFilter<"Company"> | string
   invoicePlace?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Company"> | Date | string
@@ -492,6 +519,8 @@ export type CompanyCreateInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -507,6 +536,7 @@ export type CompanyCreateInput = {
   logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateInput = {
@@ -526,6 +556,8 @@ export type CompanyUncheckedCreateInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -540,6 +572,7 @@ export type CompanyUncheckedCreateInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUpdateInput = {
@@ -558,6 +591,8 @@ export type CompanyUpdateInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -573,6 +608,7 @@ export type CompanyUpdateInput = {
   logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateInput = {
@@ -592,6 +628,8 @@ export type CompanyUncheckedUpdateInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -606,6 +644,7 @@ export type CompanyUncheckedUpdateInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateManyInput = {
@@ -625,6 +664,8 @@ export type CompanyCreateManyInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -647,6 +688,8 @@ export type CompanyUpdateManyMutationInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -670,6 +713,8 @@ export type CompanyUncheckedUpdateManyInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -703,6 +748,8 @@ export type CompanyCountOrderByAggregateInput = {
   defaultCurrency?: Prisma.SortOrder
   defaultPaymentDays?: Prisma.SortOrder
   isVatRegistered?: Prisma.SortOrder
+  advancePaymentReminderEnabled?: Prisma.SortOrder
+  vatMonitoringEnabled?: Prisma.SortOrder
   legalNote?: Prisma.SortOrder
   invoicePlace?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -730,6 +777,8 @@ export type CompanyMaxOrderByAggregateInput = {
   defaultCurrency?: Prisma.SortOrder
   defaultPaymentDays?: Prisma.SortOrder
   isVatRegistered?: Prisma.SortOrder
+  advancePaymentReminderEnabled?: Prisma.SortOrder
+  vatMonitoringEnabled?: Prisma.SortOrder
   legalNote?: Prisma.SortOrder
   invoicePlace?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -753,6 +802,8 @@ export type CompanyMinOrderByAggregateInput = {
   defaultCurrency?: Prisma.SortOrder
   defaultPaymentDays?: Prisma.SortOrder
   isVatRegistered?: Prisma.SortOrder
+  advancePaymentReminderEnabled?: Prisma.SortOrder
+  vatMonitoringEnabled?: Prisma.SortOrder
   legalNote?: Prisma.SortOrder
   invoicePlace?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -951,6 +1002,20 @@ export type CompanyUpdateOneWithoutAuditEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutAuditEventsInput, Prisma.CompanyUpdateWithoutAuditEventsInput>, Prisma.CompanyUncheckedUpdateWithoutAuditEventsInput>
 }
 
+export type CompanyCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutNotificationsInput, Prisma.CompanyUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneRequiredWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutNotificationsInput, Prisma.CompanyUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.CompanyUpsertWithoutNotificationsInput
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutNotificationsInput, Prisma.CompanyUpdateWithoutNotificationsInput>, Prisma.CompanyUncheckedUpdateWithoutNotificationsInput>
+}
+
 export type CompanyCreateWithoutMembershipsInput = {
   id?: string
   name: string
@@ -967,6 +1032,8 @@ export type CompanyCreateWithoutMembershipsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -981,6 +1048,7 @@ export type CompanyCreateWithoutMembershipsInput = {
   logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutMembershipsInput = {
@@ -1000,6 +1068,8 @@ export type CompanyUncheckedCreateWithoutMembershipsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1013,6 +1083,7 @@ export type CompanyUncheckedCreateWithoutMembershipsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutMembershipsInput = {
@@ -1047,6 +1118,8 @@ export type CompanyUpdateWithoutMembershipsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1061,6 +1134,7 @@ export type CompanyUpdateWithoutMembershipsInput = {
   logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutMembershipsInput = {
@@ -1080,6 +1154,8 @@ export type CompanyUncheckedUpdateWithoutMembershipsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1093,6 +1169,7 @@ export type CompanyUncheckedUpdateWithoutMembershipsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutClientsInput = {
@@ -1111,6 +1188,8 @@ export type CompanyCreateWithoutClientsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1125,6 +1204,7 @@ export type CompanyCreateWithoutClientsInput = {
   logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutClientsInput = {
@@ -1144,6 +1224,8 @@ export type CompanyUncheckedCreateWithoutClientsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1157,6 +1239,7 @@ export type CompanyUncheckedCreateWithoutClientsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutClientsInput = {
@@ -1191,6 +1274,8 @@ export type CompanyUpdateWithoutClientsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1205,6 +1290,7 @@ export type CompanyUpdateWithoutClientsInput = {
   logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutClientsInput = {
@@ -1224,6 +1310,8 @@ export type CompanyUncheckedUpdateWithoutClientsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1237,6 +1325,7 @@ export type CompanyUncheckedUpdateWithoutClientsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutInvoiceSeriesInput = {
@@ -1255,6 +1344,8 @@ export type CompanyCreateWithoutInvoiceSeriesInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1269,6 +1360,7 @@ export type CompanyCreateWithoutInvoiceSeriesInput = {
   logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutInvoiceSeriesInput = {
@@ -1288,6 +1380,8 @@ export type CompanyUncheckedCreateWithoutInvoiceSeriesInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1301,6 +1395,7 @@ export type CompanyUncheckedCreateWithoutInvoiceSeriesInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutInvoiceSeriesInput = {
@@ -1335,6 +1430,8 @@ export type CompanyUpdateWithoutInvoiceSeriesInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1349,6 +1446,7 @@ export type CompanyUpdateWithoutInvoiceSeriesInput = {
   logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutInvoiceSeriesInput = {
@@ -1368,6 +1466,8 @@ export type CompanyUncheckedUpdateWithoutInvoiceSeriesInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1381,6 +1481,7 @@ export type CompanyUncheckedUpdateWithoutInvoiceSeriesInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutInvoicesInput = {
@@ -1399,6 +1500,8 @@ export type CompanyCreateWithoutInvoicesInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1413,6 +1516,7 @@ export type CompanyCreateWithoutInvoicesInput = {
   logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutInvoicesInput = {
@@ -1432,6 +1536,8 @@ export type CompanyUncheckedCreateWithoutInvoicesInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1445,6 +1551,7 @@ export type CompanyUncheckedCreateWithoutInvoicesInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutInvoicesInput = {
@@ -1479,6 +1586,8 @@ export type CompanyUpdateWithoutInvoicesInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1493,6 +1602,7 @@ export type CompanyUpdateWithoutInvoicesInput = {
   logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutInvoicesInput = {
@@ -1512,6 +1622,8 @@ export type CompanyUncheckedUpdateWithoutInvoicesInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1525,6 +1637,7 @@ export type CompanyUncheckedUpdateWithoutInvoicesInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutQuoteSeriesInput = {
@@ -1543,6 +1656,8 @@ export type CompanyCreateWithoutQuoteSeriesInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1557,6 +1672,7 @@ export type CompanyCreateWithoutQuoteSeriesInput = {
   logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutQuoteSeriesInput = {
@@ -1576,6 +1692,8 @@ export type CompanyUncheckedCreateWithoutQuoteSeriesInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1589,6 +1707,7 @@ export type CompanyUncheckedCreateWithoutQuoteSeriesInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutQuoteSeriesInput = {
@@ -1623,6 +1742,8 @@ export type CompanyUpdateWithoutQuoteSeriesInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1637,6 +1758,7 @@ export type CompanyUpdateWithoutQuoteSeriesInput = {
   logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutQuoteSeriesInput = {
@@ -1656,6 +1778,8 @@ export type CompanyUncheckedUpdateWithoutQuoteSeriesInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1669,6 +1793,7 @@ export type CompanyUncheckedUpdateWithoutQuoteSeriesInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutQuotesInput = {
@@ -1687,6 +1812,8 @@ export type CompanyCreateWithoutQuotesInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1701,6 +1828,7 @@ export type CompanyCreateWithoutQuotesInput = {
   logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutQuotesInput = {
@@ -1720,6 +1848,8 @@ export type CompanyUncheckedCreateWithoutQuotesInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1733,6 +1863,7 @@ export type CompanyUncheckedCreateWithoutQuotesInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutQuotesInput = {
@@ -1767,6 +1898,8 @@ export type CompanyUpdateWithoutQuotesInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1781,6 +1914,7 @@ export type CompanyUpdateWithoutQuotesInput = {
   logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutQuotesInput = {
@@ -1800,6 +1934,8 @@ export type CompanyUncheckedUpdateWithoutQuotesInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1813,6 +1949,7 @@ export type CompanyUncheckedUpdateWithoutQuotesInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutStatementsInput = {
@@ -1831,6 +1968,8 @@ export type CompanyCreateWithoutStatementsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1845,6 +1984,7 @@ export type CompanyCreateWithoutStatementsInput = {
   logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutStatementsInput = {
@@ -1864,6 +2004,8 @@ export type CompanyUncheckedCreateWithoutStatementsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1877,6 +2019,7 @@ export type CompanyUncheckedCreateWithoutStatementsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutStatementsInput = {
@@ -1911,6 +2054,8 @@ export type CompanyUpdateWithoutStatementsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1925,6 +2070,7 @@ export type CompanyUpdateWithoutStatementsInput = {
   logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutStatementsInput = {
@@ -1944,6 +2090,8 @@ export type CompanyUncheckedUpdateWithoutStatementsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1957,6 +2105,7 @@ export type CompanyUncheckedUpdateWithoutStatementsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutDocumentsInput = {
@@ -1975,6 +2124,8 @@ export type CompanyCreateWithoutDocumentsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -1989,6 +2140,7 @@ export type CompanyCreateWithoutDocumentsInput = {
   logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutDocumentsInput = {
@@ -2008,6 +2160,8 @@ export type CompanyUncheckedCreateWithoutDocumentsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -2021,6 +2175,7 @@ export type CompanyUncheckedCreateWithoutDocumentsInput = {
   statements?: Prisma.StatementUncheckedCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutDocumentsInput = {
@@ -2044,6 +2199,8 @@ export type CompanyCreateWithoutLogoDocumentInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -2058,6 +2215,7 @@ export type CompanyCreateWithoutLogoDocumentInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutLogoDocumentInput = {
@@ -2076,6 +2234,8 @@ export type CompanyUncheckedCreateWithoutLogoDocumentInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -2090,6 +2250,7 @@ export type CompanyUncheckedCreateWithoutLogoDocumentInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutLogoDocumentInput = {
@@ -2124,6 +2285,8 @@ export type CompanyUpdateWithoutDocumentsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2138,6 +2301,7 @@ export type CompanyUpdateWithoutDocumentsInput = {
   logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutDocumentsInput = {
@@ -2157,6 +2321,8 @@ export type CompanyUncheckedUpdateWithoutDocumentsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2170,6 +2336,7 @@ export type CompanyUncheckedUpdateWithoutDocumentsInput = {
   statements?: Prisma.StatementUncheckedUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUpsertWithoutLogoDocumentInput = {
@@ -2199,6 +2366,8 @@ export type CompanyUpdateWithoutLogoDocumentInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2213,6 +2382,7 @@ export type CompanyUpdateWithoutLogoDocumentInput = {
   documents?: Prisma.DocumentUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutLogoDocumentInput = {
@@ -2231,6 +2401,8 @@ export type CompanyUncheckedUpdateWithoutLogoDocumentInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2245,6 +2417,7 @@ export type CompanyUncheckedUpdateWithoutLogoDocumentInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutLegacyImportsInput = {
@@ -2263,6 +2436,8 @@ export type CompanyCreateWithoutLegacyImportsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -2277,6 +2452,7 @@ export type CompanyCreateWithoutLegacyImportsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutCompanyInput
   logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutLegacyImportsInput = {
@@ -2296,6 +2472,8 @@ export type CompanyUncheckedCreateWithoutLegacyImportsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -2309,6 +2487,7 @@ export type CompanyUncheckedCreateWithoutLegacyImportsInput = {
   statements?: Prisma.StatementUncheckedCreateNestedManyWithoutCompanyInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutLegacyImportsInput = {
@@ -2343,6 +2522,8 @@ export type CompanyUpdateWithoutLegacyImportsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2357,6 +2538,7 @@ export type CompanyUpdateWithoutLegacyImportsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutCompanyNestedInput
   logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutLegacyImportsInput = {
@@ -2376,6 +2558,8 @@ export type CompanyUncheckedUpdateWithoutLegacyImportsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2389,6 +2573,7 @@ export type CompanyUncheckedUpdateWithoutLegacyImportsInput = {
   statements?: Prisma.StatementUncheckedUpdateManyWithoutCompanyNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutAuditEventsInput = {
@@ -2407,6 +2592,8 @@ export type CompanyCreateWithoutAuditEventsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -2421,6 +2608,7 @@ export type CompanyCreateWithoutAuditEventsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutCompanyInput
   logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
   legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutAuditEventsInput = {
@@ -2440,6 +2628,8 @@ export type CompanyUncheckedCreateWithoutAuditEventsInput = {
   defaultCurrency?: string
   defaultPaymentDays?: number
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: string
   invoicePlace?: string | null
   createdAt?: Date | string
@@ -2453,6 +2643,7 @@ export type CompanyUncheckedCreateWithoutAuditEventsInput = {
   statements?: Prisma.StatementUncheckedCreateNestedManyWithoutCompanyInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutAuditEventsInput = {
@@ -2487,6 +2678,8 @@ export type CompanyUpdateWithoutAuditEventsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2501,6 +2694,7 @@ export type CompanyUpdateWithoutAuditEventsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutCompanyNestedInput
   logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
   legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutAuditEventsInput = {
@@ -2520,6 +2714,8 @@ export type CompanyUncheckedUpdateWithoutAuditEventsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
   isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   legalNote?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2532,6 +2728,163 @@ export type CompanyUncheckedUpdateWithoutAuditEventsInput = {
   quotes?: Prisma.QuoteUncheckedUpdateManyWithoutCompanyNestedInput
   statements?: Prisma.StatementUncheckedUpdateManyWithoutCompanyNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
+  legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  taxNumber: string
+  registrationNumber: string
+  iban: string
+  addressLine1: string
+  postalCode: string
+  city: string
+  countryCode?: string
+  email: string
+  phone?: string | null
+  website?: string | null
+  defaultCurrency?: string
+  defaultPaymentDays?: number
+  isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
+  legalNote?: string
+  invoicePlace?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.CompanyMembershipCreateNestedManyWithoutCompanyInput
+  clients?: Prisma.ClientCreateNestedManyWithoutCompanyInput
+  invoiceSeries?: Prisma.InvoiceSeriesCreateNestedManyWithoutCompanyInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCompanyInput
+  quoteSeries?: Prisma.QuoteSeriesCreateNestedManyWithoutCompanyInput
+  quotes?: Prisma.QuoteCreateNestedManyWithoutCompanyInput
+  statements?: Prisma.StatementCreateNestedManyWithoutCompanyInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutCompanyInput
+  logoDocument?: Prisma.DocumentCreateNestedOneWithoutCompanyLogoInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutCompanyInput
+  legacyImports?: Prisma.LegacyImportRecordCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  taxNumber: string
+  registrationNumber: string
+  iban: string
+  addressLine1: string
+  postalCode: string
+  city: string
+  countryCode?: string
+  email: string
+  phone?: string | null
+  website?: string | null
+  logoDocumentId?: string | null
+  defaultCurrency?: string
+  defaultPaymentDays?: number
+  isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
+  legalNote?: string
+  invoicePlace?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutCompanyInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutCompanyInput
+  invoiceSeries?: Prisma.InvoiceSeriesUncheckedCreateNestedManyWithoutCompanyInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+  quoteSeries?: Prisma.QuoteSeriesUncheckedCreateNestedManyWithoutCompanyInput
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutCompanyInput
+  statements?: Prisma.StatementUncheckedCreateNestedManyWithoutCompanyInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutCompanyInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutCompanyInput
+  legacyImports?: Prisma.LegacyImportRecordUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutNotificationsInput, Prisma.CompanyUncheckedCreateWithoutNotificationsInput>
+}
+
+export type CompanyUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutNotificationsInput, Prisma.CompanyUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutNotificationsInput, Prisma.CompanyUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutNotificationsInput, Prisma.CompanyUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type CompanyUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  iban?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine1?: Prisma.StringFieldUpdateOperationsInput | string
+  postalCode?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legalNote?: Prisma.StringFieldUpdateOperationsInput | string
+  invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.CompanyMembershipUpdateManyWithoutCompanyNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutCompanyNestedInput
+  invoiceSeries?: Prisma.InvoiceSeriesUpdateManyWithoutCompanyNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCompanyNestedInput
+  quoteSeries?: Prisma.QuoteSeriesUpdateManyWithoutCompanyNestedInput
+  quotes?: Prisma.QuoteUpdateManyWithoutCompanyNestedInput
+  statements?: Prisma.StatementUpdateManyWithoutCompanyNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutCompanyNestedInput
+  logoDocument?: Prisma.DocumentUpdateOneWithoutCompanyLogoNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutCompanyNestedInput
+  legacyImports?: Prisma.LegacyImportRecordUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  iban?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine1?: Prisma.StringFieldUpdateOperationsInput | string
+  postalCode?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoDocumentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultPaymentDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isVatRegistered?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advancePaymentReminderEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  vatMonitoringEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legalNote?: Prisma.StringFieldUpdateOperationsInput | string
+  invoicePlace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutCompanyNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutCompanyNestedInput
+  invoiceSeries?: Prisma.InvoiceSeriesUncheckedUpdateManyWithoutCompanyNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+  quoteSeries?: Prisma.QuoteSeriesUncheckedUpdateManyWithoutCompanyNestedInput
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutCompanyNestedInput
+  statements?: Prisma.StatementUncheckedUpdateManyWithoutCompanyNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutCompanyNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutCompanyNestedInput
   legacyImports?: Prisma.LegacyImportRecordUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
@@ -2551,6 +2904,7 @@ export type CompanyCountOutputType = {
   documents: number
   auditEvents: number
   legacyImports: number
+  notifications: number
 }
 
 export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2564,6 +2918,7 @@ export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   documents?: boolean | CompanyCountOutputTypeCountDocumentsArgs
   auditEvents?: boolean | CompanyCountOutputTypeCountAuditEventsArgs
   legacyImports?: boolean | CompanyCountOutputTypeCountLegacyImportsArgs
+  notifications?: boolean | CompanyCountOutputTypeCountNotificationsArgs
 }
 
 /**
@@ -2646,6 +3001,13 @@ export type CompanyCountOutputTypeCountLegacyImportsArgs<ExtArgs extends runtime
   where?: Prisma.LegacyImportRecordWhereInput
 }
 
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
+}
+
 
 export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2664,6 +3026,8 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   defaultCurrency?: boolean
   defaultPaymentDays?: boolean
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: boolean
   invoicePlace?: boolean
   createdAt?: boolean
@@ -2679,6 +3043,7 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   logoDocument?: boolean | Prisma.Company$logoDocumentArgs<ExtArgs>
   auditEvents?: boolean | Prisma.Company$auditEventsArgs<ExtArgs>
   legacyImports?: boolean | Prisma.Company$legacyImportsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Company$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["company"]>
 
@@ -2699,6 +3064,8 @@ export type CompanySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   defaultCurrency?: boolean
   defaultPaymentDays?: boolean
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: boolean
   invoicePlace?: boolean
   createdAt?: boolean
@@ -2723,6 +3090,8 @@ export type CompanySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   defaultCurrency?: boolean
   defaultPaymentDays?: boolean
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: boolean
   invoicePlace?: boolean
   createdAt?: boolean
@@ -2747,13 +3116,15 @@ export type CompanySelectScalar = {
   defaultCurrency?: boolean
   defaultPaymentDays?: boolean
   isVatRegistered?: boolean
+  advancePaymentReminderEnabled?: boolean
+  vatMonitoringEnabled?: boolean
   legalNote?: boolean
   invoicePlace?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "taxNumber" | "registrationNumber" | "iban" | "addressLine1" | "postalCode" | "city" | "countryCode" | "email" | "phone" | "website" | "logoDocumentId" | "defaultCurrency" | "defaultPaymentDays" | "isVatRegistered" | "legalNote" | "invoicePlace" | "createdAt" | "updatedAt", ExtArgs["result"]["company"]>
+export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "taxNumber" | "registrationNumber" | "iban" | "addressLine1" | "postalCode" | "city" | "countryCode" | "email" | "phone" | "website" | "logoDocumentId" | "defaultCurrency" | "defaultPaymentDays" | "isVatRegistered" | "advancePaymentReminderEnabled" | "vatMonitoringEnabled" | "legalNote" | "invoicePlace" | "createdAt" | "updatedAt", ExtArgs["result"]["company"]>
 export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | Prisma.Company$membershipsArgs<ExtArgs>
   clients?: boolean | Prisma.Company$clientsArgs<ExtArgs>
@@ -2766,6 +3137,7 @@ export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   logoDocument?: boolean | Prisma.Company$logoDocumentArgs<ExtArgs>
   auditEvents?: boolean | Prisma.Company$auditEventsArgs<ExtArgs>
   legacyImports?: boolean | Prisma.Company$legacyImportsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Company$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CompanyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2789,6 +3161,7 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     logoDocument: Prisma.$DocumentPayload<ExtArgs> | null
     auditEvents: Prisma.$AuditEventPayload<ExtArgs>[]
     legacyImports: Prisma.$LegacyImportRecordPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2807,6 +3180,8 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     defaultCurrency: string
     defaultPaymentDays: number
     isVatRegistered: boolean
+    advancePaymentReminderEnabled: boolean
+    vatMonitoringEnabled: boolean
     legalNote: string
     invoicePlace: string | null
     createdAt: Date
@@ -3216,6 +3591,7 @@ export interface Prisma__CompanyClient<T, Null = never, ExtArgs extends runtime.
   logoDocument<T extends Prisma.Company$logoDocumentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$logoDocumentArgs<ExtArgs>>): Prisma.Prisma__DocumentClient<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   auditEvents<T extends Prisma.Company$auditEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$auditEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   legacyImports<T extends Prisma.Company$legacyImportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$legacyImportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LegacyImportRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.Company$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3261,6 +3637,8 @@ export interface CompanyFieldRefs {
   readonly defaultCurrency: Prisma.FieldRef<"Company", 'String'>
   readonly defaultPaymentDays: Prisma.FieldRef<"Company", 'Int'>
   readonly isVatRegistered: Prisma.FieldRef<"Company", 'Boolean'>
+  readonly advancePaymentReminderEnabled: Prisma.FieldRef<"Company", 'Boolean'>
+  readonly vatMonitoringEnabled: Prisma.FieldRef<"Company", 'Boolean'>
   readonly legalNote: Prisma.FieldRef<"Company", 'String'>
   readonly invoicePlace: Prisma.FieldRef<"Company", 'String'>
   readonly createdAt: Prisma.FieldRef<"Company", 'DateTime'>
@@ -3922,6 +4300,30 @@ export type Company$legacyImportsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.LegacyImportRecordScalarFieldEnum | Prisma.LegacyImportRecordScalarFieldEnum[]
+}
+
+/**
+ * Company.notifications
+ */
+export type Company$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
 }
 
 /**

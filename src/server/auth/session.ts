@@ -105,6 +105,8 @@ export const requireCompanyAccess = cache(async (companyId: string) => {
           defaultCurrency: true,
           legalNote: true,
           logoDocumentId: true,
+          advancePaymentReminderEnabled: true,
+          vatMonitoringEnabled: true,
         },
       },
     },

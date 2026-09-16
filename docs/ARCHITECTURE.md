@@ -60,6 +60,12 @@ Stari XSLT je referenca za razpored: izdajatelj, prejemnik, podatki računa, obj
 
 `src/domain/payments/upn.ts` že pravilno pripravi 20 vrstic UPN QR, znesek v centih in trimestno vsoto dolžin prvih 19 polj. Sam izris kode mora v naslednji fazi zagotoviti QR različico 15, ECC M, ISO-8859-2 in ECI 000004 ter biti preverjen z več slovenskimi mobilnimi bankami.
 
+## Obvestila
+
+Obvestila se sinhronizirajo ob uporabi prijavljenega dela aplikacije. `dedupeKey` prepreči podvajanje istega opozorila za uporabnika, podjetje in obdobje. `groupKey` poveže prvi in zadnji opomnik iste mesečne akontacije, zato zaključitev opravila zapre oba zapisa. Vsaka sprememba je omejena na prijavljenega uporabnika, zaključitev akontacije pa se zapiše tudi v `AuditEvent`.
+
+DDV ocena se izračuna iz skupne vrednosti izdanih računov tekočega koledarskega leta. Ker računovodska aplikacija ne pozna nujno vseh davčnih izjem in poslov zunaj nje, je rezultat namenoma označen kot informativen.
+
 ## Produkcijska varnost
 
 - Caddy zagotovi TLS; aplikacija ni neposredno izpostavljena internetu.

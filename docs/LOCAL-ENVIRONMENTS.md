@@ -295,8 +295,8 @@ cd C:\Users\blazb\Documents\LocalProjects\ProRacuni\proracuni-live
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 $backupDirectory = "C:\Users\blazb\Documents\LocalProjects\ProRacuni\database-backups"
 New-Item -ItemType Directory -Force $backupDirectory
-docker exec proracuni-database-1 pg_dump -U proracuni -d proracuni -Fc --no-owner --no-privileges -f "/tmp/proracuni-$stamp.dump"
-docker cp "proracuni-database-1:/tmp/proracuni-$stamp.dump" "$backupDirectory\proracuni-$stamp.dump"
+docker compose exec -T database pg_dump -U proracuni -d proracuni -Fc --no-owner --no-privileges -f "/tmp/proracuni-$stamp.dump"
+docker compose cp "database:/tmp/proracuni-$stamp.dump" "$backupDirectory\proracuni-$stamp.dump"
 Get-Item "$backupDirectory\proracuni-$stamp.dump" | Select-Object Name, Length, LastWriteTime
 ```
 

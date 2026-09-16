@@ -115,6 +115,8 @@ export async function createCompanyAction(_state: ActionState, formData: FormDat
 
 const companyUpdateSchema = companySchema.extend({
   legalNote: z.string().trim().min(3, "Vnesite pravno opombo za račun.").max(500),
+  advancePaymentReminderEnabled: z.preprocess((value) => value === "on", z.boolean()),
+  vatMonitoringEnabled: z.preprocess((value) => value === "on", z.boolean()),
 });
 
 export async function updateCompanyAction(companyId: string, _state: ActionState, formData: FormData): Promise<ActionState> {

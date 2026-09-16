@@ -36,6 +36,8 @@
 - predlog ujemanja po znesku, sklicu in datumu z obvezno ročno potrditvijo
 - prihodki, odprte terjatve, starost terjatev in izvoz CSV
 
+Izvedeno: interaktivni mesečni pregled izdanih računov in evidentiranih plačil, letne primerjave, povprečje in mediana, največje stranke, struktura postavk ter pregled znanih in neznanih stanj plačil. Še odprto: CSV izpiski, napredno ujemanje plačil in izvoz analitike.
+
 ## Faza 5 - produkcija
 
 - avtomatski testi dovoljenj med podjetji, računskih vsot in številčenja

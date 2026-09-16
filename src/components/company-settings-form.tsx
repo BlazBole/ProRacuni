@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import Image from "next/image";
-import { Building2, ImagePlus, Save } from "lucide-react";
+import { BellRing, Building2, ImagePlus, Save } from "lucide-react";
 import { updateCompanyAction } from "@/app/companies/actions";
 import { initialActionState } from "@/lib/action-state";
 
@@ -22,6 +22,8 @@ type EditableCompany = {
   defaultPaymentDays: number;
   legalNote: string;
   logoDocumentId: string | null;
+  advancePaymentReminderEnabled: boolean;
+  vatMonitoringEnabled: boolean;
 };
 
 function ErrorText({ errors }: { errors?: string[] }) {
@@ -53,6 +55,13 @@ export function CompanySettingsForm({ company }: { company: EditableCompany }) {
     <div className="logo-settings">
       <div className="logo-preview">{company.logoDocumentId ? <Image src={`/api/documents/${company.logoDocumentId}`} alt={`Logotip ${company.name}`} width={180} height={112} unoptimized /> : <span><ImagePlus size={23} />Brez logotipa</span>}</div>
       <div className="logo-controls"><label><span>Nov logotip (PNG, JPG ali WEBP)</span><input className="file-input" name="logo" type="file" accept="image/png,image/jpeg,image/webp" /><ErrorText errors={state.fieldErrors?.logo} /></label>{company.logoDocumentId && <label className="checkbox-row"><input name="removeLogo" type="checkbox" />Odstrani trenutni logotip</label>}<small>Novi logotip zamenja trenutnega. Največja velikost je 1 MB.</small></div>
+    </div>
+    <div className="notification-settings-block">
+      <div className="form-section-heading"><div><h2>Obvestila računovodje</h2><p>Določite, katera samodejna opozorila veljajo za to podjetje.</p></div><span className="form-heading-icon"><BellRing size={20} /></span></div>
+      <div className="notification-setting-options">
+        <label className="setting-toggle"><input name="advancePaymentReminderEnabled" type="checkbox" defaultChecked={company.advancePaymentReminderEnabled} /><span><strong>Opomniki za akontacijo</strong><small>Prvi opomnik 10. in zadnji opomnik 18. v mesecu za plačilo do 20.</small></span></label>
+        <label className="setting-toggle"><input name="vatMonitoringEnabled" type="checkbox" defaultChecked={company.vatMonitoringEnabled} /><span><strong>Spremljanje DDV mej</strong><small>Ocena prometa iz izdanih računov ter opozorila pri 50.000 €, nad 60.000 € in nad 66.000 €.</small></span></label>
+      </div>
     </div>
     <div className="entity-form-actions"><button className="primary-button" disabled={pending} type="submit"><Save size={17} />{pending ? "Shranjevanje ..." : "Shrani spremembe"}</button></div>
   </form>;

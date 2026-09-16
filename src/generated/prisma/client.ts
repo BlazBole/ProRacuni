@@ -142,6 +142,11 @@ export type LegacyImportRecord = Prisma.LegacyImportRecordModel
  */
 export type AuditEvent = Prisma.AuditEventModel
 /**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
  * Model AuthRateLimit
  * 
  */

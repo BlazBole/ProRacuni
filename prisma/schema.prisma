@@ -94,6 +94,20 @@ enum StatementSource {
   CSV_IMPORT
 }
 
+enum NotificationType {
+  ADVANCE_PAYMENT_FIRST
+  ADVANCE_PAYMENT_FINAL
+  VAT_APPROACHING
+  VAT_NEXT_YEAR_THRESHOLD
+  VAT_IMMEDIATE_THRESHOLD
+}
+
+enum NotificationSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
 model User {
   id             String              @id @default(uuid()) @db.Uuid
   email          String              @unique @db.VarChar(254)
@@ -107,6 +121,7 @@ model User {
   mfaChallenges  MfaChallenge[]
   passwordResets PasswordReset[]
   memberships    CompanyMembership[]
+  notifications  Notification[]
   auditEvents    AuditEvent[]
 
   @@map("users")
@@ -196,6 +211,8 @@ model Company {
   defaultCurrency     String              @default("EUR") @db.Char(3)
   defaultPaymentDays  Int                 @default(8)
   isVatRegistered     Boolean             @default(false)
+  advancePaymentReminderEnabled Boolean   @default(true)
+  vatMonitoringEnabled Boolean            @default(true)
   legalNote           String              @default("DDV ni obračunan na podlagi 1. odstavka 94. člena ZDDV-1 (nismo zavezanci za DDV).") @db.VarChar(500)
   invoicePlace        String?             @db.VarChar(120)
   createdAt           DateTime            @default(now())
@@ -211,6 +228,7 @@ model Company {
   logoDocument        Document?           @relation("CompanyLogo", fields: [logoDocumentId], references: [id], onDelete: SetNull)
   auditEvents         AuditEvent[]
   legacyImports       LegacyImportRecord[]
+  notifications       Notification[]
 
   @@unique([countryCode, taxNumber])
   @@unique([countryCode, registrationNumber])
@@ -516,6 +534,32 @@ model AuditEvent {
   @@index([companyId, createdAt])
   @@index([actorUserId, createdAt])
   @@map("audit_events")
+}
+
+model Notification {
+  id          String               @id @default(uuid()) @db.Uuid
+  userId      String               @db.Uuid
+  companyId   String               @db.Uuid
+  type        NotificationType
+  severity    NotificationSeverity
+  dedupeKey   String               @db.VarChar(180)
+  groupKey    String?              @db.VarChar(180)
+  title       String               @db.VarChar(200)
+  message     String               @db.VarChar(1000)
+  href        String?              @db.VarChar(500)
+  occurredAt  DateTime             @default(now())
+  readAt      DateTime?
+  resolvedAt  DateTime?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  user        User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company     Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, resolvedAt, occurredAt])
+  @@index([companyId, type])
+  @@index([userId, groupKey])
+  @@map("notifications")
 }
 
 model AuthRateLimit {

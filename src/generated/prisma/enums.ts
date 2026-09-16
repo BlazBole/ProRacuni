@@ -133,3 +133,23 @@ export const StatementSource = {
 } as const
 
 export type StatementSource = (typeof StatementSource)[keyof typeof StatementSource]
+
+
+export const NotificationType = {
+  ADVANCE_PAYMENT_FIRST: 'ADVANCE_PAYMENT_FIRST',
+  ADVANCE_PAYMENT_FINAL: 'ADVANCE_PAYMENT_FINAL',
+  VAT_APPROACHING: 'VAT_APPROACHING',
+  VAT_NEXT_YEAR_THRESHOLD: 'VAT_NEXT_YEAR_THRESHOLD',
+  VAT_IMMEDIATE_THRESHOLD: 'VAT_IMMEDIATE_THRESHOLD'
+} as const
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
+export const NotificationSeverity = {
+  INFO: 'INFO',
+  WARNING: 'WARNING',
+  CRITICAL: 'CRITICAL'
+} as const
+
+export type NotificationSeverity = (typeof NotificationSeverity)[keyof typeof NotificationSeverity]

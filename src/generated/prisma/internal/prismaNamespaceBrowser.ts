@@ -71,6 +71,7 @@ export const ModelName = {
   Document: 'Document',
   LegacyImportRecord: 'LegacyImportRecord',
   AuditEvent: 'AuditEvent',
+  Notification: 'Notification',
   AuthRateLimit: 'AuthRateLimit'
 } as const
 
@@ -182,6 +183,8 @@ export const CompanyScalarFieldEnum = {
   defaultCurrency: 'defaultCurrency',
   defaultPaymentDays: 'defaultPaymentDays',
   isVatRegistered: 'isVatRegistered',
+  advancePaymentReminderEnabled: 'advancePaymentReminderEnabled',
+  vatMonitoringEnabled: 'vatMonitoringEnabled',
   legalNote: 'legalNote',
   invoicePlace: 'invoicePlace',
   createdAt: 'createdAt',
@@ -445,6 +448,27 @@ export const AuditEventScalarFieldEnum = {
 } as const
 
 export type AuditEventScalarFieldEnum = (typeof AuditEventScalarFieldEnum)[keyof typeof AuditEventScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  companyId: 'companyId',
+  type: 'type',
+  severity: 'severity',
+  dedupeKey: 'dedupeKey',
+  groupKey: 'groupKey',
+  title: 'title',
+  message: 'message',
+  href: 'href',
+  occurredAt: 'occurredAt',
+  readAt: 'readAt',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const AuthRateLimitScalarFieldEnum = {
