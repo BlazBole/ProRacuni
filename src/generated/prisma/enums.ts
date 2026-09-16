@@ -56,6 +56,14 @@ export const ChallengeStatus = {
 export type ChallengeStatus = (typeof ChallengeStatus)[keyof typeof ChallengeStatus]
 
 
+export const PasswordResetPurpose = {
+  FORGOT_PASSWORD: 'FORGOT_PASSWORD',
+  CHANGE_PASSWORD: 'CHANGE_PASSWORD'
+} as const
+
+export type PasswordResetPurpose = (typeof PasswordResetPurpose)[keyof typeof PasswordResetPurpose]
+
+
 export const ClientType = {
   INDIVIDUAL: 'INDIVIDUAL',
   BUSINESS: 'BUSINESS'

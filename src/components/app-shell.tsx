@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Bell, Building2, ChevronDown, ClipboardList, FileText, LayoutDashboard, LogOut, Menu, Plus, Settings, Users, X } from "lucide-react";
+import { BarChart3, Bell, Building2, ChevronDown, ClipboardList, FileText, LayoutDashboard, LogOut, Menu, Plus, Settings, UserRound, Users, X } from "lucide-react";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { logoutAction } from "@/app/auth-actions";
@@ -23,6 +23,7 @@ export function AppShell({ children, user, company }: {
     { href: `${base}/analytics`, label: "Statistika", icon: BarChart3 },
   ] : [
     { href: "/companies", label: "Moja podjetja", icon: Building2, exact: true },
+    { href: "/profile", label: "Moj profil", icon: UserRound, exact: true },
   ];
   const initials = user.displayName.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
   const companyInitials = company?.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
@@ -58,7 +59,8 @@ export function AppShell({ children, user, company }: {
 
         <div className="sidebar-spacer" />
         {company && <Link className="nav-link" href={`${base}/settings`} onClick={() => setMobileOpen(false)}><Settings size={19} />Nastavitve podjetja</Link>}
-        <div className="user-card"><span className="user-avatar">{initials}</span><span><strong>{user.displayName}</strong><small>{user.email}</small></span><form action={logoutAction}><button className="logout-button" type="submit" title="Odjava" aria-label="Odjava"><LogOut size={16} /></button></form></div>
+        {company && <Link className="nav-link" href="/profile" onClick={() => setMobileOpen(false)}><UserRound size={19} />Moj profil</Link>}
+        <div className="user-card"><Link className="user-profile-link" href="/profile" onClick={() => setMobileOpen(false)}><span className="user-avatar">{initials}</span><span><strong>{user.displayName}</strong><small>{user.email}</small></span></Link><form action={logoutAction}><button className="logout-button" type="submit" title="Odjava" aria-label="Odjava"><LogOut size={16} /></button></form></div>
       </aside>
 
       {mobileOpen && <button className="backdrop" aria-label="Zapri meni" onClick={() => setMobileOpen(false)} />}

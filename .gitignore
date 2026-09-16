@@ -22,6 +22,7 @@
 /legacy-data/
 /data/
 /tmp/
+/backups/
 
 # misc
 .DS_Store

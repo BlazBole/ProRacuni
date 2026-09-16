@@ -12,15 +12,9 @@ import { createSession, revokeCurrentSession } from "@/server/auth/session";
 import { tokensMatch } from "@/server/auth/tokens";
 import { clearRateLimit, consumeRateLimit } from "@/server/auth/rate-limit";
 import { getRequestContext, hashRateLimitKey } from "@/server/auth/request-context";
+import { passwordSchema } from "@/domain/auth/password-policy";
 
 const emailSchema = z.string().trim().toLowerCase().email("Vnesite veljaven e-poštni naslov.").max(254);
-const passwordSchema = z.string()
-  .min(12, "Geslo mora imeti najmanj 12 znakov.")
-  .max(128, "Geslo je predolgo.")
-  .regex(/[a-zčšž]/, "Geslo mora vsebovati malo črko.")
-  .regex(/[A-ZČŠŽ]/, "Geslo mora vsebovati veliko črko.")
-  .regex(/[0-9]/, "Geslo mora vsebovati številko.");
-
 const registerSchema = z.object({
   displayName: z.string().trim().min(2, "Vnesite ime in priimek.").max(160),
   email: emailSchema,

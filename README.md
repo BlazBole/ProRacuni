@@ -2,7 +2,7 @@
 
 Produkcijsko usmerjeno ogrodje računovodske aplikacije za manjša slovenska podjetja, ki niso zavezanci za DDV. Uporabniški vmesnik je slovenski, koda in podatkovni model pa sta poenotena v angleščini.
 
-Različica 0.5.0 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, račune ter sledljive ponudbe oziroma predračune. Dodan je preverljiv in ponovljiv uvoz starih SQL izvozov za ProInstrukcije in Stantehniko.
+Različica 0.6.0 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, varno obnovitev in spremembo gesla, profil računovodje, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, filtriranje računov ter sledljive ponudbe oziroma predračune. Dodan je preverljiv in ponovljiv uvoz starih SQL izvozov za ProInstrukcije in Stantehniko.
 
 ## Tehnologije
 
@@ -55,11 +55,15 @@ Potrebujete Node.js 24 LTS, Docker Desktop oziroma Docker Engine z dodatkom Comp
 
 - registracija računovodje in potrditev e-pošte s šestmestno kodo;
 - prijava z geslom in obvezno MFA kodo ob vsaki novi seji;
+- samostojna obnovitev pozabljenega gesla z enkratno e-poštno kodo;
+- profil računovodje in sprememba gesla s trenutnim geslom ter e-poštno kodo;
+- preklic vseh aktivnih sej po uspešni spremembi gesla;
 - neprozoren `HttpOnly` sejni piškotek, zgoščen žeton in preklic seje v PostgreSQL;
 - omejevanje prijavnih poskusov, pet poskusov kode in desetminutna veljavnost;
 - nadzorna plošča računovodje z vsemi podjetji;
 - dodajanje podjetja, zasebni logotip in članstvo `OWNER`;
 - pogled podjetja z dejanskimi statistikami, strankami in računi;
+- strežniško iskanje, filtriranje in paginacija računov;
 - dodajanje fizične ali pravne osebe;
 - shranjevanje osnutka računa z delom, materialom, stroški, lokacijo in opombo;
 - naknadno urejanje vseh podatkov in postavk shranjenega osnutka;
@@ -125,17 +129,16 @@ DNS zapis domene mora kazati na strežnik, vrata 80 in 443 morajo biti odprta, a
 
 Najbolj smiselna naslednja faza je urejanje strank, delna plačila, preklic/podvajanje računa in pošiljanje PDF-ja po e-pošti.
 
-### Drop-in nadgradnja iz različice 0.2 ali 0.3
+### Drop-in nadgradnja iz različice 0.5.0
 
 1. Razširite ZIP in vsebino mape `proracuni` prekopirajte čez obstoječo mapo. Datoteka `.env` ni vključena in ostane nespremenjena.
 2. Zaženite `docker compose --profile development up --build -d`.
 3. Preverite stanje z `docker compose --profile development ps -a`.
 
-Ta različica vsebuje novo migracijo za ponudbe. Storitev `migrate` jo ob Docker zagonu izvede samodejno in se mora zaključiti z `Exited (0)`. Obstoječi računi in podatki ostanejo ohranjeni.
+Ta različica vsebuje novo migracijo za varen tok spremembe gesla. Storitev `migrate` jo ob Docker zagonu izvede samodejno in se mora zaključiti z `Exited (0)`. Obstoječi uporabniki, podjetja, računi in podatki ostanejo ohranjeni.
 
 ## Pomembne meje te faze
 
-- Geslo je mogoče ponastaviti samo s skrbniškim posegom; uporabniški tok »pozabljeno geslo« sledi v naslednji fazi.
 - Urejanje podjetij je vključeno; urejanje in arhiviranje strank sledi v naslednji fazi.
 - Račun je mogoče shraniti, izdati in v celoti označiti kot plačan; delna plačila in preklic sledijo.
 - UPN QR se izriše v PDF-ju z ECI ISO-8859-2. Pred produkcijsko uporabo ga je treba preizkusiti v več slovenskih mobilnih bankah.

@@ -1,5 +1,7 @@
 # Varnost
 
+Obnovitev in sprememba gesla uporabljata desetminutno šestmestno e-poštno kodo. V bazi je shranjen samo njen zgoščen odtis, zahteva dovoljuje največ pet napačnih poskusov, po uspešni spremembi pa se prekličejo vse uporabnikove aktivne seje. Javni obrazec vedno vrne enak tok ne glede na to, ali e-poštni naslov obstaja.
+
 ## Nujno pred nadaljnjim delom
 
 V javnem repozitoriju stare aplikacije je v izvorni kodi zapisan MySQL povezovalni niz z uporabniškim imenom in geslom. To poverilnico obravnavajte kot razkrito: takoj zamenjajte geslo ali uporabnika, omejite dostop po omrežju, preglejte dnevnike in skrivnost odstranite tudi iz zgodovine Git. ProRačuni te vrednosti ne kopira.

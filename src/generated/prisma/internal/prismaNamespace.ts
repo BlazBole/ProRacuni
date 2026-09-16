@@ -2093,9 +2093,12 @@ export const PasswordResetScalarFieldEnum = {
   userId: 'userId',
   selector: 'selector',
   verifierHash: 'verifierHash',
+  purpose: 'purpose',
   status: 'status',
+  attemptCount: 'attemptCount',
   expiresAt: 'expiresAt',
   consumedAt: 'consumedAt',
+  requestedIpHash: 'requestedIpHash',
   createdAt: 'createdAt'
 } as const
 
@@ -2546,6 +2549,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PasswordResetPurpose'
+ */
+export type EnumPasswordResetPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PasswordResetPurpose'>
+    
+
+
+/**
+ * Reference to a field of type 'PasswordResetPurpose[]'
+ */
+export type ListEnumPasswordResetPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PasswordResetPurpose[]'>
     
 
 

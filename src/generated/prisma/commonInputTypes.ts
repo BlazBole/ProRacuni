@@ -257,6 +257,23 @@ export type IntWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntFilter<$PrismaModel>
 }
 
+export type EnumPasswordResetPurposeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PasswordResetPurpose | Prisma.EnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.PasswordResetPurpose[] | Prisma.ListEnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PasswordResetPurpose[] | Prisma.ListEnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPasswordResetPurposeFilter<$PrismaModel> | $Enums.PasswordResetPurpose
+}
+
+export type EnumPasswordResetPurposeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PasswordResetPurpose | Prisma.EnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.PasswordResetPurpose[] | Prisma.ListEnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PasswordResetPurpose[] | Prisma.ListEnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPasswordResetPurposeWithAggregatesFilter<$PrismaModel> | $Enums.PasswordResetPurpose
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPasswordResetPurposeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPasswordResetPurposeFilter<$PrismaModel>
+}
+
 export type UuidNullableFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
@@ -841,6 +858,23 @@ export type NestedFloatFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatFilter<$PrismaModel> | number
+}
+
+export type NestedEnumPasswordResetPurposeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PasswordResetPurpose | Prisma.EnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.PasswordResetPurpose[] | Prisma.ListEnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PasswordResetPurpose[] | Prisma.ListEnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPasswordResetPurposeFilter<$PrismaModel> | $Enums.PasswordResetPurpose
+}
+
+export type NestedEnumPasswordResetPurposeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PasswordResetPurpose | Prisma.EnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.PasswordResetPurpose[] | Prisma.ListEnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PasswordResetPurpose[] | Prisma.ListEnumPasswordResetPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPasswordResetPurposeWithAggregatesFilter<$PrismaModel> | $Enums.PasswordResetPurpose
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPasswordResetPurposeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPasswordResetPurposeFilter<$PrismaModel>
 }
 
 export type NestedUuidNullableFilter<$PrismaModel = never> = {

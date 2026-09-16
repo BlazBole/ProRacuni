@@ -153,9 +153,12 @@ export const PasswordResetScalarFieldEnum = {
   userId: 'userId',
   selector: 'selector',
   verifierHash: 'verifierHash',
+  purpose: 'purpose',
   status: 'status',
+  attemptCount: 'attemptCount',
   expiresAt: 'expiresAt',
   consumedAt: 'consumedAt',
+  requestedIpHash: 'requestedIpHash',
   createdAt: 'createdAt'
 } as const
 

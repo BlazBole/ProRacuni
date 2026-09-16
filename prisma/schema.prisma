@@ -39,6 +39,11 @@ enum ChallengeStatus {
   REVOKED
 }
 
+enum PasswordResetPurpose {
+  FORGOT_PASSWORD
+  CHANGE_PASSWORD
+}
+
 enum ClientType {
   INDIVIDUAL
   BUSINESS
@@ -157,15 +162,18 @@ model MfaChallenge {
 }
 
 model PasswordReset {
-  id           String          @id @default(uuid()) @db.Uuid
-  userId       String          @db.Uuid
-  selector     String          @unique @db.VarChar(64)
-  verifierHash String          @db.Char(64)
-  status       ChallengeStatus @default(PENDING)
-  expiresAt    DateTime
-  consumedAt   DateTime?
-  createdAt    DateTime        @default(now())
-  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id              String               @id @default(uuid()) @db.Uuid
+  userId          String               @db.Uuid
+  selector        String               @unique @db.VarChar(64)
+  verifierHash    String               @db.Char(64)
+  purpose         PasswordResetPurpose @default(FORGOT_PASSWORD)
+  status          ChallengeStatus      @default(PENDING)
+  attemptCount    Int                  @default(0)
+  expiresAt       DateTime
+  consumedAt      DateTime?
+  requestedIpHash String?              @db.Char(64)
+  createdAt       DateTime             @default(now())
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([expiresAt])
   @@map("password_resets")

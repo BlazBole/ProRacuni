@@ -20,8 +20,18 @@ export type PasswordResetModel = runtime.Types.Result.DefaultSelection<Prisma.$P
 
 export type AggregatePasswordReset = {
   _count: PasswordResetCountAggregateOutputType | null
+  _avg: PasswordResetAvgAggregateOutputType | null
+  _sum: PasswordResetSumAggregateOutputType | null
   _min: PasswordResetMinAggregateOutputType | null
   _max: PasswordResetMaxAggregateOutputType | null
+}
+
+export type PasswordResetAvgAggregateOutputType = {
+  attemptCount: number | null
+}
+
+export type PasswordResetSumAggregateOutputType = {
+  attemptCount: number | null
 }
 
 export type PasswordResetMinAggregateOutputType = {
@@ -29,9 +39,12 @@ export type PasswordResetMinAggregateOutputType = {
   userId: string | null
   selector: string | null
   verifierHash: string | null
+  purpose: $Enums.PasswordResetPurpose | null
   status: $Enums.ChallengeStatus | null
+  attemptCount: number | null
   expiresAt: Date | null
   consumedAt: Date | null
+  requestedIpHash: string | null
   createdAt: Date | null
 }
 
@@ -40,9 +53,12 @@ export type PasswordResetMaxAggregateOutputType = {
   userId: string | null
   selector: string | null
   verifierHash: string | null
+  purpose: $Enums.PasswordResetPurpose | null
   status: $Enums.ChallengeStatus | null
+  attemptCount: number | null
   expiresAt: Date | null
   consumedAt: Date | null
+  requestedIpHash: string | null
   createdAt: Date | null
 }
 
@@ -51,22 +67,36 @@ export type PasswordResetCountAggregateOutputType = {
   userId: number
   selector: number
   verifierHash: number
+  purpose: number
   status: number
+  attemptCount: number
   expiresAt: number
   consumedAt: number
+  requestedIpHash: number
   createdAt: number
   _all: number
 }
 
+
+export type PasswordResetAvgAggregateInputType = {
+  attemptCount?: true
+}
+
+export type PasswordResetSumAggregateInputType = {
+  attemptCount?: true
+}
 
 export type PasswordResetMinAggregateInputType = {
   id?: true
   userId?: true
   selector?: true
   verifierHash?: true
+  purpose?: true
   status?: true
+  attemptCount?: true
   expiresAt?: true
   consumedAt?: true
+  requestedIpHash?: true
   createdAt?: true
 }
 
@@ -75,9 +105,12 @@ export type PasswordResetMaxAggregateInputType = {
   userId?: true
   selector?: true
   verifierHash?: true
+  purpose?: true
   status?: true
+  attemptCount?: true
   expiresAt?: true
   consumedAt?: true
+  requestedIpHash?: true
   createdAt?: true
 }
 
@@ -86,9 +119,12 @@ export type PasswordResetCountAggregateInputType = {
   userId?: true
   selector?: true
   verifierHash?: true
+  purpose?: true
   status?: true
+  attemptCount?: true
   expiresAt?: true
   consumedAt?: true
+  requestedIpHash?: true
   createdAt?: true
   _all?: true
 }
@@ -131,6 +167,18 @@ export type PasswordResetAggregateArgs<ExtArgs extends runtime.Types.Extensions.
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: PasswordResetAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: PasswordResetSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: PasswordResetMinAggregateInputType
@@ -161,6 +209,8 @@ export type PasswordResetGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   _count?: PasswordResetCountAggregateInputType | true
+  _avg?: PasswordResetAvgAggregateInputType
+  _sum?: PasswordResetSumAggregateInputType
   _min?: PasswordResetMinAggregateInputType
   _max?: PasswordResetMaxAggregateInputType
 }
@@ -170,11 +220,16 @@ export type PasswordResetGroupByOutputType = {
   userId: string
   selector: string
   verifierHash: string
+  purpose: $Enums.PasswordResetPurpose
   status: $Enums.ChallengeStatus
+  attemptCount: number
   expiresAt: Date
   consumedAt: Date | null
+  requestedIpHash: string | null
   createdAt: Date
   _count: PasswordResetCountAggregateOutputType | null
+  _avg: PasswordResetAvgAggregateOutputType | null
+  _sum: PasswordResetSumAggregateOutputType | null
   _min: PasswordResetMinAggregateOutputType | null
   _max: PasswordResetMaxAggregateOutputType | null
 }
@@ -202,9 +257,12 @@ export type PasswordResetWhereInput = {
   userId?: Prisma.UuidFilter<"PasswordReset"> | string
   selector?: Prisma.StringFilter<"PasswordReset"> | string
   verifierHash?: Prisma.StringFilter<"PasswordReset"> | string
+  purpose?: Prisma.EnumPasswordResetPurposeFilter<"PasswordReset"> | $Enums.PasswordResetPurpose
   status?: Prisma.EnumChallengeStatusFilter<"PasswordReset"> | $Enums.ChallengeStatus
+  attemptCount?: Prisma.IntFilter<"PasswordReset"> | number
   expiresAt?: Prisma.DateTimeFilter<"PasswordReset"> | Date | string
   consumedAt?: Prisma.DateTimeNullableFilter<"PasswordReset"> | Date | string | null
+  requestedIpHash?: Prisma.StringNullableFilter<"PasswordReset"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PasswordReset"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -214,9 +272,12 @@ export type PasswordResetOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   selector?: Prisma.SortOrder
   verifierHash?: Prisma.SortOrder
+  purpose?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  attemptCount?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   consumedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestedIpHash?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
@@ -229,9 +290,12 @@ export type PasswordResetWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.PasswordResetWhereInput | Prisma.PasswordResetWhereInput[]
   userId?: Prisma.UuidFilter<"PasswordReset"> | string
   verifierHash?: Prisma.StringFilter<"PasswordReset"> | string
+  purpose?: Prisma.EnumPasswordResetPurposeFilter<"PasswordReset"> | $Enums.PasswordResetPurpose
   status?: Prisma.EnumChallengeStatusFilter<"PasswordReset"> | $Enums.ChallengeStatus
+  attemptCount?: Prisma.IntFilter<"PasswordReset"> | number
   expiresAt?: Prisma.DateTimeFilter<"PasswordReset"> | Date | string
   consumedAt?: Prisma.DateTimeNullableFilter<"PasswordReset"> | Date | string | null
+  requestedIpHash?: Prisma.StringNullableFilter<"PasswordReset"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PasswordReset"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "selector">
@@ -241,13 +305,18 @@ export type PasswordResetOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   selector?: Prisma.SortOrder
   verifierHash?: Prisma.SortOrder
+  purpose?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  attemptCount?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   consumedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestedIpHash?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.PasswordResetCountOrderByAggregateInput
+  _avg?: Prisma.PasswordResetAvgOrderByAggregateInput
   _max?: Prisma.PasswordResetMaxOrderByAggregateInput
   _min?: Prisma.PasswordResetMinOrderByAggregateInput
+  _sum?: Prisma.PasswordResetSumOrderByAggregateInput
 }
 
 export type PasswordResetScalarWhereWithAggregatesInput = {
@@ -258,9 +327,12 @@ export type PasswordResetScalarWhereWithAggregatesInput = {
   userId?: Prisma.UuidWithAggregatesFilter<"PasswordReset"> | string
   selector?: Prisma.StringWithAggregatesFilter<"PasswordReset"> | string
   verifierHash?: Prisma.StringWithAggregatesFilter<"PasswordReset"> | string
+  purpose?: Prisma.EnumPasswordResetPurposeWithAggregatesFilter<"PasswordReset"> | $Enums.PasswordResetPurpose
   status?: Prisma.EnumChallengeStatusWithAggregatesFilter<"PasswordReset"> | $Enums.ChallengeStatus
+  attemptCount?: Prisma.IntWithAggregatesFilter<"PasswordReset"> | number
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"PasswordReset"> | Date | string
   consumedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PasswordReset"> | Date | string | null
+  requestedIpHash?: Prisma.StringNullableWithAggregatesFilter<"PasswordReset"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PasswordReset"> | Date | string
 }
 
@@ -268,9 +340,12 @@ export type PasswordResetCreateInput = {
   id?: string
   selector: string
   verifierHash: string
+  purpose?: $Enums.PasswordResetPurpose
   status?: $Enums.ChallengeStatus
+  attemptCount?: number
   expiresAt: Date | string
   consumedAt?: Date | string | null
+  requestedIpHash?: string | null
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPasswordResetsInput
 }
@@ -280,9 +355,12 @@ export type PasswordResetUncheckedCreateInput = {
   userId: string
   selector: string
   verifierHash: string
+  purpose?: $Enums.PasswordResetPurpose
   status?: $Enums.ChallengeStatus
+  attemptCount?: number
   expiresAt: Date | string
   consumedAt?: Date | string | null
+  requestedIpHash?: string | null
   createdAt?: Date | string
 }
 
@@ -290,9 +368,12 @@ export type PasswordResetUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   selector?: Prisma.StringFieldUpdateOperationsInput | string
   verifierHash?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumPasswordResetPurposeFieldUpdateOperationsInput | $Enums.PasswordResetPurpose
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
+  attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedIpHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPasswordResetsNestedInput
 }
@@ -302,9 +383,12 @@ export type PasswordResetUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   selector?: Prisma.StringFieldUpdateOperationsInput | string
   verifierHash?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumPasswordResetPurposeFieldUpdateOperationsInput | $Enums.PasswordResetPurpose
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
+  attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedIpHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -313,9 +397,12 @@ export type PasswordResetCreateManyInput = {
   userId: string
   selector: string
   verifierHash: string
+  purpose?: $Enums.PasswordResetPurpose
   status?: $Enums.ChallengeStatus
+  attemptCount?: number
   expiresAt: Date | string
   consumedAt?: Date | string | null
+  requestedIpHash?: string | null
   createdAt?: Date | string
 }
 
@@ -323,9 +410,12 @@ export type PasswordResetUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   selector?: Prisma.StringFieldUpdateOperationsInput | string
   verifierHash?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumPasswordResetPurposeFieldUpdateOperationsInput | $Enums.PasswordResetPurpose
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
+  attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedIpHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -334,9 +424,12 @@ export type PasswordResetUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   selector?: Prisma.StringFieldUpdateOperationsInput | string
   verifierHash?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumPasswordResetPurposeFieldUpdateOperationsInput | $Enums.PasswordResetPurpose
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
+  attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedIpHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -355,10 +448,17 @@ export type PasswordResetCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   selector?: Prisma.SortOrder
   verifierHash?: Prisma.SortOrder
+  purpose?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  attemptCount?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   consumedAt?: Prisma.SortOrder
+  requestedIpHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type PasswordResetAvgOrderByAggregateInput = {
+  attemptCount?: Prisma.SortOrder
 }
 
 export type PasswordResetMaxOrderByAggregateInput = {
@@ -366,9 +466,12 @@ export type PasswordResetMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   selector?: Prisma.SortOrder
   verifierHash?: Prisma.SortOrder
+  purpose?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  attemptCount?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   consumedAt?: Prisma.SortOrder
+  requestedIpHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -377,10 +480,17 @@ export type PasswordResetMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   selector?: Prisma.SortOrder
   verifierHash?: Prisma.SortOrder
+  purpose?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  attemptCount?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   consumedAt?: Prisma.SortOrder
+  requestedIpHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type PasswordResetSumOrderByAggregateInput = {
+  attemptCount?: Prisma.SortOrder
 }
 
 export type PasswordResetCreateNestedManyWithoutUserInput = {
@@ -425,13 +535,20 @@ export type PasswordResetUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.PasswordResetScalarWhereInput | Prisma.PasswordResetScalarWhereInput[]
 }
 
+export type EnumPasswordResetPurposeFieldUpdateOperationsInput = {
+  set?: $Enums.PasswordResetPurpose
+}
+
 export type PasswordResetCreateWithoutUserInput = {
   id?: string
   selector: string
   verifierHash: string
+  purpose?: $Enums.PasswordResetPurpose
   status?: $Enums.ChallengeStatus
+  attemptCount?: number
   expiresAt: Date | string
   consumedAt?: Date | string | null
+  requestedIpHash?: string | null
   createdAt?: Date | string
 }
 
@@ -439,9 +556,12 @@ export type PasswordResetUncheckedCreateWithoutUserInput = {
   id?: string
   selector: string
   verifierHash: string
+  purpose?: $Enums.PasswordResetPurpose
   status?: $Enums.ChallengeStatus
+  attemptCount?: number
   expiresAt: Date | string
   consumedAt?: Date | string | null
+  requestedIpHash?: string | null
   createdAt?: Date | string
 }
 
@@ -479,9 +599,12 @@ export type PasswordResetScalarWhereInput = {
   userId?: Prisma.UuidFilter<"PasswordReset"> | string
   selector?: Prisma.StringFilter<"PasswordReset"> | string
   verifierHash?: Prisma.StringFilter<"PasswordReset"> | string
+  purpose?: Prisma.EnumPasswordResetPurposeFilter<"PasswordReset"> | $Enums.PasswordResetPurpose
   status?: Prisma.EnumChallengeStatusFilter<"PasswordReset"> | $Enums.ChallengeStatus
+  attemptCount?: Prisma.IntFilter<"PasswordReset"> | number
   expiresAt?: Prisma.DateTimeFilter<"PasswordReset"> | Date | string
   consumedAt?: Prisma.DateTimeNullableFilter<"PasswordReset"> | Date | string | null
+  requestedIpHash?: Prisma.StringNullableFilter<"PasswordReset"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PasswordReset"> | Date | string
 }
 
@@ -489,9 +612,12 @@ export type PasswordResetCreateManyUserInput = {
   id?: string
   selector: string
   verifierHash: string
+  purpose?: $Enums.PasswordResetPurpose
   status?: $Enums.ChallengeStatus
+  attemptCount?: number
   expiresAt: Date | string
   consumedAt?: Date | string | null
+  requestedIpHash?: string | null
   createdAt?: Date | string
 }
 
@@ -499,9 +625,12 @@ export type PasswordResetUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   selector?: Prisma.StringFieldUpdateOperationsInput | string
   verifierHash?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumPasswordResetPurposeFieldUpdateOperationsInput | $Enums.PasswordResetPurpose
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
+  attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedIpHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -509,9 +638,12 @@ export type PasswordResetUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   selector?: Prisma.StringFieldUpdateOperationsInput | string
   verifierHash?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumPasswordResetPurposeFieldUpdateOperationsInput | $Enums.PasswordResetPurpose
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
+  attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedIpHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -519,9 +651,12 @@ export type PasswordResetUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   selector?: Prisma.StringFieldUpdateOperationsInput | string
   verifierHash?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.EnumPasswordResetPurposeFieldUpdateOperationsInput | $Enums.PasswordResetPurpose
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
+  attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedIpHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -532,9 +667,12 @@ export type PasswordResetSelect<ExtArgs extends runtime.Types.Extensions.Interna
   userId?: boolean
   selector?: boolean
   verifierHash?: boolean
+  purpose?: boolean
   status?: boolean
+  attemptCount?: boolean
   expiresAt?: boolean
   consumedAt?: boolean
+  requestedIpHash?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["passwordReset"]>
@@ -544,9 +682,12 @@ export type PasswordResetSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   userId?: boolean
   selector?: boolean
   verifierHash?: boolean
+  purpose?: boolean
   status?: boolean
+  attemptCount?: boolean
   expiresAt?: boolean
   consumedAt?: boolean
+  requestedIpHash?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["passwordReset"]>
@@ -556,9 +697,12 @@ export type PasswordResetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   userId?: boolean
   selector?: boolean
   verifierHash?: boolean
+  purpose?: boolean
   status?: boolean
+  attemptCount?: boolean
   expiresAt?: boolean
   consumedAt?: boolean
+  requestedIpHash?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["passwordReset"]>
@@ -568,13 +712,16 @@ export type PasswordResetSelectScalar = {
   userId?: boolean
   selector?: boolean
   verifierHash?: boolean
+  purpose?: boolean
   status?: boolean
+  attemptCount?: boolean
   expiresAt?: boolean
   consumedAt?: boolean
+  requestedIpHash?: boolean
   createdAt?: boolean
 }
 
-export type PasswordResetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "selector" | "verifierHash" | "status" | "expiresAt" | "consumedAt" | "createdAt", ExtArgs["result"]["passwordReset"]>
+export type PasswordResetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "selector" | "verifierHash" | "purpose" | "status" | "attemptCount" | "expiresAt" | "consumedAt" | "requestedIpHash" | "createdAt", ExtArgs["result"]["passwordReset"]>
 export type PasswordResetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -595,9 +742,12 @@ export type $PasswordResetPayload<ExtArgs extends runtime.Types.Extensions.Inter
     userId: string
     selector: string
     verifierHash: string
+    purpose: $Enums.PasswordResetPurpose
     status: $Enums.ChallengeStatus
+    attemptCount: number
     expiresAt: Date
     consumedAt: Date | null
+    requestedIpHash: string | null
     createdAt: Date
   }, ExtArgs["result"]["passwordReset"]>
   composites: {}
@@ -1027,9 +1177,12 @@ export interface PasswordResetFieldRefs {
   readonly userId: Prisma.FieldRef<"PasswordReset", 'String'>
   readonly selector: Prisma.FieldRef<"PasswordReset", 'String'>
   readonly verifierHash: Prisma.FieldRef<"PasswordReset", 'String'>
+  readonly purpose: Prisma.FieldRef<"PasswordReset", 'PasswordResetPurpose'>
   readonly status: Prisma.FieldRef<"PasswordReset", 'ChallengeStatus'>
+  readonly attemptCount: Prisma.FieldRef<"PasswordReset", 'Int'>
   readonly expiresAt: Prisma.FieldRef<"PasswordReset", 'DateTime'>
   readonly consumedAt: Prisma.FieldRef<"PasswordReset", 'DateTime'>
+  readonly requestedIpHash: Prisma.FieldRef<"PasswordReset", 'String'>
   readonly createdAt: Prisma.FieldRef<"PasswordReset", 'DateTime'>
 }
     
