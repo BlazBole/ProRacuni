@@ -2,7 +2,7 @@
 
 Produkcijsko usmerjeno ogrodje računovodske aplikacije za manjša slovenska podjetja, ki niso zavezanci za DDV. Uporabniški vmesnik je slovenski, koda in podatkovni model pa sta poenotena v angleščini.
 
-Različica 0.9.0 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, varno obnovitev in spremembo gesla, profil računovodje, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, filtriranje računov, sledljive ponudbe, računovodska obvestila, napredno interaktivno statistiko ter ločen varen administratorski center.
+Različica 0.9.2 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, varno obnovitev in spremembo gesla, profil računovodje, podatkovno podprte seje, delovno ploščo računovodje, urejanje in varen izbris podjetij, filtriranje računov, sledljive ponudbe, računovodska obvestila, napredno interaktivno statistiko, ločen varen administratorski center ter razširjen nabor produkcijskih testov.
 
 ## Tehnologije
 
@@ -70,6 +70,8 @@ Potrebujete Node.js 24 LTS, Docker Desktop oziroma Docker Engine z dodatkom Comp
 - posamezni materiali oziroma dodatni opisi kot alineje pod pripadajočo postavko;
 - transakcijska izdaja s številčenjem `2026-1` ter ročna označitev plačila;
 - urejanje naziva, davčne in matične številke, TRR-ja, naslova, kontaktov, roka plačila, pravne opombe in logotipa;
+- varen trajni izbris podjetja samo za lastnika, potrjen s ponovnim vnosom davčne številke;
+- transakcijski izbris strank, računov, ponudb, plačil, dokumentov in naloženih datotek podjetja z ohranjeno revizijsko sledjo;
 - pregled posameznega računa iz osnovne plošče ali seznama računov;
 - dinamični PDF v klasični Letter predlogi stare aplikacije za osnutke in izdane račune;
 - objekt pod podatki naslovnika in skupna opomba pod vsemi postavkami;
@@ -107,10 +109,11 @@ Potrebujete Node.js 24 LTS, Docker Desktop oziroma Docker Engine z dodatkom Comp
 
 ```bash
 npm run check
+npm run test:integration
 npm run build
 ```
 
-`npm run check` izvede ESLint, TypeScript in teste poslovnih pravil. Test UPN QR preveri tudi napako iz stare aplikacije: znesek se pretvori v cente in zapis vsebuje natanko 20 polj.
+`npm run check` izvede ESLint, TypeScript in hitre teste poslovnih ter varnostnih pravil. `npm run test:integration` v Dockerju zažene ločeno začasno PostgreSQL bazo in preveri migracije, izolacijo podjetij ter ključne omejitve baze. Celoten predprodukcijski pregled izvedete z enim ukazom `npm run check:production`. Podrobnosti so v [navodilih za testiranje](docs/TESTING.md).
 
 Vzorec PDF-ja za vizualno preverjanje lahko ustvarite z `npm run pdf:sample`; shrani se v `tmp/pdfs/` in ni del produkcijskih podatkov. Vzorec ponudbe ustvarite z `npm run pdf:sample-quote`.
 
@@ -135,6 +138,7 @@ DNS zapis domene mora kazati na strežnik, vrata 80 in 443 morajo biti odprta, a
 - [Obvestila računovodje](docs/NOTIFICATIONS.md)
 - [Statistika in pomen metrik](docs/ANALYTICS.md)
 - [Administratorski center](docs/ADMIN-CENTER.md)
+- [Samodejni testi](docs/TESTING.md)
 - [Selitev stare baze](docs/MIGRATION.md)
 - [Uvoz priloženih SQL izvozov](docs/LEGACY-SQL-IMPORT.md)
 - [Načrt po fazah](docs/ROADMAP.md)

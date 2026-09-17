@@ -1,6 +1,7 @@
 import "server-only";
 import { Prisma } from "@/generated/prisma/client";
 import { db } from "@/server/db/client";
+import { nextRateLimitState } from "@/domain/auth/rate-limit-policy";
 
 type RateLimitOptions = {
   action: string;
@@ -18,31 +19,26 @@ export async function consumeRateLimit(options: RateLimitOptions): Promise<boole
       where: { keyHash_action: { keyHash: options.keyHash, action: options.action } },
     });
 
-    if (current?.blockedUntil && current.blockedUntil > now) return false;
-
-    const windowExpired = !current || now.getTime() - current.windowStartedAt.getTime() >= options.windowMs;
-    const attemptCount = windowExpired ? 1 : current.attemptCount + 1;
-    const blockedUntil = attemptCount > options.limit
-      ? new Date(now.getTime() + options.blockMs)
-      : null;
+    const next = nextRateLimitState(current, now, options);
+    if (!next.persist) return false;
 
     await transaction.authRateLimit.upsert({
       where: { keyHash_action: { keyHash: options.keyHash, action: options.action } },
       create: {
         keyHash: options.keyHash,
         action: options.action,
-        attemptCount,
-        windowStartedAt: now,
-        blockedUntil,
+        attemptCount: next.attemptCount,
+        windowStartedAt: next.windowStartedAt,
+        blockedUntil: next.blockedUntil,
       },
       update: {
-        attemptCount,
-        windowStartedAt: windowExpired ? now : current!.windowStartedAt,
-        blockedUntil,
+        attemptCount: next.attemptCount,
+        windowStartedAt: next.windowStartedAt,
+        blockedUntil: next.blockedUntil,
       },
     });
 
-    return !blockedUntil;
+    return next.allowed;
   }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
 }
 

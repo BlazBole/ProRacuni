@@ -63,6 +63,7 @@ export function auditActionLabel(action: string) {
     ADMIN_ERRORS_VIEWED: "Pregledane sistemske napake",
     COMPANY_CREATED: "Ustvarjeno podjetje",
     COMPANY_UPDATED: "Posodobljeno podjetje",
+    COMPANY_DELETED: "Izbrisano podjetje",
     CLIENT_CREATED: "Ustvarjena stranka",
     INVOICE_DRAFT_CREATED: "Ustvarjen osnutek računa",
     INVOICE_DRAFT_UPDATED: "Posodobljen osnutek računa",
@@ -83,6 +84,7 @@ export function auditActionLabel(action: string) {
     SYSTEM_PASSWORD_CHANGE_EMAIL_ERROR: "Napaka pri pošiljanju kode za spremembo gesla",
     SYSTEM_COMPANY_CREATE_ERROR: "Napaka pri ustvarjanju podjetja",
     SYSTEM_COMPANY_UPDATE_ERROR: "Napaka pri posodobitvi podjetja",
+    SYSTEM_COMPANY_DELETE_ERROR: "Napaka pri izbrisu podjetja",
     SYSTEM_INVOICE_PDF_ERROR: "Napaka pri izdelavi PDF računa",
     SYSTEM_QUOTE_PDF_ERROR: "Napaka pri izdelavi PDF ponudbe",
   };

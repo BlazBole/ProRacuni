@@ -2996,6 +2996,29 @@ button:disabled {
   padding-top: 18px;
 }
 
+.company-danger-card {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+  border-color: color-mix(in srgb, #dc3f3f 38%, var(--border));
+}
+
+.company-danger-card .form-section-heading {
+  margin-bottom: 0;
+}
+
+.company-danger-card .form-heading-icon.danger {
+  background: color-mix(in srgb, #dc3f3f 12%, var(--surface));
+  color: #b32929;
+}
+
+.company-danger-description {
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
 .danger-button {
   display: inline-flex;
   align-items: center;

@@ -1,29 +1,8 @@
 import "server-only";
-import { z } from "zod";
 import { db } from "@/server/db/client";
+import { parseAdminEventFilters } from "@/domain/admin/event-filters";
 
-const filterSchema = z.object({
-  category: z.enum(["BUSINESS", "SECURITY", "ADMIN", "SYSTEM"]).optional(),
-  outcome: z.enum(["SUCCESS", "FAILURE", "DENIED"]).optional(),
-  severity: z.enum(["INFO", "WARNING", "ERROR", "CRITICAL"]).optional(),
-  query: z.string().trim().max(100).optional(),
-  days: z.coerce.number().int().min(1).max(90).default(30),
-});
-
-function first(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[0] : value;
-}
-
-export function parseAdminEventFilters(values: Record<string, string | string[] | undefined>, fixedCategory?: "BUSINESS" | "SECURITY" | "ADMIN" | "SYSTEM") {
-  const parsed = filterSchema.safeParse({
-    category: (fixedCategory ?? first(values.category)) || undefined,
-    outcome: first(values.outcome) || undefined,
-    severity: first(values.severity) || undefined,
-    query: first(values.query) || undefined,
-    days: first(values.days) || 30,
-  });
-  return parsed.success ? parsed.data : { category: fixedCategory, days: 30 };
-}
+export { parseAdminEventFilters } from "@/domain/admin/event-filters";
 
 export async function getAdminEvents(filters: ReturnType<typeof parseAdminEventFilters>) {
   const since = new Date(Date.now() - filters.days * 24 * 60 * 60 * 1000);

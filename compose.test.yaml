@@ -1,0 +1,21 @@
+name: proracuni-integration-tests
+
+services:
+  test-database:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: proracuni_test
+      POSTGRES_USER: proracuni_test
+      POSTGRES_PASSWORD: integration-test-only
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U proracuni_test -d proracuni_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+    security_opt:
+      - no-new-privileges:true

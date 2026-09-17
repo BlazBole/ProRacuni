@@ -8,6 +8,7 @@ import type { ActionState } from "@/lib/action-state";
 import { formatQuoteNumber, sequenceToRestoreAfterQuoteDeletion } from "@/domain/quotes/quote-number";
 import { db } from "@/server/db/client";
 import { requireCompanyAccess } from "@/server/auth/session";
+import { canMutateCompanyData } from "@/domain/auth/access-policy";
 
 const lineSchema = z.object({
   type: z.enum(["SERVICE", "MATERIAL", "EXPENSE", "OTHER"]),
@@ -109,7 +110,7 @@ export async function expireQuotes(companyId: string, quoteId?: string) {
 
 export async function createQuoteAction(companyId: string, _state: ActionState, formData: FormData): Promise<ActionState> {
   const { user, role, company } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return { message: "Za ustvarjanje ponudb nimate dovoljenja." };
+  if (!canMutateCompanyData(role)) return { message: "Za ustvarjanje ponudb nimate dovoljenja." };
   const parsed = parseQuote(formData);
   if (!parsed.success) return parsed.error;
 
@@ -160,7 +161,7 @@ export async function createQuoteAction(companyId: string, _state: ActionState, 
 
 export async function updateQuoteAction(companyId: string, quoteId: string, _state: ActionState, formData: FormData): Promise<ActionState> {
   const { user, role, company } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return { message: "Za urejanje ponudb nimate dovoljenja." };
+  if (!canMutateCompanyData(role)) return { message: "Za urejanje ponudb nimate dovoljenja." };
   const parsedId = z.string().uuid().safeParse(quoteId);
   if (!parsedId.success) return { message: "Ponudba ne obstaja." };
   const parsed = parseQuote(formData);
@@ -208,7 +209,7 @@ export async function updateQuoteAction(companyId: string, quoteId: string, _sta
 
 async function changeQuoteStatus(companyId: string, quoteId: string, allowedStatuses: Array<"DRAFT" | "SENT">, status: "SENT" | "APPROVED" | "REJECTED", action: string, timestamp: "sentAt" | "approvedAt" | "rejectedAt") {
   const { user, role } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return;
+  if (!canMutateCompanyData(role)) return;
   await expireQuotes(companyId, quoteId);
   const result = await db.quote.updateMany({
     where: { id: quoteId, companyId, status: { in: allowedStatuses }, validUntil: { gte: new Date(new Date().setUTCHours(0, 0, 0, 0)) } },
@@ -238,7 +239,7 @@ export async function rejectQuoteAction(companyId: string, formData: FormData) {
 
 export async function convertQuoteToInvoiceAction(companyId: string, formData: FormData) {
   const { user, role, company } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return;
+  if (!canMutateCompanyData(role)) return;
   const quoteId = z.string().uuid().parse(formData.get("quoteId"));
   const quote = await db.quote.findFirst({ where: { id: quoteId, companyId, status: "APPROVED", convertedInvoice: null }, include: { lines: { orderBy: { sortOrder: "asc" } } } });
   if (!quote) return;
@@ -284,7 +285,7 @@ export async function convertQuoteToInvoiceAction(companyId: string, formData: F
 
 export async function deleteQuoteAction(companyId: string, quoteId: string, _state: ActionState, formData: FormData): Promise<ActionState> {
   const { user, role } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return { message: "Za brisanje ponudb nimate dovoljenja." };
+  if (!canMutateCompanyData(role)) return { message: "Za brisanje ponudb nimate dovoljenja." };
 
   const parsedQuoteId = z.string().uuid().safeParse(quoteId);
   if (!parsedQuoteId.success) return { message: "Ponudba ne obstaja." };

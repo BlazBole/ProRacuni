@@ -1,3 +1,52 @@
+# ProRačuni 0.9.2 - varen izbris podjetja
+
+Popravek paketa vključuje tudi Windows združljiv zagon integracijskih testov brez `npx.cmd` in prisilno ločen Compose projekt `proracuni-integration-tests`. Testno čiščenje ne more več odstraniti DEV baze ali Mailpita kot osirotelih vsebnikov.
+
+Ta drop-in ohrani vse funkcije različice 0.9.1 in v `Podjetje -> Nastavitve podjetja` doda varen trajni izbris podjetja.
+
+- izbris lahko sproži samo član z vlogo `OWNER`;
+- uporabnik mora ponovno vpisati natančno davčno številko podjetja;
+- dovoljenje in potrditev se ponovno preverita na strežniku;
+- računi in ponudbe se odstranijo znotraj iste transakcije pred podjetjem;
+- kaskadno se odstranijo stranke, postavke, plačila, dokumenti, izpiski, obvestila in članstva;
+- po uspehu se odstrani tudi mapa naloženih datotek podjetja;
+- v globalni revizijski sledi ostane zapis o izbrisu brez davčne številke in poslovne vsebine;
+- ob napaki podatkovna transakcija v celoti odstopi in podjetje ostane nespremenjeno.
+
+Različica ne spreminja Prisma sheme in nima nove migracije. Po namestitvi v DEV izvedite:
+
+```powershell
+npm ci
+npm run db:generate
+npm run check:production
+```
+
+Pred ročnim preizkusom ustvarite ločeno začasno podjetje z nekaj testnimi podatki. Funkcije ne preizkušajte na podjetju, katerega podatke potrebujete.
+
+# ProRačuni 0.9.1 - nujni produkcijski testi
+
+Ta drop-in ohrani vse funkcije različice 0.9.0 in doda manjkajoča samodejna preverjanja brez spremembe podatkovnega modela ali uporabniškega vmesnika.
+
+- testi administratorskih in podjetniških pravic;
+- testi trajanja ter poteka navadnih in administratorskih sej;
+- testi omejevanja prijavnih poskusov;
+- testi varnega filtriranja administratorskih dogodkov;
+- preverjanje, da ima vsaka Prisma migracija datoteko `migration.sql`;
+- izolirana PostgreSQL integracijska baza na portu `55432`;
+- testi izolacije podjetij, unikatnosti računov, sej, revizijske sledi in obvestil;
+- ukaz `npm run check:production` za preverjanje pred prenosom v LIVE;
+- GitHub Actions preverjanje vej `develop` in `main`.
+
+Namestitev v DEV:
+
+```powershell
+npm ci
+npm run db:generate
+npm run check:production
+```
+
+Docker Desktop mora biti zagnan. Integracijska baza je začasna, po testu se odstrani in se nikoli ne poveže z DEV ali LIVE bazo. Različica 0.9.1 nima nove Prisma migracije, zato zaradi tega drop-ina ni treba spreminjati ali ponastavljati baze. Več je opisano v `docs/TESTING.md`.
+
 # ProRačuni 0.9.0 - varen administratorski center
 
 Ta drop-in ohrani vse funkcije različice 0.8.0 in doda ločen, samo-za-branje administratorski prostor.

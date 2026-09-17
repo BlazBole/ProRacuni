@@ -5,6 +5,7 @@ import { z } from "zod";
 import type { ActionState } from "@/lib/action-state";
 import { db } from "@/server/db/client";
 import { requireCompanyAccess } from "@/server/auth/session";
+import { canMutateCompanyData } from "@/domain/auth/access-policy";
 
 const optional = (max: number) => z.preprocess((value) => value === "" ? undefined : value, z.string().trim().max(max).optional());
 const clientSchema = z.object({
@@ -27,7 +28,7 @@ const clientSchema = z.object({
 
 export async function createClientAction(companyId: string, _state: ActionState, formData: FormData): Promise<ActionState> {
   const { user, role } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return { message: "Za dodajanje strank nimate dovoljenja." };
+  if (!canMutateCompanyData(role)) return { message: "Za dodajanje strank nimate dovoljenja." };
   const result = clientSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!result.success) return { fieldErrors: z.flattenError(result.error).fieldErrors as Record<string, string[]> };
   const displayName = result.data.type === "BUSINESS"

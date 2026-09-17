@@ -227,8 +227,7 @@ cd C:\Users\blazb\Documents\LocalProjects\ProRacuni\proracuni
 git branch --show-current
 git status --short
 npm run db:generate
-npm run check
-npm run build
+npm run check:production
 git diff --check
 ```
 
@@ -358,8 +357,7 @@ npm run dev -- --port 3001
 
 ```powershell
 npm run db:generate
-npm run check
-npm run build
+npm run check:production
 git add .
 git commit -m "feat: opis spremembe"
 git push origin develop

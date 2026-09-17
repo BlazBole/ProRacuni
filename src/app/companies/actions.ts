@@ -1,8 +1,8 @@
 "use server";
 
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
-import { extname, resolve } from "node:path";
+import { mkdir, rm, unlink, writeFile } from "node:fs/promises";
+import { extname, relative, resolve } from "node:path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -12,6 +12,8 @@ import { db } from "@/server/db/client";
 import { requireCompanyAccess, requireUser } from "@/server/auth/session";
 import { getServerEnvironment } from "@/server/env";
 import { recordSystemError } from "@/server/audit/service";
+import { canMutateCompanyData } from "@/domain/auth/access-policy";
+import { matchesCompanyDeletionConfirmation } from "@/domain/companies/company-deletion";
 
 const optionalText = (max: number) => z.preprocess((value) => value === "" ? undefined : value, z.string().trim().max(max).optional());
 const optionalUrl = z.preprocess((value) => value === "" ? undefined : value, z.string().trim().url("Vnesite veljaven spletni naslov z https://.").max(300).optional());
@@ -124,7 +126,7 @@ const companyUpdateSchema = companySchema.extend({
 
 export async function updateCompanyAction(companyId: string, _state: ActionState, formData: FormData): Promise<ActionState> {
   const { user, role } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return { message: "Za urejanje podjetja nimate dovoljenja." };
+  if (!canMutateCompanyData(role)) return { message: "Za urejanje podjetja nimate dovoljenja." };
 
   const parsed = companyUpdateSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { fieldErrors: errors(parsed.error) };
@@ -191,4 +193,93 @@ export async function updateCompanyAction(companyId: string, _state: ActionState
   revalidatePath(`/companies/${companyId}`);
   revalidatePath(`/companies/${companyId}/settings`);
   return { success: true, message: "Nastavitve podjetja so shranjene." };
+}
+
+function companyUploadDirectory(companyId: string): string {
+  const storageRoot = resolve(getServerEnvironment().FILE_STORAGE_PATH);
+  const companyDirectory = resolve(storageRoot, companyId);
+  const pathFromRoot = relative(storageRoot, companyDirectory);
+
+  if (!pathFromRoot || pathFromRoot.startsWith("..") || pathFromRoot.includes("/../") || pathFromRoot.includes("\\..\\")) {
+    throw new Error("INVALID_COMPANY_STORAGE_PATH");
+  }
+
+  return companyDirectory;
+}
+
+export async function deleteCompanyAction(companyId: string, _state: ActionState, formData: FormData): Promise<ActionState> {
+  const { user, role, company } = await requireCompanyAccess(companyId);
+  if (role !== "OWNER") return { message: "Podjetje lahko izbriše samo njegov lastnik." };
+
+  const confirmation = String(formData.get("confirmation") ?? "");
+  if (!matchesCompanyDeletionConfirmation(confirmation, company.taxNumber)) {
+    return { message: "Vpisana davčna številka se ne ujema. Podjetje ni bilo izbrisano." };
+  }
+
+  try {
+    await db.$transaction(async (transaction) => {
+      const ownedCompany = await transaction.company.findFirst({
+        where: { id: companyId, memberships: { some: { userId: user.id, role: "OWNER" } } },
+        select: {
+          id: true,
+          name: true,
+          taxNumber: true,
+          _count: { select: { clients: true, invoices: true, quotes: true, documents: true } },
+        },
+      });
+
+      if (!ownedCompany || !matchesCompanyDeletionConfirmation(confirmation, ownedCompany.taxNumber)) {
+        throw new Error("COMPANY_DELETE_AUTHORIZATION_CHANGED");
+      }
+
+      await transaction.auditEvent.create({
+        data: {
+          actorUserId: user.id,
+          companyId: null,
+          action: "COMPANY_DELETED",
+          category: "BUSINESS",
+          outcome: "SUCCESS",
+          severity: "WARNING",
+          entityType: "Company",
+          entityId: companyId,
+          metadata: {
+            companyName: ownedCompany.name,
+            clientCount: ownedCompany._count.clients,
+            invoiceCount: ownedCompany._count.invoices,
+            quoteCount: ownedCompany._count.quotes,
+            documentCount: ownedCompany._count.documents,
+          },
+        },
+      });
+
+      await transaction.invoice.deleteMany({ where: { companyId } });
+      await transaction.quote.deleteMany({ where: { companyId } });
+      await transaction.company.delete({ where: { id: companyId } });
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+  } catch (error) {
+    console.error("Company deletion failed", error instanceof Error ? error.name : "UnknownError");
+    await recordSystemError("SYSTEM_COMPANY_DELETE_ERROR", error, {
+      actorUserId: user.id,
+      companyId,
+      entityType: "Company",
+      entityId: companyId,
+      metadata: { stage: "database" },
+    });
+    return { message: "Podjetja trenutno ni mogoče izbrisati. Podatki niso bili spremenjeni." };
+  }
+
+  try {
+    await rm(companyUploadDirectory(companyId), { recursive: true, force: true });
+  } catch (error) {
+    console.error("Company file cleanup failed", error instanceof Error ? error.name : "UnknownError");
+    await recordSystemError("SYSTEM_COMPANY_DELETE_ERROR", error, {
+      actorUserId: user.id,
+      entityType: "Company",
+      entityId: companyId,
+      metadata: { stage: "file-cleanup" },
+    });
+  }
+
+  revalidatePath("/companies");
+  redirect("/companies?deleted=1");
 }

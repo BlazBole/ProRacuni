@@ -11,6 +11,7 @@ import {
 } from "@/domain/invoices/invoice-number";
 import { db } from "@/server/db/client";
 import { requireCompanyAccess } from "@/server/auth/session";
+import { canMutateCompanyData } from "@/domain/auth/access-policy";
 
 const lineSchema = z.object({
   type: z.enum(["SERVICE", "MATERIAL", "EXPENSE", "OTHER"]),
@@ -34,7 +35,7 @@ const invoiceSchema = z.object({
 
 export async function createInvoiceAction(companyId: string, _state: ActionState, formData: FormData): Promise<ActionState> {
   const { user, role, company } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return { message: "Za ustvarjanje računov nimate dovoljenja." };
+  if (!canMutateCompanyData(role)) return { message: "Za ustvarjanje računov nimate dovoljenja." };
   let lines: unknown = [];
   try { lines = JSON.parse(String(formData.get("lines") || "[]")); } catch { return { message: "Postavk računa ni mogoče prebrati." }; }
   const result = invoiceSchema.safeParse({ ...Object.fromEntries(formData.entries()), lines });
@@ -76,7 +77,7 @@ export async function createInvoiceAction(companyId: string, _state: ActionState
 
 export async function updateInvoiceAction(companyId: string, invoiceId: string, _state: ActionState, formData: FormData): Promise<ActionState> {
   const { user, role, company } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return { message: "Za urejanje računov nimate dovoljenja." };
+  if (!canMutateCompanyData(role)) return { message: "Za urejanje računov nimate dovoljenja." };
 
   const parsedInvoiceId = z.string().uuid().safeParse(invoiceId);
   if (!parsedInvoiceId.success) return { message: "Osnutek računa ne obstaja." };
@@ -134,7 +135,7 @@ export async function updateInvoiceAction(companyId: string, invoiceId: string, 
 
 export async function issueInvoiceAction(companyId: string, formData: FormData) {
   const { user, role, company } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return;
+  if (!canMutateCompanyData(role)) return;
   const invoiceId = z.string().uuid().parse(formData.get("invoiceId"));
   const invoice = await db.invoice.findFirst({ where: { id: invoiceId, companyId, status: "DRAFT", isLegacyReadOnly: false }, select: { id: true, issueDate: true } });
   if (!invoice) return;
@@ -161,7 +162,7 @@ export async function issueInvoiceAction(companyId: string, formData: FormData) 
 
 export async function markInvoicePaidAction(companyId: string, formData: FormData) {
   const { user, role } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return;
+  if (!canMutateCompanyData(role)) return;
   const invoiceId = z.string().uuid().parse(formData.get("invoiceId"));
   const invoice = await db.invoice.findFirst({ where: { id: invoiceId, companyId, isLegacyReadOnly: false, paymentStatusKnown: true, status: { in: ["ISSUED", "PARTIALLY_PAID", "OVERDUE"] } }, select: { id: true, total: true, paidAmount: true } });
   if (!invoice) return;
@@ -179,7 +180,7 @@ export async function markInvoicePaidAction(companyId: string, formData: FormDat
 
 export async function deleteInvoiceAction(companyId: string, invoiceId: string, _state: ActionState, formData: FormData): Promise<ActionState> {
   const { user, role } = await requireCompanyAccess(companyId);
-  if (role === "VIEWER") return { message: "Za brisanje računov nimate dovoljenja." };
+  if (!canMutateCompanyData(role)) return { message: "Za brisanje računov nimate dovoljenja." };
 
   const parsedInvoiceId = z.string().uuid().safeParse(invoiceId);
   if (!parsedInvoiceId.success) return { message: "Račun ne obstaja." };
