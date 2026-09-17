@@ -8,11 +8,12 @@ import { db } from "@/server/db/client";
 import { getServerEnvironment } from "@/server/env";
 import { hashPassword, verifyPassword } from "@/server/auth/password";
 import { clearMfaCookie, getPendingMfaChallenge, issueMfaChallenge, MFA_COOKIE_NAME } from "@/server/auth/mfa";
-import { createSession, revokeCurrentSession } from "@/server/auth/session";
+import { createSession, getCurrentUser, revokeCurrentSession } from "@/server/auth/session";
 import { tokensMatch } from "@/server/auth/tokens";
 import { clearRateLimit, consumeRateLimit } from "@/server/auth/rate-limit";
 import { getRequestContext, hashRateLimitKey } from "@/server/auth/request-context";
 import { passwordSchema } from "@/domain/auth/password-policy";
+import { recordAuditEvent, recordSystemError } from "@/server/audit/service";
 
 const emailSchema = z.string().trim().toLowerCase().email("Vnesite veljaven e-poštni naslov.").max(254);
 const registerSchema = z.object({
@@ -56,7 +57,10 @@ export async function registerAction(_state: ActionState, formData: FormData): P
     windowMs: 15 * 60 * 1000,
     blockMs: 30 * 60 * 1000,
   });
-  if (!allowed) return { message: "Preveč poskusov. Poskusite znova čez 30 minut." };
+  if (!allowed) {
+    await recordAuditEvent({ action: "AUTH_RATE_LIMITED", category: "SECURITY", outcome: "DENIED", severity: "WARNING", metadata: { flow: "registration" } });
+    return { message: "Preveč poskusov. Poskusite znova čez 30 minut." };
+  }
 
   const existing = await db.user.findUnique({
     where: { email: result.data.email },
@@ -90,6 +94,7 @@ export async function registerAction(_state: ActionState, formData: FormData): P
     await clearRateLimit(rateKey, "register");
   } catch (error) {
     console.error("Registration failed", error);
+    await recordSystemError("SYSTEM_REGISTRATION_ERROR", error);
     return { message: "Registracije trenutno ni mogoče dokončati. Preverite SMTP nastavitve in poskusite znova." };
   }
 
@@ -112,7 +117,10 @@ export async function loginAction(_state: ActionState, formData: FormData): Prom
     windowMs: 15 * 60 * 1000,
     blockMs: 15 * 60 * 1000,
   });
-  if (!allowed) return { message: "Preveč neuspelih prijav. Poskusite znova čez 15 minut." };
+  if (!allowed) {
+    await recordAuditEvent({ action: "AUTH_RATE_LIMITED", category: "SECURITY", outcome: "DENIED", severity: "WARNING", metadata: { flow: "login", subjectHash: hashRateLimitKey(result.data.email) } });
+    return { message: "Preveč neuspelih prijav. Poskusite znova čez 15 minut." };
+  }
 
   const user = await db.user.findUnique({
     where: { email: result.data.email },
@@ -129,6 +137,7 @@ export async function loginAction(_state: ActionState, formData: FormData): Prom
     : false;
 
   if (!user || !passwordValid || user.status !== "ACTIVE") {
+    await recordAuditEvent({ action: "AUTH_LOGIN_FAILED", category: "SECURITY", outcome: "FAILURE", severity: "WARNING", actorUserId: user?.id, metadata: { subjectHash: hashRateLimitKey(result.data.email) } });
     return { message: "E-poštni naslov ali geslo ni pravilno." };
   }
 
@@ -137,6 +146,7 @@ export async function loginAction(_state: ActionState, formData: FormData): Prom
     await clearRateLimit(rateKey, "login");
   } catch (error) {
     console.error("Login MFA delivery failed", error);
+    await recordSystemError("SYSTEM_LOGIN_EMAIL_ERROR", error, { actorUserId: user.id });
     return { message: "Potrditvene kode ni bilo mogoče poslati. Preverite SMTP nastavitve in poskusite znova." };
   }
 
@@ -156,6 +166,7 @@ export async function verifyMfaAction(_state: ActionState, formData: FormData): 
   if (challenge.attemptCount >= 5) {
     await db.mfaChallenge.update({ where: { id: challenge.id }, data: { status: "REVOKED" } });
     await clearMfaCookie();
+    await recordAuditEvent({ action: "AUTH_MFA_LOCKED", category: "SECURITY", outcome: "DENIED", severity: "WARNING", actorUserId: challenge.user.id });
     return { message: "Preveč napačnih poskusov. Začnite prijavo znova." };
   }
 
@@ -167,6 +178,7 @@ export async function verifyMfaAction(_state: ActionState, formData: FormData): 
       data: { attemptCount, status: attemptCount >= 5 ? "REVOKED" : "PENDING" },
     });
     if (attemptCount >= 5) await clearMfaCookie();
+    await recordAuditEvent({ action: attemptCount >= 5 ? "AUTH_MFA_LOCKED" : "AUTH_MFA_FAILED", category: "SECURITY", outcome: attemptCount >= 5 ? "DENIED" : "FAILURE", severity: "WARNING", actorUserId: challenge.user.id, metadata: { attemptCount } });
     return { message: attemptCount >= 5
       ? "Preveč napačnih poskusov. Začnite prijavo znova."
       : `Koda ni pravilna. Preostali poskusi: ${5 - attemptCount}.` };
@@ -187,13 +199,7 @@ export async function verifyMfaAction(_state: ActionState, formData: FormData): 
   }
 
   await createSession(challenge.user.id);
-  await db.auditEvent.create({
-    data: {
-      actorUserId: challenge.user.id,
-      action: challenge.purpose === "REGISTRATION" ? "AUTH_REGISTERED" : "AUTH_LOGIN",
-      ipHash: (await getRequestContext()).ipAddressHash,
-    },
-  });
+  await recordAuditEvent({ actorUserId: challenge.user.id, action: challenge.purpose === "REGISTRATION" ? "AUTH_REGISTERED" : "AUTH_LOGIN", category: "SECURITY" });
   await clearMfaCookie();
   redirect("/companies");
 }
@@ -211,12 +217,17 @@ export async function resendMfaAction(): Promise<void> {
     windowMs: 15 * 60 * 1000,
     blockMs: 15 * 60 * 1000,
   });
-  if (!allowed) redirect("/verify-mfa?error=rate-limit");
+  if (!allowed) {
+    await recordAuditEvent({ action: "AUTH_RATE_LIMITED", category: "SECURITY", outcome: "DENIED", severity: "WARNING", actorUserId: challenge.user.id, metadata: { flow: "mfa-resend" } });
+    redirect("/verify-mfa?error=rate-limit");
+  }
 
   try {
     await issueMfaChallenge(challenge.user, challenge.purpose as "REGISTRATION" | "LOGIN");
+    await recordAuditEvent({ action: "AUTH_MFA_RESENT", category: "SECURITY", actorUserId: challenge.user.id });
   } catch (error) {
     console.error("MFA resend failed", error);
+    await recordSystemError("SYSTEM_MFA_EMAIL_ERROR", error, { actorUserId: challenge.user.id });
     redirect("/verify-mfa?error=delivery");
   }
   redirect("/verify-mfa?resent=1");
@@ -232,6 +243,8 @@ export async function cancelMfaAction(): Promise<void> {
 }
 
 export async function logoutAction(): Promise<void> {
+  const user = await getCurrentUser();
   await revokeCurrentSession();
+  if (user) await recordAuditEvent({ action: "AUTH_LOGOUT", category: "SECURITY", actorUserId: user.id });
   redirect("/login");
 }

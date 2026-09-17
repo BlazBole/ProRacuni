@@ -6,6 +6,7 @@ import { db } from "@/server/db/client";
 import { getCurrentUser } from "@/server/auth/session";
 import { getServerEnvironment } from "@/server/env";
 import { renderInvoicePdf } from "@/server/invoices/pdf";
+import { recordSystemError } from "@/server/audit/service";
 
 export const runtime = "nodejs";
 
@@ -123,6 +124,7 @@ export async function GET(request: Request, { params }: RouteContext<"/api/compa
     });
   } catch (error) {
     console.error("Invoice PDF generation failed", error);
+    await recordSystemError("SYSTEM_INVOICE_PDF_ERROR", error, { actorUserId: user.id, companyId, entityType: "Invoice", entityId: invoiceId });
     return new Response("PDF generation failed", { status: 500 });
   }
 }

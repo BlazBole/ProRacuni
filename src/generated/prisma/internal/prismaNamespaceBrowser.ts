@@ -96,6 +96,7 @@ export const UserScalarFieldEnum = {
   email: 'email',
   displayName: 'displayName',
   status: 'status',
+  platformRole: 'platformRole',
   emailVerifiedAt: 'emailVerifiedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -440,10 +441,15 @@ export const AuditEventScalarFieldEnum = {
   companyId: 'companyId',
   actorUserId: 'actorUserId',
   action: 'action',
+  category: 'category',
+  outcome: 'outcome',
+  severity: 'severity',
   entityType: 'entityType',
   entityId: 'entityId',
   metadata: 'metadata',
   ipHash: 'ipHash',
+  requestId: 'requestId',
+  userAgent: 'userAgent',
   createdAt: 'createdAt'
 } as const
 

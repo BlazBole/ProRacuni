@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { getServerEnvironment } from "@/server/env";
 
@@ -14,6 +14,7 @@ export async function getRequestContext() {
   return {
     ipAddressHash,
     userAgent: requestHeaders.get("user-agent")?.slice(0, 500) || null,
+    requestId: requestHeaders.get("x-request-id")?.slice(0, 100) || randomUUID(),
   };
 }
 

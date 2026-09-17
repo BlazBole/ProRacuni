@@ -13,6 +13,31 @@ enum UserStatus {
   SUSPENDED
 }
 
+enum PlatformRole {
+  USER
+  PLATFORM_ADMIN
+}
+
+enum AuditCategory {
+  BUSINESS
+  SECURITY
+  ADMIN
+  SYSTEM
+}
+
+enum AuditOutcome {
+  SUCCESS
+  FAILURE
+  DENIED
+}
+
+enum AuditSeverity {
+  INFO
+  WARNING
+  ERROR
+  CRITICAL
+}
+
 enum MembershipRole {
   OWNER
   ACCOUNTANT
@@ -109,20 +134,21 @@ enum NotificationSeverity {
 }
 
 model User {
-  id             String              @id @default(uuid()) @db.Uuid
-  email          String              @unique @db.VarChar(254)
-  displayName    String              @db.VarChar(160)
-  status         UserStatus          @default(PENDING_VERIFICATION)
+  id              String              @id @default(uuid()) @db.Uuid
+  email           String              @unique @db.VarChar(254)
+  displayName     String              @db.VarChar(160)
+  status          UserStatus          @default(PENDING_VERIFICATION)
+  platformRole    PlatformRole        @default(USER)
   emailVerifiedAt DateTime?
-  createdAt      DateTime            @default(now())
-  updatedAt      DateTime            @updatedAt
-  credential     Credential?
-  sessions       Session[]
-  mfaChallenges  MfaChallenge[]
-  passwordResets PasswordReset[]
-  memberships    CompanyMembership[]
-  notifications  Notification[]
-  auditEvents    AuditEvent[]
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  credential      Credential?
+  sessions        Session[]
+  mfaChallenges   MfaChallenge[]
+  passwordResets  PasswordReset[]
+  memberships     CompanyMembership[]
+  notifications   Notification[]
+  auditEvents     AuditEvent[]
 
   @@map("users")
 }
@@ -137,19 +163,19 @@ model Credential {
 }
 
 model Session {
-  id              String        @id @default(uuid()) @db.Uuid
-  userId          String        @db.Uuid
-  tokenHash       String        @unique @db.Char(64)
-  status          SessionStatus @default(ACTIVE)
-  expiresAt       DateTime
-  idleExpiresAt   DateTime
-  lastSeenAt      DateTime      @default(now())
-  rotatedAt       DateTime?
-  revokedAt       DateTime?
-  ipAddressHash   String?       @db.Char(64)
-  userAgent       String?       @db.VarChar(500)
-  createdAt       DateTime      @default(now())
-  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id            String        @id @default(uuid()) @db.Uuid
+  userId        String        @db.Uuid
+  tokenHash     String        @unique @db.Char(64)
+  status        SessionStatus @default(ACTIVE)
+  expiresAt     DateTime
+  idleExpiresAt DateTime
+  lastSeenAt    DateTime      @default(now())
+  rotatedAt     DateTime?
+  revokedAt     DateTime?
+  ipAddressHash String?       @db.Char(64)
+  userAgent     String?       @db.VarChar(500)
+  createdAt     DateTime      @default(now())
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, status])
   @@index([expiresAt])
@@ -157,19 +183,19 @@ model Session {
 }
 
 model MfaChallenge {
-  id             String          @id @default(uuid()) @db.Uuid
-  userId         String          @db.Uuid
-  selector       String          @unique @db.VarChar(64)
-  verifierHash   String          @db.Char(64)
-  purpose        MfaPurpose
-  status         ChallengeStatus @default(PENDING)
-  attemptCount   Int             @default(0)
-  expiresAt      DateTime
-  approvedAt     DateTime?
-  consumedAt     DateTime?
-  requestedIpHash String?        @db.Char(64)
-  createdAt      DateTime        @default(now())
-  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id              String          @id @default(uuid()) @db.Uuid
+  userId          String          @db.Uuid
+  selector        String          @unique @db.VarChar(64)
+  verifierHash    String          @db.Char(64)
+  purpose         MfaPurpose
+  status          ChallengeStatus @default(PENDING)
+  attemptCount    Int             @default(0)
+  expiresAt       DateTime
+  approvedAt      DateTime?
+  consumedAt      DateTime?
+  requestedIpHash String?         @db.Char(64)
+  createdAt       DateTime        @default(now())
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, status])
   @@index([expiresAt])
@@ -195,40 +221,40 @@ model PasswordReset {
 }
 
 model Company {
-  id                  String              @id @default(uuid()) @db.Uuid
-  name                String              @db.VarChar(200)
-  taxNumber           String              @db.VarChar(16)
-  registrationNumber  String              @db.VarChar(20)
-  iban                String              @db.VarChar(34)
-  addressLine1        String              @db.VarChar(240)
-  postalCode          String              @db.VarChar(16)
-  city                String              @db.VarChar(120)
-  countryCode         String              @default("SI") @db.Char(2)
-  email               String              @db.VarChar(254)
-  phone               String?             @db.VarChar(40)
-  website             String?             @db.VarChar(300)
-  logoDocumentId      String?             @unique @db.Uuid
-  defaultCurrency     String              @default("EUR") @db.Char(3)
-  defaultPaymentDays  Int                 @default(8)
-  isVatRegistered     Boolean             @default(false)
-  advancePaymentReminderEnabled Boolean   @default(true)
-  vatMonitoringEnabled Boolean            @default(true)
-  legalNote           String              @default("DDV ni obračunan na podlagi 1. odstavka 94. člena ZDDV-1 (nismo zavezanci za DDV).") @db.VarChar(500)
-  invoicePlace        String?             @db.VarChar(120)
-  createdAt           DateTime            @default(now())
-  updatedAt           DateTime            @updatedAt
-  memberships         CompanyMembership[]
-  clients             Client[]
-  invoiceSeries       InvoiceSeries[]
-  invoices            Invoice[]
-  quoteSeries         QuoteSeries[]
-  quotes              Quote[]
-  statements          Statement[]
-  documents           Document[]          @relation("CompanyDocuments")
-  logoDocument        Document?           @relation("CompanyLogo", fields: [logoDocumentId], references: [id], onDelete: SetNull)
-  auditEvents         AuditEvent[]
-  legacyImports       LegacyImportRecord[]
-  notifications       Notification[]
+  id                            String               @id @default(uuid()) @db.Uuid
+  name                          String               @db.VarChar(200)
+  taxNumber                     String               @db.VarChar(16)
+  registrationNumber            String               @db.VarChar(20)
+  iban                          String               @db.VarChar(34)
+  addressLine1                  String               @db.VarChar(240)
+  postalCode                    String               @db.VarChar(16)
+  city                          String               @db.VarChar(120)
+  countryCode                   String               @default("SI") @db.Char(2)
+  email                         String               @db.VarChar(254)
+  phone                         String?              @db.VarChar(40)
+  website                       String?              @db.VarChar(300)
+  logoDocumentId                String?              @unique @db.Uuid
+  defaultCurrency               String               @default("EUR") @db.Char(3)
+  defaultPaymentDays            Int                  @default(8)
+  isVatRegistered               Boolean              @default(false)
+  advancePaymentReminderEnabled Boolean              @default(true)
+  vatMonitoringEnabled          Boolean              @default(true)
+  legalNote                     String               @default("DDV ni obračunan na podlagi 1. odstavka 94. člena ZDDV-1 (nismo zavezanci za DDV).") @db.VarChar(500)
+  invoicePlace                  String?              @db.VarChar(120)
+  createdAt                     DateTime             @default(now())
+  updatedAt                     DateTime             @updatedAt
+  memberships                   CompanyMembership[]
+  clients                       Client[]
+  invoiceSeries                 InvoiceSeries[]
+  invoices                      Invoice[]
+  quoteSeries                   QuoteSeries[]
+  quotes                        Quote[]
+  statements                    Statement[]
+  documents                     Document[]           @relation("CompanyDocuments")
+  logoDocument                  Document?            @relation("CompanyLogo", fields: [logoDocumentId], references: [id], onDelete: SetNull)
+  auditEvents                   AuditEvent[]
+  legacyImports                 LegacyImportRecord[]
+  notifications                 Notification[]
 
   @@unique([countryCode, taxNumber])
   @@unique([countryCode, registrationNumber])
@@ -250,27 +276,27 @@ model CompanyMembership {
 }
 
 model Client {
-  id                 String      @id @default(uuid()) @db.Uuid
-  companyId          String      @db.Uuid
+  id                 String     @id @default(uuid()) @db.Uuid
+  companyId          String     @db.Uuid
   type               ClientType
-  displayName        String      @db.VarChar(200)
-  firstName          String?     @db.VarChar(100)
-  lastName           String?     @db.VarChar(100)
-  businessName       String?     @db.VarChar(200)
-  taxNumber          String?     @db.VarChar(16)
-  registrationNumber String?     @db.VarChar(20)
-  addressLine1       String?     @db.VarChar(240)
-  postalCode         String?     @db.VarChar(16)
-  city               String?     @db.VarChar(120)
-  countryCode        String      @default("SI") @db.Char(2)
-  email              String?     @db.VarChar(254)
-  phone              String?     @db.VarChar(40)
-  notes              String?     @db.Text
+  displayName        String     @db.VarChar(200)
+  firstName          String?    @db.VarChar(100)
+  lastName           String?    @db.VarChar(100)
+  businessName       String?    @db.VarChar(200)
+  taxNumber          String?    @db.VarChar(16)
+  registrationNumber String?    @db.VarChar(20)
+  addressLine1       String?    @db.VarChar(240)
+  postalCode         String?    @db.VarChar(16)
+  city               String?    @db.VarChar(120)
+  countryCode        String     @default("SI") @db.Char(2)
+  email              String?    @db.VarChar(254)
+  phone              String?    @db.VarChar(40)
+  notes              String?    @db.Text
   legacyId           Int?
   archivedAt         DateTime?
-  createdAt          DateTime    @default(now())
-  updatedAt          DateTime    @updatedAt
-  company            Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+  company            Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
   invoices           Invoice[]
   quotes             Quote[]
 
@@ -295,46 +321,46 @@ model InvoiceSeries {
 }
 
 model Invoice {
-  id                 String        @id @default(uuid()) @db.Uuid
-  companyId          String        @db.Uuid
-  clientId           String        @db.Uuid
-  number             String?       @db.VarChar(50)
-  sequenceNumber     Int?
-  year               Int?
-  status             InvoiceStatus @default(DRAFT)
-  place              String        @db.VarChar(120)
-  issueDate          DateTime      @db.Date
-  serviceDate        DateTime      @db.Date
-  dueDate            DateTime      @db.Date
-  workLocationName   String?       @db.VarChar(200)
-  workLocationAddress String?      @db.VarChar(300)
-  notes              String?       @db.Text
-  currency           String        @default("EUR") @db.Char(3)
-  subtotal           Decimal       @default(0) @db.Decimal(15, 2)
-  taxTotal           Decimal       @default(0) @db.Decimal(15, 2)
-  total              Decimal       @default(0) @db.Decimal(15, 2)
-  paidAmount         Decimal       @default(0) @db.Decimal(15, 2)
-  issuerSnapshot     Json
-  clientSnapshot     Json
-  issuedAt           DateTime?
-  paidAt             DateTime?
-  canceledAt         DateTime?
-  legacyId           Int?
-  legacyXml          String?       @db.Text
-  legacyOriginalNumber String?     @db.VarChar(50)
-  legacyMetadata     Json?
-  isLegacyReadOnly   Boolean       @default(false)
-  paymentStatusKnown Boolean       @default(true)
-  sourceQuoteId      String?       @unique @db.Uuid
-  createdAt          DateTime      @default(now())
-  updatedAt          DateTime      @updatedAt
-  company            Company       @relation(fields: [companyId], references: [id], onDelete: Restrict)
-  client             Client        @relation(fields: [clientId], references: [id], onDelete: Restrict)
-  lines              InvoiceLine[]
-  payments           Payment[]
-  documents          Document[]
-  statementEntries   StatementEntry[]
-  sourceQuote        Quote?        @relation("QuoteConversion", fields: [sourceQuoteId], references: [id], onDelete: SetNull)
+  id                   String           @id @default(uuid()) @db.Uuid
+  companyId            String           @db.Uuid
+  clientId             String           @db.Uuid
+  number               String?          @db.VarChar(50)
+  sequenceNumber       Int?
+  year                 Int?
+  status               InvoiceStatus    @default(DRAFT)
+  place                String           @db.VarChar(120)
+  issueDate            DateTime         @db.Date
+  serviceDate          DateTime         @db.Date
+  dueDate              DateTime         @db.Date
+  workLocationName     String?          @db.VarChar(200)
+  workLocationAddress  String?          @db.VarChar(300)
+  notes                String?          @db.Text
+  currency             String           @default("EUR") @db.Char(3)
+  subtotal             Decimal          @default(0) @db.Decimal(15, 2)
+  taxTotal             Decimal          @default(0) @db.Decimal(15, 2)
+  total                Decimal          @default(0) @db.Decimal(15, 2)
+  paidAmount           Decimal          @default(0) @db.Decimal(15, 2)
+  issuerSnapshot       Json
+  clientSnapshot       Json
+  issuedAt             DateTime?
+  paidAt               DateTime?
+  canceledAt           DateTime?
+  legacyId             Int?
+  legacyXml            String?          @db.Text
+  legacyOriginalNumber String?          @db.VarChar(50)
+  legacyMetadata       Json?
+  isLegacyReadOnly     Boolean          @default(false)
+  paymentStatusKnown   Boolean          @default(true)
+  sourceQuoteId        String?          @unique @db.Uuid
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+  company              Company          @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  client               Client           @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  lines                InvoiceLine[]
+  payments             Payment[]
+  documents            Document[]
+  statementEntries     StatementEntry[]
+  sourceQuote          Quote?           @relation("QuoteConversion", fields: [sourceQuoteId], references: [id], onDelete: SetNull)
 
   @@unique([companyId, number])
   @@unique([companyId, legacyId])
@@ -437,29 +463,29 @@ model InvoiceLine {
 }
 
 model Payment {
-  id          String        @id @default(uuid()) @db.Uuid
-  invoiceId   String        @db.Uuid
-  amount      Decimal       @db.Decimal(15, 2)
-  paidAt      DateTime      @db.Date
-  method      PaymentMethod @default(BANK_TRANSFER)
-  reference   String?       @db.VarChar(100)
-  notes       String?       @db.Text
-  createdAt   DateTime      @default(now())
-  invoice     Invoice       @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  id        String        @id @default(uuid()) @db.Uuid
+  invoiceId String        @db.Uuid
+  amount    Decimal       @db.Decimal(15, 2)
+  paidAt    DateTime      @db.Date
+  method    PaymentMethod @default(BANK_TRANSFER)
+  reference String?       @db.VarChar(100)
+  notes     String?       @db.Text
+  createdAt DateTime      @default(now())
+  invoice   Invoice       @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
 
   @@index([invoiceId, paidAt])
   @@map("payments")
 }
 
 model Statement {
-  id          String          @id @default(uuid()) @db.Uuid
-  companyId   String          @db.Uuid
+  id          String           @id @default(uuid()) @db.Uuid
+  companyId   String           @db.Uuid
   source      StatementSource
-  periodStart DateTime?       @db.Date
-  periodEnd   DateTime?       @db.Date
-  fileName    String?         @db.VarChar(255)
-  importedAt  DateTime        @default(now())
-  company     Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  periodStart DateTime?        @db.Date
+  periodEnd   DateTime?        @db.Date
+  fileName    String?          @db.VarChar(255)
+  importedAt  DateTime         @default(now())
+  company     Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
   entries     StatementEntry[]
 
   @@index([companyId, importedAt])
@@ -467,18 +493,18 @@ model Statement {
 }
 
 model StatementEntry {
-  id            String    @id @default(uuid()) @db.Uuid
-  statementId   String    @db.Uuid
-  invoiceId     String?   @db.Uuid
-  bookedAt      DateTime  @db.Date
-  amount        Decimal   @db.Decimal(15, 2)
-  payerName     String?   @db.VarChar(200)
-  payerIban     String?   @db.VarChar(34)
-  reference     String?   @db.VarChar(100)
-  description   String?   @db.VarChar(500)
-  matchedAt     DateTime?
-  statement     Statement @relation(fields: [statementId], references: [id], onDelete: Cascade)
-  invoice       Invoice?  @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  id          String    @id @default(uuid()) @db.Uuid
+  statementId String    @db.Uuid
+  invoiceId   String?   @db.Uuid
+  bookedAt    DateTime  @db.Date
+  amount      Decimal   @db.Decimal(15, 2)
+  payerName   String?   @db.VarChar(200)
+  payerIban   String?   @db.VarChar(34)
+  reference   String?   @db.VarChar(100)
+  description String?   @db.VarChar(500)
+  matchedAt   DateTime?
+  statement   Statement @relation(fields: [statementId], references: [id], onDelete: Cascade)
+  invoice     Invoice?  @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
 
   @@index([statementId, bookedAt])
   @@index([invoiceId])
@@ -519,41 +545,48 @@ model LegacyImportRecord {
 }
 
 model AuditEvent {
-  id          String   @id @default(uuid()) @db.Uuid
-  companyId   String?  @db.Uuid
-  actorUserId String?  @db.Uuid
-  action      String   @db.VarChar(100)
-  entityType  String?  @db.VarChar(80)
-  entityId    String?  @db.VarChar(80)
+  id          String        @id @default(uuid()) @db.Uuid
+  companyId   String?       @db.Uuid
+  actorUserId String?       @db.Uuid
+  action      String        @db.VarChar(100)
+  category    AuditCategory @default(BUSINESS)
+  outcome     AuditOutcome  @default(SUCCESS)
+  severity    AuditSeverity @default(INFO)
+  entityType  String?       @db.VarChar(80)
+  entityId    String?       @db.VarChar(80)
   metadata    Json?
-  ipHash      String?  @db.Char(64)
-  createdAt   DateTime @default(now())
-  company     Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
-  actor       User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  ipHash      String?       @db.Char(64)
+  requestId   String?       @db.VarChar(100)
+  userAgent   String?       @db.VarChar(500)
+  createdAt   DateTime      @default(now())
+  company     Company?      @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  actor       User?         @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
 
   @@index([companyId, createdAt])
   @@index([actorUserId, createdAt])
+  @@index([category, severity, createdAt])
+  @@index([action, createdAt])
   @@map("audit_events")
 }
 
 model Notification {
-  id          String               @id @default(uuid()) @db.Uuid
-  userId      String               @db.Uuid
-  companyId   String               @db.Uuid
-  type        NotificationType
-  severity    NotificationSeverity
-  dedupeKey   String               @db.VarChar(180)
-  groupKey    String?              @db.VarChar(180)
-  title       String               @db.VarChar(200)
-  message     String               @db.VarChar(1000)
-  href        String?              @db.VarChar(500)
-  occurredAt  DateTime             @default(now())
-  readAt      DateTime?
-  resolvedAt  DateTime?
-  createdAt   DateTime             @default(now())
-  updatedAt   DateTime             @updatedAt
-  user        User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  company     Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  id         String               @id @default(uuid()) @db.Uuid
+  userId     String               @db.Uuid
+  companyId  String               @db.Uuid
+  type       NotificationType
+  severity   NotificationSeverity
+  dedupeKey  String               @db.VarChar(180)
+  groupKey   String?              @db.VarChar(180)
+  title      String               @db.VarChar(200)
+  message    String               @db.VarChar(1000)
+  href       String?              @db.VarChar(500)
+  occurredAt DateTime             @default(now())
+  readAt     DateTime?
+  resolvedAt DateTime?
+  createdAt  DateTime             @default(now())
+  updatedAt  DateTime             @updatedAt
+  user       User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company    Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
   @@unique([userId, dedupeKey])
   @@index([userId, resolvedAt, occurredAt])

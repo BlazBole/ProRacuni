@@ -11,6 +11,7 @@ import type { ActionState } from "@/lib/action-state";
 import { db } from "@/server/db/client";
 import { requireCompanyAccess, requireUser } from "@/server/auth/session";
 import { getServerEnvironment } from "@/server/env";
+import { recordSystemError } from "@/server/audit/service";
 
 const optionalText = (max: number) => z.preprocess((value) => value === "" ? undefined : value, z.string().trim().max(max).optional());
 const optionalUrl = z.preprocess((value) => value === "" ? undefined : value, z.string().trim().url("Vnesite veljaven spletni naslov z https://.").max(300).optional());
@@ -78,6 +79,7 @@ export async function createCompanyAction(_state: ActionState, formData: FormDat
       storedFilePath = preparedLogo.storedFilePath;
     } catch (error) {
       if (error instanceof Error && error.message === "INVALID_LOGO_SIGNATURE") return { fieldErrors: { logo: ["Vsebina datoteke se ne ujema z vrsto slike."] } };
+      await recordSystemError("SYSTEM_COMPANY_CREATE_ERROR", error, { actorUserId: user.id, entityType: "Company", entityId: companyId, metadata: { stage: "logo-storage" } });
       return { message: "Logotipa trenutno ni mogoče shraniti." };
     }
   }
@@ -107,6 +109,7 @@ export async function createCompanyAction(_state: ActionState, formData: FormDat
       return { message: "Podjetje s to davčno ali matično številko že obstaja." };
     }
     console.error("Company creation failed", error);
+    await recordSystemError("SYSTEM_COMPANY_CREATE_ERROR", error, { actorUserId: user.id, entityType: "Company", entityId: companyId, metadata: { stage: "database" } });
     return { message: "Podjetja trenutno ni mogoče shraniti." };
   }
 
@@ -135,6 +138,7 @@ export async function updateCompanyAction(companyId: string, _state: ActionState
       preparedLogo = await prepareLogo(logo, companyId);
     } catch (error) {
       if (error instanceof Error && error.message === "INVALID_LOGO_SIGNATURE") return { fieldErrors: { logo: ["Vsebina datoteke se ne ujema z vrsto slike."] } };
+      await recordSystemError("SYSTEM_COMPANY_UPDATE_ERROR", error, { actorUserId: user.id, companyId, entityType: "Company", entityId: companyId, metadata: { stage: "logo-storage" } });
       return { message: "Logotipa trenutno ni mogoče shraniti." };
     }
   }
@@ -179,6 +183,7 @@ export async function updateCompanyAction(companyId: string, _state: ActionState
       return { message: "Podjetje s to davčno ali matično številko že obstaja." };
     }
     console.error("Company update failed", error);
+    await recordSystemError("SYSTEM_COMPANY_UPDATE_ERROR", error, { actorUserId: user.id, companyId, entityType: "Company", entityId: companyId, metadata: { stage: "database" } });
     return { message: "Sprememb podjetja trenutno ni mogoče shraniti." };
   }
 

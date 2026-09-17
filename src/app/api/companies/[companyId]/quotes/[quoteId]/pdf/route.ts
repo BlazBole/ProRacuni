@@ -7,6 +7,7 @@ import { db } from "@/server/db/client";
 import { getCurrentUser } from "@/server/auth/session";
 import { getServerEnvironment } from "@/server/env";
 import { renderQuotePdf } from "@/server/invoices/pdf";
+import { recordSystemError } from "@/server/audit/service";
 
 export const runtime = "nodejs";
 
@@ -108,6 +109,7 @@ export async function GET(request: Request, { params }: QuotePdfRouteContext) {
     } });
   } catch (error) {
     console.error("Quote PDF generation failed", error);
+    await recordSystemError("SYSTEM_QUOTE_PDF_ERROR", error, { actorUserId: user.id, companyId, entityType: "Quote", entityId: quoteId });
     return new Response("PDF generation failed", { status: 500 });
   }
 }

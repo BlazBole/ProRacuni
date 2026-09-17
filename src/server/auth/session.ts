@@ -11,12 +11,16 @@ import { getRequestContext } from "@/server/auth/request-context";
 const ABSOLUTE_SESSION_MS = 30 * 24 * 60 * 60 * 1000;
 const IDLE_SESSION_MS = 7 * 24 * 60 * 60 * 1000;
 const TOUCH_INTERVAL_MS = 15 * 60 * 1000;
+const ADMIN_ABSOLUTE_SESSION_MS = 8 * 60 * 60 * 1000;
+const ADMIN_IDLE_SESSION_MS = 30 * 60 * 1000;
 
 export async function createSession(userId: string) {
+  const account = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { platformRole: true } });
   const token = createOpaqueToken();
   const now = new Date();
-  const expiresAt = new Date(now.getTime() + ABSOLUTE_SESSION_MS);
-  const idleExpiresAt = new Date(now.getTime() + IDLE_SESSION_MS);
+  const isAdmin = account.platformRole === "PLATFORM_ADMIN";
+  const expiresAt = new Date(now.getTime() + (isAdmin ? ADMIN_ABSOLUTE_SESSION_MS : ABSOLUTE_SESSION_MS));
+  const idleExpiresAt = new Date(now.getTime() + (isAdmin ? ADMIN_IDLE_SESSION_MS : IDLE_SESSION_MS));
   const { ipAddressHash, userAgent } = await getRequestContext();
 
   await db.session.create({
@@ -46,7 +50,7 @@ export const getCurrentUser = cache(async () => {
       expiresAt: true,
       idleExpiresAt: true,
       lastSeenAt: true,
-      user: { select: { id: true, email: true, displayName: true, status: true } },
+      user: { select: { id: true, email: true, displayName: true, status: true, platformRole: true } },
     },
   });
 
@@ -64,7 +68,7 @@ export const getCurrentUser = cache(async () => {
   if (now.getTime() - session.lastSeenAt.getTime() >= TOUCH_INTERVAL_MS) {
     const idleExpiresAt = new Date(Math.min(
       session.expiresAt.getTime(),
-      now.getTime() + IDLE_SESSION_MS,
+      now.getTime() + (session.user.platformRole === "PLATFORM_ADMIN" ? ADMIN_IDLE_SESSION_MS : IDLE_SESSION_MS),
     ));
     await db.session.update({
       where: { id: session.id },
@@ -111,8 +115,22 @@ export const requireCompanyAccess = cache(async (companyId: string) => {
       },
     },
   });
-  if (!membership) redirect("/companies");
+  if (!membership) {
+    const { recordAuditEvent } = await import("@/server/audit/service");
+    await recordAuditEvent({ action: "AUTH_COMPANY_ACCESS_DENIED", category: "SECURITY", outcome: "DENIED", severity: "WARNING", actorUserId: user.id, entityType: "Company", entityId: companyId });
+    redirect("/companies");
+  }
   return { user, role: membership.role, company: membership.company };
+});
+
+export const requirePlatformAdmin = cache(async () => {
+  const user = await requireUser();
+  if (user.platformRole !== "PLATFORM_ADMIN") {
+    const { recordAuditEvent } = await import("@/server/audit/service");
+    await recordAuditEvent({ action: "ADMIN_ACCESS_DENIED", category: "SECURITY", outcome: "DENIED", severity: "WARNING", actorUserId: user.id });
+    redirect("/companies");
+  }
+  return user;
 });
 
 export async function revokeCurrentSession() {

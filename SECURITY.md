@@ -2,6 +2,10 @@
 
 Obnovitev in sprememba gesla uporabljata desetminutno šestmestno e-poštno kodo. V bazi je shranjen samo njen zgoščen odtis, zahteva dovoljuje največ pet napačnih poskusov, po uspešni spremembi pa se prekličejo vse uporabnikove aktivne seje. Javni obrazec vedno vrne enak tok ne glede na to, ali e-poštni naslov obstaja.
 
+Administratorska vloga je ločena od članstev v podjetjih. Administratorski dostop uporablja obvezno MFA, največ 8-urno sejo in 30-minutni rok neaktivnosti. Sprememba vloge prekliče vse obstoječe seje. Admin center nima povezav za dostop do računov ali dokumentov podjetij.
+
+V revizijsko sled se ne zapisujejo gesla, MFA kode, sejni žetoni, piškotki, SMTP poverilnice, povezovalni nizi ali vsebina dokumentov. IP je shranjen samo kot odtis s skrivnim `IP_HASH_PEPPER`. Spletni admin prikazuje varen povzetek; polni strežniški dnevniki ostanejo dostopni samo neposredno na strežniku.
+
 ## Nujno pred nadaljnjim delom
 
 V javnem repozitoriju stare aplikacije je v izvorni kodi zapisan MySQL povezovalni niz z uporabniškim imenom in geslom. To poverilnico obravnavajte kot razkrito: takoj zamenjajte geslo ali uporabnika, omejite dostop po omrežju, preglejte dnevnike in skrivnost odstranite tudi iz zgodovine Git. ProRačuni te vrednosti ne kopira.

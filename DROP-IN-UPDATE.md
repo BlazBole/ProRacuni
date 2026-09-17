@@ -1,4 +1,70 @@
-# ProRačuni 0.8.0 - napredna statistika in obvestila
+# ProRačuni 0.9.0 - varen administratorski center
+
+Ta drop-in ohrani vse funkcije različice 0.8.0 in doda ločen, samo-za-branje administratorski prostor.
+
+- globalna vloga `PLATFORM_ADMIN`, ločena od članstev v podjetjih;
+- zaščiteni pregledi `/admin`, `/admin/security`, `/admin/audit` in `/admin/errors`;
+- zdravje baze, datotečnega prostora, SMTP konfiguracije, sej in migracij;
+- varnostni dogodki prijave, MFA, sprememb gesel, omejitev poskusov in zavrnjenih dostopov;
+- revizijska sled poslovnih in administratorskih dejanj;
+- varni povzetki ključnih sistemskih napak brez stack tracev in skrivnosti;
+- filtri po obdobju, kategoriji, rezultatu, resnosti, uporabniku in podjetju;
+- največ 8-urna administratorska seja in 30-minutni rok neaktivnosti;
+- varen ukaz za dodelitev ali odvzem administratorja s samodejnim preklicem sej;
+- odstranjen je mali lebdeči card nad stolpci statistike; izbrani mesec ostane prikazan v zgornji vrstici.
+
+Nova migracija `20260916300000_platform_admin_audit_center` samo razširi uporabnike in obstoječo revizijsko sled. Ne briše uporabnikov, podjetij, računov ali prejšnjih dogodkov.
+
+## Namestitev v DEV
+
+1. Razširite ZIP in vsebino mape `proracuni` prekopirajte čez DEV projekt.
+2. Datoteke `.env` ne brišite in je ne prepisujte; v ZIP-u ni vključena.
+3. Preverite, da obstaja:
+
+   ```text
+   prisma/migrations/20260916300000_platform_admin_audit_center/migration.sql
+   ```
+
+4. Zaženite:
+
+   ```powershell
+   npm ci
+   npm run db:generate
+   npm run db:deploy
+   npm run check
+   npm run build
+   ```
+
+## Dodelitev administratorja
+
+Uporabnik mora biti že registriran, aktiven in potrjen z MFA:
+
+```powershell
+npm run admin:grant -- vas-admin@email.si
+```
+
+Ukaz prekliče njegove obstoječe seje. Po novi prijavi z MFA se prikaže povezava `Administracija`. Za odvzem uporabite:
+
+```powershell
+npm run admin:revoke -- vas-admin@email.si
+```
+
+Pred ukazom preverite mapo in `DATABASE_URL`, saj ukaz spremeni samo trenutno DEV ali LIVE bazo. Podrobna navodila so v `docs/ADMIN-CENTER.md`.
+
+## Preizkus
+
+1. Odprite `/admin` z administratorskim računom.
+2. Z navadnim uporabnikom preverite, da preusmeritev iz `/admin` vodi nazaj na `/companies`.
+3. Naredite eno napačno prijavo in eno pravilno prijavo z MFA.
+4. V `Administracija -> Varnostni dogodki` preverite oba dogodka.
+5. Odprite `Revizijska sled` in preverite poslovne dogodke brez možnosti odpiranja računov.
+6. Preverite filtre in temno temo.
+
+## Prenos v LOCAL LIVE
+
+Po uspešnem DEV preizkusu sledite postopku iz `docs/LOCAL-ENVIRONMENTS.md`. Pred `docker compose up --build -d` naredite backup LIVE baze, ker ta različica vsebuje migracijo. Docker storitev `migrate` jo izvede samodejno; `Exited (0)` je pravilen rezultat.
+
+## Funkcije prejšnje različice
 
 Ta paket ohrani vse funkcije različice 0.7.0 ter statistiko nadgradi v interaktiven poslovni pregled.
 
@@ -26,7 +92,7 @@ Ta paket ohrani vse dosedanje funkcije in doda varen uvoz starih SQL izvozov za 
 
 Paket vsebuje tudi vse funkcije različice 0.4.0: ponudbe imajo lastno številčno serijo, statuse, PDF, rok veljavnosti in sledljivo pretvorbo v osnutek računa. Obstoječi računi, PDF-ji in podatki ostanejo ohranjeni.
 
-## Namestitev
+## Splošna namestitev prejšnjih funkcij
 
 1. Razširite ZIP.
 2. Vsebino mape `proracuni` prekopirajte čez obstoječo mapo projekta.

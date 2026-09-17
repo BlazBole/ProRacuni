@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Bell, Building2, Check, ChevronDown, ClipboardList, FileText, LayoutDashboard, LogOut, Menu, Plus, Settings, UserRound, Users, X } from "lucide-react";
+import { BarChart3, Bell, Building2, Check, ChevronDown, ClipboardList, FileText, LayoutDashboard, LogOut, Menu, Plus, Settings, ShieldCheck, UserRound, Users, X } from "lucide-react";
 import { useState, useTransition } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { logoutAction } from "@/app/auth-actions";
@@ -49,7 +49,7 @@ function NotificationBell({ inbox }: { inbox: NotificationInbox }) {
 
 export function AppShellClient({ children, user, company, notificationInbox }: {
   children: React.ReactNode;
-  user: { id: string; displayName: string; email: string };
+  user: { id: string; displayName: string; email: string; platformRole?: "USER" | "PLATFORM_ADMIN" };
   company?: { id: string; name: string };
   notificationInbox: NotificationInbox;
 }) {
@@ -78,6 +78,7 @@ export function AppShellClient({ children, user, company, notificationInbox }: {
       <div className="sidebar-spacer" />
       {company && <Link className="nav-link" href={`${base}/settings`} onClick={() => setMobileOpen(false)}><Settings size={19} />Nastavitve podjetja</Link>}
       {company && <Link className="nav-link" href="/profile" onClick={() => setMobileOpen(false)}><UserRound size={19} />Moj profil</Link>}
+      {user.platformRole === "PLATFORM_ADMIN" && <Link className="nav-link admin-entry-link" href="/admin" onClick={() => setMobileOpen(false)}><ShieldCheck size={19} />Administracija</Link>}
       <div className="user-card"><Link className="user-profile-link" href="/profile" onClick={() => setMobileOpen(false)}><span className="user-avatar">{initials}</span><span><strong>{user.displayName}</strong><small>{user.email}</small></span></Link><form action={logoutAction}><button className="logout-button" type="submit" title="Odjava" aria-label="Odjava"><LogOut size={16} /></button></form></div>
     </aside>
     {mobileOpen && <button className="backdrop" aria-label="Zapri meni" onClick={() => setMobileOpen(false)} />}

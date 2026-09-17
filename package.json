@@ -1,6 +1,6 @@
 {
   "name": "proracuni",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "allowScripts": {
     "@prisma/engines@7.10.0": true,
@@ -26,7 +26,9 @@
     "legacy:inspect": "node --import tsx scripts/import-legacy-sql.ts inspect",
     "legacy:import": "node --import tsx scripts/import-legacy-sql.ts import",
     "pdf:sample": "node --import tsx scripts/render-sample-invoice.ts",
-    "pdf:sample-quote": "node --import tsx scripts/render-sample-quote.ts"
+    "pdf:sample-quote": "node --import tsx scripts/render-sample-quote.ts",
+    "admin:grant": "node --import tsx scripts/manage-platform-admin.ts grant",
+    "admin:revoke": "node --import tsx scripts/manage-platform-admin.ts revoke"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.1",

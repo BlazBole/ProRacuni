@@ -2,7 +2,7 @@
 
 Produkcijsko usmerjeno ogrodje računovodske aplikacije za manjša slovenska podjetja, ki niso zavezanci za DDV. Uporabniški vmesnik je slovenski, koda in podatkovni model pa sta poenotena v angleščini.
 
-Različica 0.8.0 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, varno obnovitev in spremembo gesla, profil računovodje, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, filtriranje računov, sledljive ponudbe, računovodska obvestila ter napredno interaktivno statistiko.
+Različica 0.9.0 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, varno obnovitev in spremembo gesla, profil računovodje, podatkovno podprte seje, delovno ploščo računovodje, urejanje podjetij, filtriranje računov, sledljive ponudbe, računovodska obvestila, napredno interaktivno statistiko ter ločen varen administratorski center.
 
 ## Tehnologije
 
@@ -97,6 +97,11 @@ Potrebujete Node.js 24 LTS, Docker Desktop oziroma Docker Engine z dodatkom Comp
 - ločen prikaz izdanih računov in dejansko evidentiranih plačil;
 - letni filter, primerjava s prejšnjim letom, povprečje in mediana računa;
 - največje stranke, struktura postavk, odprte in zapadle terjatve ter stanje arhivskih plačil.
+- globalna sistemska vloga `PLATFORM_ADMIN`, ločena od vlog v podjetjih;
+- zaščiten administratorski center za zdravje sistema, varnostne dogodke, revizijsko sled in varne povzetke napak;
+- krajše administratorske seje, obvezna MFA in preklic sej ob spremembi administratorske vloge;
+- filtri administratorskih dogodkov brez možnosti vpogleda v vsebino računov ali dokumentov;
+- čiščenje občutljivih metapodatkov pred zapisom dnevnika.
 
 ## Preverjanje
 
@@ -129,6 +134,7 @@ DNS zapis domene mora kazati na strežnik, vrata 80 in 443 morajo biti odprta, a
 - [DEV in LOCAL LIVE okolje](docs/LOCAL-ENVIRONMENTS.md)
 - [Obvestila računovodje](docs/NOTIFICATIONS.md)
 - [Statistika in pomen metrik](docs/ANALYTICS.md)
+- [Administratorski center](docs/ADMIN-CENTER.md)
 - [Selitev stare baze](docs/MIGRATION.md)
 - [Uvoz priloženih SQL izvozov](docs/LEGACY-SQL-IMPORT.md)
 - [Načrt po fazah](docs/ROADMAP.md)

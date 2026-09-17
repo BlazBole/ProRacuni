@@ -3,7 +3,7 @@ import { getNotificationInbox } from "@/server/notifications/service";
 
 export async function AppShell({ children, user, company }: {
   children: React.ReactNode;
-  user: { id: string; displayName: string; email: string };
+  user: { id: string; displayName: string; email: string; platformRole?: "USER" | "PLATFORM_ADMIN" };
   company?: { id: string; name: string };
 }) {
   const inbox = await getNotificationInbox(user.id, 8);

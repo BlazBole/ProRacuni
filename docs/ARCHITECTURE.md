@@ -66,6 +66,14 @@ Obvestila se sinhronizirajo ob uporabi prijavljenega dela aplikacije. `dedupeKey
 
 DDV ocena se izračuna iz skupne vrednosti izdanih računov tekočega koledarskega leta. Ker računovodska aplikacija ne pozna nujno vseh davčnih izjem in poslov zunaj nje, je rezultat namenoma označen kot informativen.
 
+## Administracija in revizijska sled
+
+`PlatformRole` je sistemska vloga in ni povezana z `CompanyMembership`. Zaščiteni `/admin` zato ne uporablja administratorske vloge kot bližnjice do podatkov podjetij. Prikazuje samo agregate, zdravje sistema ter metapodatke dogodkov in nima poti za odpiranje poslovnih dokumentov.
+
+`AuditEvent` združuje skupni format dogodka, namen pa ločijo kategorije `BUSINESS`, `SECURITY`, `ADMIN` in `SYSTEM`. Zapis vsebuje dejanje, rezultat, resnost, čas, morebitnega izvajalca in podjetje, zgoščen IP, ID zahteve ter omejen uporabniški agent. Tehnični logger pred shranjevanjem odstrani ključe, ki lahko označujejo gesla, žetone, kode, povezovalne nize ali druge skrivnosti. Neobdelani strežniški dnevniki ostanejo zunaj spletnega vmesnika.
+
+Administratorska seja ima strožji življenjski cikel od običajne: največ 8 ur absolutno in 30 minut neaktivnosti. Dodelitev ali odvzem vloge poteka z namenskim ukazom, ki prekliče vse uporabnikove obstoječe seje in dejanje zabeleži.
+
 ## Produkcijska varnost
 
 - Caddy zagotovi TLS; aplikacija ni neposredno izpostavljena internetu.

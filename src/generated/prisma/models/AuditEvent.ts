@@ -29,9 +29,14 @@ export type AuditEventMinAggregateOutputType = {
   companyId: string | null
   actorUserId: string | null
   action: string | null
+  category: $Enums.AuditCategory | null
+  outcome: $Enums.AuditOutcome | null
+  severity: $Enums.AuditSeverity | null
   entityType: string | null
   entityId: string | null
   ipHash: string | null
+  requestId: string | null
+  userAgent: string | null
   createdAt: Date | null
 }
 
@@ -40,9 +45,14 @@ export type AuditEventMaxAggregateOutputType = {
   companyId: string | null
   actorUserId: string | null
   action: string | null
+  category: $Enums.AuditCategory | null
+  outcome: $Enums.AuditOutcome | null
+  severity: $Enums.AuditSeverity | null
   entityType: string | null
   entityId: string | null
   ipHash: string | null
+  requestId: string | null
+  userAgent: string | null
   createdAt: Date | null
 }
 
@@ -51,10 +61,15 @@ export type AuditEventCountAggregateOutputType = {
   companyId: number
   actorUserId: number
   action: number
+  category: number
+  outcome: number
+  severity: number
   entityType: number
   entityId: number
   metadata: number
   ipHash: number
+  requestId: number
+  userAgent: number
   createdAt: number
   _all: number
 }
@@ -65,9 +80,14 @@ export type AuditEventMinAggregateInputType = {
   companyId?: true
   actorUserId?: true
   action?: true
+  category?: true
+  outcome?: true
+  severity?: true
   entityType?: true
   entityId?: true
   ipHash?: true
+  requestId?: true
+  userAgent?: true
   createdAt?: true
 }
 
@@ -76,9 +96,14 @@ export type AuditEventMaxAggregateInputType = {
   companyId?: true
   actorUserId?: true
   action?: true
+  category?: true
+  outcome?: true
+  severity?: true
   entityType?: true
   entityId?: true
   ipHash?: true
+  requestId?: true
+  userAgent?: true
   createdAt?: true
 }
 
@@ -87,10 +112,15 @@ export type AuditEventCountAggregateInputType = {
   companyId?: true
   actorUserId?: true
   action?: true
+  category?: true
+  outcome?: true
+  severity?: true
   entityType?: true
   entityId?: true
   metadata?: true
   ipHash?: true
+  requestId?: true
+  userAgent?: true
   createdAt?: true
   _all?: true
 }
@@ -172,10 +202,15 @@ export type AuditEventGroupByOutputType = {
   companyId: string | null
   actorUserId: string | null
   action: string
+  category: $Enums.AuditCategory
+  outcome: $Enums.AuditOutcome
+  severity: $Enums.AuditSeverity
   entityType: string | null
   entityId: string | null
   metadata: runtime.JsonValue | null
   ipHash: string | null
+  requestId: string | null
+  userAgent: string | null
   createdAt: Date
   _count: AuditEventCountAggregateOutputType | null
   _min: AuditEventMinAggregateOutputType | null
@@ -205,10 +240,15 @@ export type AuditEventWhereInput = {
   companyId?: Prisma.UuidNullableFilter<"AuditEvent"> | string | null
   actorUserId?: Prisma.UuidNullableFilter<"AuditEvent"> | string | null
   action?: Prisma.StringFilter<"AuditEvent"> | string
+  category?: Prisma.EnumAuditCategoryFilter<"AuditEvent"> | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFilter<"AuditEvent"> | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFilter<"AuditEvent"> | $Enums.AuditSeverity
   entityType?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   entityId?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   metadata?: Prisma.JsonNullableFilter<"AuditEvent">
   ipHash?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
+  userAgent?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AuditEvent"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   actor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -219,10 +259,15 @@ export type AuditEventOrderByWithRelationInput = {
   companyId?: Prisma.SortOrderInput | Prisma.SortOrder
   actorUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   action?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  outcome?: Prisma.SortOrder
+  severity?: Prisma.SortOrder
   entityType?: Prisma.SortOrderInput | Prisma.SortOrder
   entityId?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   ipHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   company?: Prisma.CompanyOrderByWithRelationInput
   actor?: Prisma.UserOrderByWithRelationInput
@@ -236,10 +281,15 @@ export type AuditEventWhereUniqueInput = Prisma.AtLeast<{
   companyId?: Prisma.UuidNullableFilter<"AuditEvent"> | string | null
   actorUserId?: Prisma.UuidNullableFilter<"AuditEvent"> | string | null
   action?: Prisma.StringFilter<"AuditEvent"> | string
+  category?: Prisma.EnumAuditCategoryFilter<"AuditEvent"> | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFilter<"AuditEvent"> | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFilter<"AuditEvent"> | $Enums.AuditSeverity
   entityType?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   entityId?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   metadata?: Prisma.JsonNullableFilter<"AuditEvent">
   ipHash?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
+  userAgent?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AuditEvent"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
   actor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -250,10 +300,15 @@ export type AuditEventOrderByWithAggregationInput = {
   companyId?: Prisma.SortOrderInput | Prisma.SortOrder
   actorUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   action?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  outcome?: Prisma.SortOrder
+  severity?: Prisma.SortOrder
   entityType?: Prisma.SortOrderInput | Prisma.SortOrder
   entityId?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   ipHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.AuditEventCountOrderByAggregateInput
   _max?: Prisma.AuditEventMaxOrderByAggregateInput
@@ -268,20 +323,30 @@ export type AuditEventScalarWhereWithAggregatesInput = {
   companyId?: Prisma.UuidNullableWithAggregatesFilter<"AuditEvent"> | string | null
   actorUserId?: Prisma.UuidNullableWithAggregatesFilter<"AuditEvent"> | string | null
   action?: Prisma.StringWithAggregatesFilter<"AuditEvent"> | string
+  category?: Prisma.EnumAuditCategoryWithAggregatesFilter<"AuditEvent"> | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeWithAggregatesFilter<"AuditEvent"> | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityWithAggregatesFilter<"AuditEvent"> | $Enums.AuditSeverity
   entityType?: Prisma.StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
   entityId?: Prisma.StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
   metadata?: Prisma.JsonNullableWithAggregatesFilter<"AuditEvent">
   ipHash?: Prisma.StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
+  requestId?: Prisma.StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
+  userAgent?: Prisma.StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AuditEvent"> | Date | string
 }
 
 export type AuditEventCreateInput = {
   id?: string
   action: string
+  category?: $Enums.AuditCategory
+  outcome?: $Enums.AuditOutcome
+  severity?: $Enums.AuditSeverity
   entityType?: string | null
   entityId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: string | null
+  requestId?: string | null
+  userAgent?: string | null
   createdAt?: Date | string
   company?: Prisma.CompanyCreateNestedOneWithoutAuditEventsInput
   actor?: Prisma.UserCreateNestedOneWithoutAuditEventsInput
@@ -292,20 +357,30 @@ export type AuditEventUncheckedCreateInput = {
   companyId?: string | null
   actorUserId?: string | null
   action: string
+  category?: $Enums.AuditCategory
+  outcome?: $Enums.AuditOutcome
+  severity?: $Enums.AuditSeverity
   entityType?: string | null
   entityId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: string | null
+  requestId?: string | null
+  userAgent?: string | null
   createdAt?: Date | string
 }
 
 export type AuditEventUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumAuditCategoryFieldUpdateOperationsInput | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFieldUpdateOperationsInput | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFieldUpdateOperationsInput | $Enums.AuditSeverity
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneWithoutAuditEventsNestedInput
   actor?: Prisma.UserUpdateOneWithoutAuditEventsNestedInput
@@ -316,10 +391,15 @@ export type AuditEventUncheckedUpdateInput = {
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   actorUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   action?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumAuditCategoryFieldUpdateOperationsInput | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFieldUpdateOperationsInput | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFieldUpdateOperationsInput | $Enums.AuditSeverity
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -328,20 +408,30 @@ export type AuditEventCreateManyInput = {
   companyId?: string | null
   actorUserId?: string | null
   action: string
+  category?: $Enums.AuditCategory
+  outcome?: $Enums.AuditOutcome
+  severity?: $Enums.AuditSeverity
   entityType?: string | null
   entityId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: string | null
+  requestId?: string | null
+  userAgent?: string | null
   createdAt?: Date | string
 }
 
 export type AuditEventUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumAuditCategoryFieldUpdateOperationsInput | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFieldUpdateOperationsInput | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFieldUpdateOperationsInput | $Enums.AuditSeverity
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -350,10 +440,15 @@ export type AuditEventUncheckedUpdateManyInput = {
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   actorUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   action?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumAuditCategoryFieldUpdateOperationsInput | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFieldUpdateOperationsInput | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFieldUpdateOperationsInput | $Enums.AuditSeverity
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -372,10 +467,15 @@ export type AuditEventCountOrderByAggregateInput = {
   companyId?: Prisma.SortOrder
   actorUserId?: Prisma.SortOrder
   action?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  outcome?: Prisma.SortOrder
+  severity?: Prisma.SortOrder
   entityType?: Prisma.SortOrder
   entityId?: Prisma.SortOrder
   metadata?: Prisma.SortOrder
   ipHash?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
+  userAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -384,9 +484,14 @@ export type AuditEventMaxOrderByAggregateInput = {
   companyId?: Prisma.SortOrder
   actorUserId?: Prisma.SortOrder
   action?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  outcome?: Prisma.SortOrder
+  severity?: Prisma.SortOrder
   entityType?: Prisma.SortOrder
   entityId?: Prisma.SortOrder
   ipHash?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
+  userAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -395,9 +500,14 @@ export type AuditEventMinOrderByAggregateInput = {
   companyId?: Prisma.SortOrder
   actorUserId?: Prisma.SortOrder
   action?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  outcome?: Prisma.SortOrder
+  severity?: Prisma.SortOrder
   entityType?: Prisma.SortOrder
   entityId?: Prisma.SortOrder
   ipHash?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
+  userAgent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -485,13 +595,30 @@ export type AuditEventUncheckedUpdateManyWithoutCompanyNestedInput = {
   deleteMany?: Prisma.AuditEventScalarWhereInput | Prisma.AuditEventScalarWhereInput[]
 }
 
+export type EnumAuditCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.AuditCategory
+}
+
+export type EnumAuditOutcomeFieldUpdateOperationsInput = {
+  set?: $Enums.AuditOutcome
+}
+
+export type EnumAuditSeverityFieldUpdateOperationsInput = {
+  set?: $Enums.AuditSeverity
+}
+
 export type AuditEventCreateWithoutActorInput = {
   id?: string
   action: string
+  category?: $Enums.AuditCategory
+  outcome?: $Enums.AuditOutcome
+  severity?: $Enums.AuditSeverity
   entityType?: string | null
   entityId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: string | null
+  requestId?: string | null
+  userAgent?: string | null
   createdAt?: Date | string
   company?: Prisma.CompanyCreateNestedOneWithoutAuditEventsInput
 }
@@ -500,10 +627,15 @@ export type AuditEventUncheckedCreateWithoutActorInput = {
   id?: string
   companyId?: string | null
   action: string
+  category?: $Enums.AuditCategory
+  outcome?: $Enums.AuditOutcome
+  severity?: $Enums.AuditSeverity
   entityType?: string | null
   entityId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: string | null
+  requestId?: string | null
+  userAgent?: string | null
   createdAt?: Date | string
 }
 
@@ -541,20 +673,30 @@ export type AuditEventScalarWhereInput = {
   companyId?: Prisma.UuidNullableFilter<"AuditEvent"> | string | null
   actorUserId?: Prisma.UuidNullableFilter<"AuditEvent"> | string | null
   action?: Prisma.StringFilter<"AuditEvent"> | string
+  category?: Prisma.EnumAuditCategoryFilter<"AuditEvent"> | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFilter<"AuditEvent"> | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFilter<"AuditEvent"> | $Enums.AuditSeverity
   entityType?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   entityId?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   metadata?: Prisma.JsonNullableFilter<"AuditEvent">
   ipHash?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
+  userAgent?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AuditEvent"> | Date | string
 }
 
 export type AuditEventCreateWithoutCompanyInput = {
   id?: string
   action: string
+  category?: $Enums.AuditCategory
+  outcome?: $Enums.AuditOutcome
+  severity?: $Enums.AuditSeverity
   entityType?: string | null
   entityId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: string | null
+  requestId?: string | null
+  userAgent?: string | null
   createdAt?: Date | string
   actor?: Prisma.UserCreateNestedOneWithoutAuditEventsInput
 }
@@ -563,10 +705,15 @@ export type AuditEventUncheckedCreateWithoutCompanyInput = {
   id?: string
   actorUserId?: string | null
   action: string
+  category?: $Enums.AuditCategory
+  outcome?: $Enums.AuditOutcome
+  severity?: $Enums.AuditSeverity
   entityType?: string | null
   entityId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: string | null
+  requestId?: string | null
+  userAgent?: string | null
   createdAt?: Date | string
 }
 
@@ -600,20 +747,30 @@ export type AuditEventCreateManyActorInput = {
   id?: string
   companyId?: string | null
   action: string
+  category?: $Enums.AuditCategory
+  outcome?: $Enums.AuditOutcome
+  severity?: $Enums.AuditSeverity
   entityType?: string | null
   entityId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: string | null
+  requestId?: string | null
+  userAgent?: string | null
   createdAt?: Date | string
 }
 
 export type AuditEventUpdateWithoutActorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumAuditCategoryFieldUpdateOperationsInput | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFieldUpdateOperationsInput | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFieldUpdateOperationsInput | $Enums.AuditSeverity
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneWithoutAuditEventsNestedInput
 }
@@ -622,10 +779,15 @@ export type AuditEventUncheckedUpdateWithoutActorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   action?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumAuditCategoryFieldUpdateOperationsInput | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFieldUpdateOperationsInput | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFieldUpdateOperationsInput | $Enums.AuditSeverity
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -633,10 +795,15 @@ export type AuditEventUncheckedUpdateManyWithoutActorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   action?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumAuditCategoryFieldUpdateOperationsInput | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFieldUpdateOperationsInput | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFieldUpdateOperationsInput | $Enums.AuditSeverity
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -644,20 +811,30 @@ export type AuditEventCreateManyCompanyInput = {
   id?: string
   actorUserId?: string | null
   action: string
+  category?: $Enums.AuditCategory
+  outcome?: $Enums.AuditOutcome
+  severity?: $Enums.AuditSeverity
   entityType?: string | null
   entityId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: string | null
+  requestId?: string | null
+  userAgent?: string | null
   createdAt?: Date | string
 }
 
 export type AuditEventUpdateWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   action?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumAuditCategoryFieldUpdateOperationsInput | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFieldUpdateOperationsInput | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFieldUpdateOperationsInput | $Enums.AuditSeverity
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actor?: Prisma.UserUpdateOneWithoutAuditEventsNestedInput
 }
@@ -666,10 +843,15 @@ export type AuditEventUncheckedUpdateWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   actorUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   action?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumAuditCategoryFieldUpdateOperationsInput | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFieldUpdateOperationsInput | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFieldUpdateOperationsInput | $Enums.AuditSeverity
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -677,10 +859,15 @@ export type AuditEventUncheckedUpdateManyWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   actorUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   action?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumAuditCategoryFieldUpdateOperationsInput | $Enums.AuditCategory
+  outcome?: Prisma.EnumAuditOutcomeFieldUpdateOperationsInput | $Enums.AuditOutcome
+  severity?: Prisma.EnumAuditSeverityFieldUpdateOperationsInput | $Enums.AuditSeverity
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -691,10 +878,15 @@ export type AuditEventSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   companyId?: boolean
   actorUserId?: boolean
   action?: boolean
+  category?: boolean
+  outcome?: boolean
+  severity?: boolean
   entityType?: boolean
   entityId?: boolean
   metadata?: boolean
   ipHash?: boolean
+  requestId?: boolean
+  userAgent?: boolean
   createdAt?: boolean
   company?: boolean | Prisma.AuditEvent$companyArgs<ExtArgs>
   actor?: boolean | Prisma.AuditEvent$actorArgs<ExtArgs>
@@ -705,10 +897,15 @@ export type AuditEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   companyId?: boolean
   actorUserId?: boolean
   action?: boolean
+  category?: boolean
+  outcome?: boolean
+  severity?: boolean
   entityType?: boolean
   entityId?: boolean
   metadata?: boolean
   ipHash?: boolean
+  requestId?: boolean
+  userAgent?: boolean
   createdAt?: boolean
   company?: boolean | Prisma.AuditEvent$companyArgs<ExtArgs>
   actor?: boolean | Prisma.AuditEvent$actorArgs<ExtArgs>
@@ -719,10 +916,15 @@ export type AuditEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   companyId?: boolean
   actorUserId?: boolean
   action?: boolean
+  category?: boolean
+  outcome?: boolean
+  severity?: boolean
   entityType?: boolean
   entityId?: boolean
   metadata?: boolean
   ipHash?: boolean
+  requestId?: boolean
+  userAgent?: boolean
   createdAt?: boolean
   company?: boolean | Prisma.AuditEvent$companyArgs<ExtArgs>
   actor?: boolean | Prisma.AuditEvent$actorArgs<ExtArgs>
@@ -733,14 +935,19 @@ export type AuditEventSelectScalar = {
   companyId?: boolean
   actorUserId?: boolean
   action?: boolean
+  category?: boolean
+  outcome?: boolean
+  severity?: boolean
   entityType?: boolean
   entityId?: boolean
   metadata?: boolean
   ipHash?: boolean
+  requestId?: boolean
+  userAgent?: boolean
   createdAt?: boolean
 }
 
-export type AuditEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "actorUserId" | "action" | "entityType" | "entityId" | "metadata" | "ipHash" | "createdAt", ExtArgs["result"]["auditEvent"]>
+export type AuditEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "actorUserId" | "action" | "category" | "outcome" | "severity" | "entityType" | "entityId" | "metadata" | "ipHash" | "requestId" | "userAgent" | "createdAt", ExtArgs["result"]["auditEvent"]>
 export type AuditEventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.AuditEvent$companyArgs<ExtArgs>
   actor?: boolean | Prisma.AuditEvent$actorArgs<ExtArgs>
@@ -765,10 +972,15 @@ export type $AuditEventPayload<ExtArgs extends runtime.Types.Extensions.Internal
     companyId: string | null
     actorUserId: string | null
     action: string
+    category: $Enums.AuditCategory
+    outcome: $Enums.AuditOutcome
+    severity: $Enums.AuditSeverity
     entityType: string | null
     entityId: string | null
     metadata: runtime.JsonValue | null
     ipHash: string | null
+    requestId: string | null
+    userAgent: string | null
     createdAt: Date
   }, ExtArgs["result"]["auditEvent"]>
   composites: {}
@@ -1199,10 +1411,15 @@ export interface AuditEventFieldRefs {
   readonly companyId: Prisma.FieldRef<"AuditEvent", 'String'>
   readonly actorUserId: Prisma.FieldRef<"AuditEvent", 'String'>
   readonly action: Prisma.FieldRef<"AuditEvent", 'String'>
+  readonly category: Prisma.FieldRef<"AuditEvent", 'AuditCategory'>
+  readonly outcome: Prisma.FieldRef<"AuditEvent", 'AuditOutcome'>
+  readonly severity: Prisma.FieldRef<"AuditEvent", 'AuditSeverity'>
   readonly entityType: Prisma.FieldRef<"AuditEvent", 'String'>
   readonly entityId: Prisma.FieldRef<"AuditEvent", 'String'>
   readonly metadata: Prisma.FieldRef<"AuditEvent", 'Json'>
   readonly ipHash: Prisma.FieldRef<"AuditEvent", 'String'>
+  readonly requestId: Prisma.FieldRef<"AuditEvent", 'String'>
+  readonly userAgent: Prisma.FieldRef<"AuditEvent", 'String'>
   readonly createdAt: Prisma.FieldRef<"AuditEvent", 'DateTime'>
 }
     

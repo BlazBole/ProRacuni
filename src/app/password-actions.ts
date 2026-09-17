@@ -17,6 +17,7 @@ import { consumeRateLimit } from "@/server/auth/rate-limit";
 import { getRequestContext, hashRateLimitKey } from "@/server/auth/request-context";
 import { requireUser, revokeCurrentSession } from "@/server/auth/session";
 import { tokensMatch } from "@/server/auth/tokens";
+import { recordAuditEvent, recordSystemError } from "@/server/audit/service";
 
 const emailSchema = z.string().trim().toLowerCase().email("Vnesite veljaven e-poštni naslov.").max(254);
 const codeSchema = z.string().trim().regex(/^\d{6}$/, "Vnesite šestmestno kodo.");
@@ -40,7 +41,10 @@ export async function requestPasswordResetAction(_state: ActionState, formData: 
     windowMs: 15 * 60 * 1000,
     blockMs: 30 * 60 * 1000,
   });
-  if (!allowed) return { message: "Preveč zahtev. Poskusite znova čez 30 minut." };
+  if (!allowed) {
+    await recordAuditEvent({ action: "AUTH_RATE_LIMITED", category: "SECURITY", outcome: "DENIED", severity: "WARNING", metadata: { flow: "password-reset-request", subjectHash: hashRateLimitKey(result.data) } });
+    return { message: "Preveč zahtev. Poskusite znova čez 30 minut." };
+  }
 
   const user = await db.user.findUnique({
     where: { email: result.data },
@@ -50,8 +54,10 @@ export async function requestPasswordResetAction(_state: ActionState, formData: 
   if (user?.status === "ACTIVE") {
     try {
       await issuePasswordReset(user, "FORGOT_PASSWORD");
+      await recordAuditEvent({ action: "AUTH_PASSWORD_RESET_REQUESTED", category: "SECURITY", actorUserId: user.id });
     } catch (error) {
       console.error("Password reset delivery failed", error);
+      await recordSystemError("SYSTEM_PASSWORD_RESET_EMAIL_ERROR", error, { actorUserId: user.id });
       await issueDummyPasswordResetCookie();
     }
   } else {
@@ -75,7 +81,10 @@ export async function beginPasswordChangeAction(_state: ActionState, formData: F
     windowMs: 15 * 60 * 1000,
     blockMs: 30 * 60 * 1000,
   });
-  if (!allowed) return { message: "Preveč poskusov. Poskusite znova čez 30 minut." };
+  if (!allowed) {
+    await recordAuditEvent({ action: "AUTH_RATE_LIMITED", category: "SECURITY", outcome: "DENIED", severity: "WARNING", actorUserId: user.id, metadata: { flow: "password-change" } });
+    return { message: "Preveč poskusov. Poskusite znova čez 30 minut." };
+  }
 
   const account = await db.user.findUnique({
     where: { id: user.id },
@@ -84,12 +93,16 @@ export async function beginPasswordChangeAction(_state: ActionState, formData: F
   const valid = account?.credential
     ? await verifyPassword(account.credential.passwordHash, currentPassword.data)
     : false;
-  if (!account || account.status !== "ACTIVE" || !valid) return { message: "Trenutno geslo ni pravilno." };
+  if (!account || account.status !== "ACTIVE" || !valid) {
+    await recordAuditEvent({ action: "AUTH_PASSWORD_CURRENT_FAILED", category: "SECURITY", outcome: "FAILURE", severity: "WARNING", actorUserId: user.id });
+    return { message: "Trenutno geslo ni pravilno." };
+  }
 
   try {
     await issuePasswordReset(account, "CHANGE_PASSWORD");
   } catch (error) {
     console.error("Password change delivery failed", error);
+    await recordSystemError("SYSTEM_PASSWORD_CHANGE_EMAIL_ERROR", error, { actorUserId: user.id });
     return { message: "Kode ni bilo mogoče poslati. Preverite e-poštne nastavitve in poskusite znova." };
   }
 
@@ -123,6 +136,7 @@ export async function completePasswordResetAction(_state: ActionState, formData:
       data: { attemptCount: { increment: 1 }, status: attemptCount >= 5 ? "REVOKED" : "PENDING" },
     });
     if (attemptCount >= 5) await clearPasswordResetCookie();
+    await recordAuditEvent({ action: attemptCount >= 5 ? "AUTH_MFA_LOCKED" : "AUTH_MFA_FAILED", category: "SECURITY", outcome: attemptCount >= 5 ? "DENIED" : "FAILURE", severity: "WARNING", actorUserId: reset.user.id, metadata: { flow: "password-reset", attemptCount } });
     return { message: attemptCount >= 5
       ? "Preveč napačnih poskusov. Začnite postopek znova."
       : `Koda ni pravilna. Preostali poskusi: ${5 - attemptCount}.` };
@@ -153,7 +167,10 @@ export async function completePasswordResetAction(_state: ActionState, formData:
       data: {
         actorUserId: reset.user.id,
         action: reset.purpose === "CHANGE_PASSWORD" ? "AUTH_PASSWORD_CHANGED" : "AUTH_PASSWORD_RESET",
+        category: "SECURITY",
         ipHash: request.ipAddressHash,
+        requestId: request.requestId,
+        userAgent: request.userAgent,
       },
     });
     return true;
