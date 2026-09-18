@@ -130,6 +130,7 @@ body {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--background);
   color: var(--text);
   font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -740,6 +741,9 @@ a {
 
 .table-wrap {
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -813,9 +817,17 @@ td strong {
   border-bottom: 0;
 }
 
-.attention-item > div:nth-child(2) {
+.attention-copy,
+.quick-panel > a > span:nth-child(2) {
   min-width: 0;
   flex: 1;
+}
+
+.attention-item strong,
+.attention-item small,
+.quick-panel strong,
+.quick-panel small {
+  overflow-wrap: anywhere;
 }
 
 .attention-item strong,
@@ -853,10 +865,6 @@ td strong {
 
 .quick-panel > a:hover {
   background: var(--surface-soft);
-}
-
-.quick-panel > a > span:nth-child(2) {
-  flex: 1;
 }
 
 .backdrop {
@@ -1594,13 +1602,27 @@ td strong {
   text-align: center;
 }
 
-.line-row > strong {
-  font-size: 10px;
+.line-field {
+  display: grid;
+  min-width: 0;
+}
+
+.line-field > span,
+.line-total > span {
+  display: none;
+}
+
+.line-total {
+  min-width: 0;
   text-align: right;
+}
+
+.line-total > strong {
+  font-size: 10px;
   white-space: nowrap;
 }
 
-.line-row > button {
+.line-remove {
   display: grid;
   width: 33px;
   height: 33px;
@@ -1612,9 +1634,14 @@ td strong {
   cursor: pointer;
 }
 
-.line-row > button:hover {
+.line-remove:hover:not(:disabled) {
   background: #fbe9e8;
   color: #b94d4a;
+}
+
+.line-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .secondary-button {
@@ -2999,8 +3026,10 @@ button:disabled {
 .company-danger-card {
   display: grid;
   gap: 16px;
+  max-width: 900px;
   margin-top: 22px;
   border-color: color-mix(in srgb, #dc3f3f 38%, var(--border));
+  padding: 24px;
 }
 
 .company-danger-card .form-section-heading {
@@ -3014,9 +3043,33 @@ button:disabled {
 
 .company-danger-description {
   max-width: 760px;
+  margin: 0;
   color: var(--muted);
   font-size: 11px;
   line-height: 1.65;
+}
+
+.protected-delete-note {
+  border: 1px solid color-mix(in srgb, #d49525 35%, var(--border));
+  border-radius: 10px;
+  background: color-mix(in srgb, #d49525 8%, var(--surface));
+  padding: 13px 14px;
+}
+
+.protected-delete-note strong {
+  color: #986510;
+  font-size: 11px;
+}
+
+.protected-delete-note p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.company-danger-card > .danger-button {
+  justify-self: start;
 }
 
 .danger-button {
@@ -3156,6 +3209,8 @@ button:disabled {
     width: min(86vw, 290px);
     box-shadow: 20px 0 60px rgb(0 0 0 / 18%);
     transition: transform 180ms ease;
+    height: 100dvh;
+    overflow-y: auto;
   }
 
   .sidebar.is-open {
@@ -3185,7 +3240,7 @@ button:disabled {
   }
 
   .page-container {
-    padding-top: 25px;
+    padding: 24px 14px 44px;
   }
 
   .stats-grid,
@@ -3228,22 +3283,91 @@ button:disabled {
     grid-template-columns: 38px minmax(0, 1fr) auto;
   }
 
+  .record-row > .table-action {
+    min-width: 72px;
+    justify-content: center;
+  }
+
+  .list-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: 100%;
+    max-width: none;
+  }
+
   .record-meta,
   .record-value {
     display: none;
   }
 
   .line-row {
-    grid-template-columns: 24px 100px minmax(145px, 1fr) 75px 70px 90px 85px 34px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 11px;
   }
 
   .line-list {
-    overflow-x: auto;
-    padding-bottom: 8px;
+    overflow: visible;
   }
 
   .line-item {
-    min-width: 850px;
+    min-width: 0;
+    padding: 13px;
+  }
+
+  .line-number,
+  .line-description {
+    grid-column: 1 / -1;
+  }
+
+  .line-number {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 9px;
+    color: var(--text);
+    font-weight: 800;
+    text-align: left;
+  }
+
+  .line-field {
+    gap: 6px;
+  }
+
+  .line-field > span,
+  .line-total > span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .line-total {
+    display: grid;
+    align-self: stretch;
+    align-content: center;
+    gap: 6px;
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 8px 11px;
+    text-align: left;
+  }
+
+  .line-total > strong {
+    font-size: 13px;
+  }
+
+  .line-remove {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid var(--border);
+  }
+
+  .line-notes {
+    margin: 0;
   }
 
   .auth-page {
@@ -3271,7 +3395,255 @@ button:disabled {
   }
 
   .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
     margin-bottom: 21px;
+  }
+
+  .page-heading > div,
+  .panel-heading > div,
+  .content-grid > *,
+  .right-column > * {
+    min-width: 0;
+  }
+
+  .page-heading h1,
+  .page-heading p,
+  .panel-heading h2,
+  .panel-heading p {
+    overflow-wrap: anywhere;
+  }
+
+  .page-heading > .primary-button,
+  .page-heading > .secondary-button,
+  .page-heading > .heading-actions {
+    width: 100%;
+  }
+
+  .panel-heading {
+    padding: 16px;
+  }
+
+  .invoice-panel .panel-heading {
+    align-items: center;
+  }
+
+  .attention-item,
+  .quick-panel > a {
+    min-height: 64px;
+    padding: 13px 15px;
+  }
+
+  .attention-item > svg,
+  .quick-panel > a > svg {
+    flex: 0 0 auto;
+  }
+
+  .responsive-data-table,
+  .responsive-data-table tbody,
+  .responsive-data-table tr,
+  .responsive-data-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .responsive-data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .responsive-data-table tbody {
+    display: grid;
+    gap: 11px;
+    padding: 12px;
+  }
+
+  .responsive-data-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+    padding: 9px;
+  }
+
+  .responsive-data-table tr:hover {
+    background: var(--surface);
+  }
+
+  .responsive-data-table td {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+    border: 0;
+    padding: 7px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .responsive-data-table td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .45px;
+    text-transform: uppercase;
+  }
+
+  .responsive-data-table .responsive-primary-cell,
+  .responsive-data-table .responsive-actions-cell {
+    grid-column: 1 / -1;
+  }
+
+  .responsive-data-table .responsive-primary-cell {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+
+  .responsive-data-table .responsive-actions-cell {
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+    padding-top: 10px;
+  }
+
+  .responsive-data-table .table-actions {
+    flex-wrap: wrap;
+  }
+
+  .responsive-data-table .table-actions > a,
+  .responsive-data-table .table-actions > form {
+    min-width: min(140px, 100%);
+    flex: 1;
+  }
+
+  .responsive-data-table .table-actions .table-action {
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
+  }
+
+  .line-detail-table .responsive-primary-cell {
+    order: -1;
+  }
+
+  .form-section,
+  .entity-form,
+  .company-danger-card {
+    padding: 16px;
+  }
+
+  .form-section-heading {
+    align-items: flex-start;
+  }
+
+  .company-danger-card > .danger-button {
+    width: 100%;
+    min-height: 44px;
+    justify-self: stretch;
+  }
+
+  .delete-invoice-heading button {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+  }
+
+  .delete-invoice-form input,
+  .field-grid input,
+  .field-grid select,
+  .field-grid textarea,
+  .filter-grid input,
+  .filter-grid select,
+  .line-row input,
+  .line-row select,
+  .line-notes textarea,
+  .auth-card input {
+    font-size: 16px;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .danger-button,
+  .table-action {
+    min-height: 44px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pagination {
+    gap: 10px;
+    padding: 13px 12px;
+  }
+
+  .pagination a {
+    min-height: 40px;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 10px;
+  }
+
+  .analytics-chart-scroll {
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .company-card,
+  .stat-card,
+  .notification-card {
+    min-width: 0;
+  }
+
+  .company-card h2,
+  .company-card p,
+  .notification-card h3,
+  .notification-card p {
+    overflow-wrap: anywhere;
+  }
+
+  .form-actions .primary-button,
+  .entity-form-actions .primary-button {
+    width: 100%;
+  }
+
+  .invoice-preview-top {
+    padding: 18px 16px;
+  }
+
+  .invoice-party,
+  .invoice-meta-row,
+  .invoice-work-location {
+    margin-right: 16px;
+    margin-left: 16px;
+  }
+
+  .invoice-preview-bottom {
+    padding: 18px 16px 20px;
+  }
+
+  .notification-popover {
+    position: fixed;
+    top: 68px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: calc(100dvh - 80px);
+  }
+
+  .notification-popover-list {
+    max-height: calc(100dvh - 190px);
   }
 
   .logo-settings,
@@ -3303,8 +3675,7 @@ button:disabled {
   }
 
   .page-heading {
-    align-items: flex-start;
-    flex-direction: column;
+    gap: 12px;
   }
 
   .page-heading .primary-button {
@@ -3319,6 +3690,97 @@ button:disabled {
 
   .heading-actions > * {
     width: 100%;
+  }
+
+  .admin-sidebar nav {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    padding-block: 12px;
+  }
+
+  .responsive-data-table tr,
+  .line-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pagination {
+    align-items: stretch;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .notification-card {
+    grid-template-columns: 1fr;
+  }
+
+  .notification-card-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .notification-card-actions,
+  .notification-card-actions form,
+  .notification-card-actions a,
+  .notification-card-actions button {
+    width: 100%;
+  }
+
+  .notification-card-actions a,
+  .notification-card-actions button {
+    justify-content: center;
+  }
+
+  .responsive-data-table .responsive-primary-cell,
+  .responsive-data-table .responsive-actions-cell,
+  .line-number,
+  .line-description,
+  .line-remove {
+    grid-column: auto;
+  }
+
+  .line-detail-table tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .line-detail-table .responsive-primary-cell {
+    grid-column: 1 / -1;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .invoice-panel .panel-heading {
+    align-items: flex-start;
+  }
+
+  .invoice-panel .text-link {
+    min-height: 40px;
+  }
+
+  .company-danger-card .form-section-heading {
+    flex-direction: row;
+  }
+
+  .quote-meta-row {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-meta-row > div,
+  .quote-meta-row > div:nth-child(2),
+  .quote-meta-row > div:nth-child(3) {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .quote-meta-row > div:last-child {
+    border-bottom: 0;
   }
 
   .analytics-page-heading,

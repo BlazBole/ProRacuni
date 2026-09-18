@@ -2,7 +2,7 @@
 
 Produkcijsko usmerjeno ogrodje računovodske aplikacije za manjša slovenska podjetja, ki niso zavezanci za DDV. Uporabniški vmesnik je slovenski, koda in podatkovni model pa sta poenotena v angleščini.
 
-Različica 0.9.2 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, varno obnovitev in spremembo gesla, profil računovodje, podatkovno podprte seje, delovno ploščo računovodje, urejanje in varen izbris podjetij, filtriranje računov, sledljive ponudbe, računovodska obvestila, napredno interaktivno statistiko, ločen varen administratorski center ter razširjen nabor produkcijskih testov.
+Različica 0.9.4 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, varno obnovitev in spremembo gesla, profil računovodje, podatkovno podprte seje, delovno ploščo računovodje, urejanje in varen izbris podjetij, popolno urejanje ter varen izbris neuporabljenih strank, filtriranje računov, sledljive ponudbe, računovodska obvestila, napredno interaktivno statistiko, ločen varen administratorski center, razširjen nabor produkcijskih testov ter popolnoma odziven vmesnik za telefon, tablico in računalnik.
 
 ## Tehnologije
 
@@ -65,6 +65,8 @@ Potrebujete Node.js 24 LTS, Docker Desktop oziroma Docker Engine z dodatkom Comp
 - pogled podjetja z dejanskimi statistikami, strankami in računi;
 - strežniško iskanje, filtriranje in paginacija računov;
 - dodajanje fizične ali pravne osebe;
+- urejanje vseh poslovnih in kontaktnih podatkov stranke ter varen izbris s potrditvijo imena;
+- zaščita strank, povezanih z računi ali ponudbami, pred izbrisom poslovne zgodovine;
 - shranjevanje osnutka računa z delom, materialom, stroški, lokacijo in opombo;
 - naknadno urejanje vseh podatkov in postavk shranjenega osnutka;
 - posamezni materiali oziroma dodatni opisi kot alineje pod pripadajočo postavko;

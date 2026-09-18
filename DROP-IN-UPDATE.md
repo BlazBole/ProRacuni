@@ -1,3 +1,48 @@
+# ProRačuni 0.9.4 - urejanje in varen izbris strank
+
+Ta drop-in ohrani vse funkcije različice 0.9.3 ter zaključi produkcijsko upravljanje imenika strank.
+
+- na seznamu strank je dodan gumb `Uredi`;
+- urejati je mogoče vrsto stranke, ime oziroma naziv, davčno in matično številko, naslov, pošto, kraj, državo, e-pošto, telefon ter opombe;
+- ob spremembi fizične osebe v pravno ali obratno se neveljavna polja varno počistijo;
+- spremembe so vedno omejene na trenutno podjetje in ponovno avtorizirane v strežniški akciji;
+- izbris zahteva ponovni vnos natančnega prikazanega imena stranke;
+- stranko brez računov in ponudb je mogoče trajno izbrisati;
+- izbris stranke s povezanimi računi ali ponudbami je zavrnjen, da ostaneta poslovna in revizijska zgodovina ohranjeni;
+- ustvarjanje, urejanje in izbris stranke se beležijo v revizijski sledi;
+- uporabnik z vlogo samo za ogled ne vidi kontrol za dodajanje ali urejanje in ne more neposredno izvesti spremembe.
+
+Različica ne spreminja Prisma sheme in nima nove migracije. Po namestitvi v DEV izvedite:
+
+```powershell
+npm ci
+npm run db:generate
+npm run check:production
+```
+
+Za ročni preizkus ustvarite začasno stranko brez dokumentov, uredite vse podatke in jo izbrišite s potrditvijo imena. Nato odprite stranko z računom in preverite, da aplikacija izbris pravilno prepreči.
+
+# ProRačuni 0.9.3 - popolnoma odziven uporabniški vmesnik
+
+Ta drop-in ohrani vse funkcije različice 0.9.2 in izboljša uporabo na telefonu, tablici ter računalniku.
+
+- `Zadnji računi`, glavni seznam računov, ponudbe in postavke dokumentov se na telefonu prikažejo kot berljive kartice brez vodoravnega drsenja;
+- `Zahteva pozornost` in `Hitri dostop` pravilno prilagodita dolga besedila ter imata večje dotikalne površine;
+- urejevalnika računa in ponudbe nimata več fiksne mobilne širine 850 px, temveč označena odzivna polja;
+- glave strani, filtri, paginacija, obvestila, predogled dokumenta in navigacija se prilagodijo ozkim zaslonom;
+- izbris podjetja ima na telefonu dovolj odmika, celozaslonski potrditveni gumb in vnos, ki na iOS-u ne sproži neželenega približevanja;
+- dodani so regresijski testi za ključne mobilne postavitve in dotikalne kontrole.
+
+Različica ne spreminja Prisma sheme in nima nove migracije. Po namestitvi v DEV izvedite:
+
+```powershell
+npm ci
+npm run db:generate
+npm run check:production
+```
+
+Za ročni pregled preverite širine približno 375 px, 768 px in običajen namizni zaslon. V brskalnikovem Device Toolbar preverite nadzorno ploščo podjetja, seznam računov, ustvarjanje računa, predogled računa ter `Nastavitve podjetja -> Izbris podjetja`.
+
 # ProRačuni 0.9.2 - varen izbris podjetja
 
 Popravek paketa vključuje tudi Windows združljiv zagon integracijskih testov brez `npx.cmd` in prisilno ločen Compose projekt `proracuni-integration-tests`. Testno čiščenje ne more več odstraniti DEV baze ali Mailpita kot osirotelih vsebnikov.

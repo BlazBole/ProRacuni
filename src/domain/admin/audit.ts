@@ -65,6 +65,8 @@ export function auditActionLabel(action: string) {
     COMPANY_UPDATED: "Posodobljeno podjetje",
     COMPANY_DELETED: "Izbrisano podjetje",
     CLIENT_CREATED: "Ustvarjena stranka",
+    CLIENT_UPDATED: "Posodobljena stranka",
+    CLIENT_DELETED: "Izbrisana stranka",
     INVOICE_DRAFT_CREATED: "Ustvarjen osnutek računa",
     INVOICE_DRAFT_UPDATED: "Posodobljen osnutek računa",
     INVOICE_ISSUED: "Izdan račun",
@@ -85,6 +87,8 @@ export function auditActionLabel(action: string) {
     SYSTEM_COMPANY_CREATE_ERROR: "Napaka pri ustvarjanju podjetja",
     SYSTEM_COMPANY_UPDATE_ERROR: "Napaka pri posodobitvi podjetja",
     SYSTEM_COMPANY_DELETE_ERROR: "Napaka pri izbrisu podjetja",
+    SYSTEM_CLIENT_UPDATE_ERROR: "Napaka pri posodobitvi stranke",
+    SYSTEM_CLIENT_DELETE_ERROR: "Napaka pri izbrisu stranke",
     SYSTEM_INVOICE_PDF_ERROR: "Napaka pri izdelavi PDF računa",
     SYSTEM_QUOTE_PDF_ERROR: "Napaka pri izdelavi PDF ponudbe",
   };

@@ -71,14 +71,14 @@ export function QuoteEditor({ companyId, clients, place, numberPreview, today, v
       <div className="form-section-heading"><div><h2>Postavke ponudbe</h2><p>Vnesite ponujene storitve, material ali druge stroške.</p></div></div>
       <div className="line-list">{lines.map((line, index) => <div className="line-item" key={line.id}>
         <div className="line-row">
-          <span className="line-number">{index + 1}</span>
-          <select aria-label="Vrsta postavke" value={line.type} onChange={(event) => updateLine(line.id, "type", event.target.value)}><option value="SERVICE">Storitev</option><option value="MATERIAL">Material</option><option value="EXPENSE">Strošek</option><option value="OTHER">Drugo</option></select>
-          <input aria-label="Opis" value={line.description} onChange={(event) => updateLine(line.id, "description", event.target.value)} required />
-          <input aria-label="Količina" type="number" min="0.0001" step="0.0001" value={line.quantity} onChange={(event) => updateLine(line.id, "quantity", event.target.value)} />
-          <input aria-label="Enota" value={line.unit} onChange={(event) => updateLine(line.id, "unit", event.target.value)} />
-          <input aria-label="Cena" type="number" min="0" step="0.01" value={line.price} onChange={(event) => updateLine(line.id, "price", event.target.value)} />
-          <strong>{euroFormatter.format(line.quantity * line.price)}</strong>
-          <button type="button" aria-label="Odstrani postavko" disabled={lines.length === 1} onClick={() => setLines((current) => current.filter((item) => item.id !== line.id))}><Trash2 size={17} /></button>
+          <span className="line-number">Postavka {index + 1}</span>
+          <label className="line-field line-type"><span>Vrsta</span><select aria-label="Vrsta postavke" value={line.type} onChange={(event) => updateLine(line.id, "type", event.target.value)}><option value="SERVICE">Storitev</option><option value="MATERIAL">Material</option><option value="EXPENSE">Strošek</option><option value="OTHER">Drugo</option></select></label>
+          <label className="line-field line-description"><span>Opis</span><input aria-label="Opis" value={line.description} onChange={(event) => updateLine(line.id, "description", event.target.value)} required /></label>
+          <label className="line-field"><span>Količina</span><input aria-label="Količina" type="number" min="0.0001" step="0.0001" value={line.quantity} onChange={(event) => updateLine(line.id, "quantity", event.target.value)} /></label>
+          <label className="line-field"><span>Enota</span><input aria-label="Enota" value={line.unit} onChange={(event) => updateLine(line.id, "unit", event.target.value)} /></label>
+          <label className="line-field"><span>Cena</span><input aria-label="Cena" type="number" min="0" step="0.01" value={line.price} onChange={(event) => updateLine(line.id, "price", event.target.value)} /></label>
+          <div className="line-total"><span>Skupaj</span><strong>{euroFormatter.format(line.quantity * line.price)}</strong></div>
+          <button className="line-remove" type="button" aria-label="Odstrani postavko" disabled={lines.length === 1} onClick={() => setLines((current) => current.filter((item) => item.id !== line.id))}><Trash2 size={17} /></button>
         </div>
         <label className="line-notes"><span>{line.type === "MATERIAL" ? "Materiali (vsak material v svojo vrstico)" : "Podrobnosti postavke (neobvezno)"}</span><textarea aria-label="Podrobnosti postavke" rows={2} value={line.notes} onChange={(event) => updateLine(line.id, "notes", event.target.value)} placeholder={line.type === "MATERIAL" ? "PVC panel\nSilikon\nRozeta" : "Vsako podrobnost vnesite v svojo vrstico"} /></label>
       </div>)}</div>
