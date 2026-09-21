@@ -13,7 +13,7 @@
     "build": "next build",
     "start": "node .next/standalone/server.js",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "npm run typegen && tsc --noEmit",
     "test": "npm run test:unit",
     "test:unit": "node --import tsx --test tests/*.test.ts",
     "test:integration": "node scripts/run-integration-tests.mjs",
@@ -32,7 +32,8 @@
     "pdf:sample": "node --import tsx scripts/render-sample-invoice.ts",
     "pdf:sample-quote": "node --import tsx scripts/render-sample-quote.ts",
     "admin:grant": "node --import tsx scripts/manage-platform-admin.ts grant",
-    "admin:revoke": "node --import tsx scripts/manage-platform-admin.ts revoke"
+    "admin:revoke": "node --import tsx scripts/manage-platform-admin.ts revoke",
+    "typegen": "next typegen"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.1",
