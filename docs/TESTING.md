@@ -46,3 +46,16 @@ Datoteka `.github/workflows/ci.yml` izvede ista ključna preverjanja ob vsakem p
 ## Kaj ostaja ročno
 
 Pred pomembno izdajo ročno preverite še dejanski prejem e-pošte prek produkcijskega SMTP, videz ključnih strani v brskalniku, PDF račun in ponudbo ter UPN QR z bančno aplikacijo. Polnega brskalniškega E2E ogrodja trenutno namenoma ni, ker bi glede na velikost aplikacije prineslo več vzdrževanja kot koristi; smiselno ga bo dodati, ko bodo glavni uporabniški tokovi stabilni.
+
+## Preizkus backupa in obnove (0.9.5)
+
+```powershell
+npm run backup:test
+```
+
+Potreben je Docker. Test uporabi unikaten Compose projekt, dve začasni
+PostgreSQL 17 bazi in svoje volumne. Preveri celotne migracije, snapshot ob
+sočasni spremembi, dump, obnovo podatkov in datotek ter napake pri kopiranju.
+Vključi tudi hitre teste urnika, hrambe, integritete in izolacije okolij.
+DEV in LIVE baza se ne uporabljata. Test je dodan tudi v GitHub Actions.
+Podrobnosti in razlika med `backup:verify` in preizkusom obnove: [BACKUPS.md](BACKUPS.md).

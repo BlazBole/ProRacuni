@@ -1,0 +1,57 @@
+# Completely isolated test project. The runner forces a unique project name.
+services:
+  test-database:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: backup_test
+      POSTGRES_USER: backup_test
+      POSTGRES_PASSWORD: backup-test-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U backup_test -d backup_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  test-restore:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: backup_restore
+      POSTGRES_USER: backup_test
+      POSTGRES_PASSWORD: backup-test-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U backup_test -d backup_restore"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  test-backup:
+    build:
+      context: .
+      dockerfile: deploy/backup.Dockerfile
+    environment:
+      PGHOST: test-database
+      PGPORT: 5432
+      PGDATABASE: backup_test
+      PGUSER: backup_test
+      PGPASSWORD: backup-test-only
+      BACKUP_ENVIRONMENT: backup-test
+      BACKUP_KEEP_AUTO: 2
+    volumes:
+      - backup_test_data:/backups
+      - backup_test_uploads:/uploads
+      - ./prisma/migrations:/migrations:ro
+      - ./tests/backup:/tests:ro
+    depends_on:
+      test-database:
+        condition: service_healthy
+      test-restore:
+        condition: service_healthy
+    entrypoint: ["python3", "/tests/test_restore.py"]
+
+volumes:
+  backup_test_data:
+  backup_test_uploads:

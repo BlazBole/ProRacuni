@@ -8,4 +8,6 @@ data
 legacy-data
 legacy-reference
 tmp
+backups
+database-backups
 npm-debug.log*

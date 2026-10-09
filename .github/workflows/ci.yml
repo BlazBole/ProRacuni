@@ -70,3 +70,6 @@ jobs:
 
       - name: Produkcijska gradnja
         run: npm run build
+
+      - name: Izdelava in obnova varnostne kopije v ločenih testnih bazah
+        run: npm run backup:test

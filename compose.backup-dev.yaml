@@ -1,0 +1,11 @@
+# npm run backup:* includes this override automatically for NODE_ENV=development.
+# DEV Next.js writes to a host directory; LIVE writes to the uploads volume.
+services:
+  backup:
+    volumes:
+      - type: bind
+        source: ${FILE_STORAGE_PATH:-./data/uploads}
+        target: /uploads
+        read_only: true
+        bind:
+          create_host_path: true

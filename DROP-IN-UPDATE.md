@@ -1,3 +1,39 @@
+# ProRačuni 0.9.5 - samodejne varnostne kopije
+
+Ta drop-in dodaja Docker storitev za backupe na Windows localhostu in Linux VPS-u.
+Izdeluje celotno kopijo PostgreSQL baze in vseh datotek, ki jih uporablja isto
+stanje baze. Privzeti interval je 24 ur, hramba pa 30 uspešnih samodejnih kopij.
+Ročne in predposodobitvene kopije se ne čistijo samodejno.
+
+- ločeni mapi za DEV in LIVE;
+- isti snapshot za podatke baze in seznam datotek;
+- preverjanje velikosti in SHA-256 datotek;
+- objava kopije šele po uspešni izdelavi;
+- urnik se ohrani po izklopu, spanju ali ponovnem zagonu;
+- neuspešne kopije se ponovijo, hkratni backupa sta preprečena;
+- ročni ukazi `npm run backup`, `backup:pre-update`, `backup:start`, `backup:status`, `backup:verify`;
+- preizkus dejanske obnove v dveh ločenih testnih PostgreSQL bazah: `npm run backup:test`.
+
+Ni nove Prisma migracije. `.env` ni vključena; dodajte nastavitve iz
+[docs/BACKUPS.md](docs/BACKUPS.md).
+
+Najprej prekopirajte vsebino mape `proracuni` iz ZIP-a v DEV, nato izvedite:
+
+```powershell
+npm ci
+npm run backup:test
+npm run check:production
+```
+
+Natančna navodila za DEV, prvo namestitev v LIVE in poznejši VPS so v
+[docs/BACKUPS.md](docs/BACKUPS.md). Backup storitev se prvič vključi z
+`npm run backup:start`; za vsakokratni LIVE zagon dodajte `COMPOSE_PROFILES=backup`.
+V DEV uporabljajte npm ukaze, ki vključijo lokalno mapo datotek.
+
+Kopije se shranjujejo na gostitelju. Zunanji prenos/šifriranje ter varna kopija
+LIVE `.env` se uredijo posebej. Pred prvo posodobitvijo LIVE uporabite dosedanji
+`.dump` postopek, nato lahko uporabljate `npm run backup:pre-update`.
+
 # ProRačuni 0.9.4 - urejanje in varen izbris strank
 
 Ta drop-in ohrani vse funkcije različice 0.9.3 ter zaključi produkcijsko upravljanje imenika strank.

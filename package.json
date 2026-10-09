@@ -1,6 +1,6 @@
 {
   "name": "proracuni",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "private": true,
   "allowScripts": {
     "@prisma/engines@7.10.0": true,
@@ -33,7 +33,15 @@
     "pdf:sample-quote": "node --import tsx scripts/render-sample-quote.ts",
     "admin:grant": "node --import tsx scripts/manage-platform-admin.ts grant",
     "admin:revoke": "node --import tsx scripts/manage-platform-admin.ts revoke",
-    "typegen": "next typegen"
+    "typegen": "next typegen",
+    "backup": "node scripts/manage-backups.mjs once",
+    "backup:pre-update": "node scripts/manage-backups.mjs pre-update",
+    "backup:start": "node scripts/manage-backups.mjs start",
+    "backup:stop": "node scripts/manage-backups.mjs stop",
+    "backup:status": "node scripts/manage-backups.mjs status",
+    "backup:verify": "node scripts/manage-backups.mjs verify",
+    "backup:logs": "node scripts/manage-backups.mjs logs",
+    "backup:test": "node scripts/test-backups.mjs"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.1",
@@ -44,7 +52,7 @@
     "iconv-lite": "^0.7.3",
     "lucide-react": "^1.46.0",
     "mysql2": "^3.24.4",
-    "next": "16.3.5",
+    "next": "16.4.0",
     "next-themes": "^0.4.6",
     "nodemailer": "^10.0.10",
     "pdfkit": "^0.20.2",
@@ -64,10 +72,18 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.5",
+    "eslint-config-next": "16.4.0",
     "prisma": "^7.10.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.13",
     "typescript": "^5"
+  },
+  "overrides": {
+    "prisma": {
+      "mysql2": "3.24.4"
+    },
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.0"
+    }
   }
 }

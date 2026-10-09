@@ -270,6 +270,11 @@ fix: correct invoice total calculation
 docs: expand local environment workflow
 ```
 
+## Samodejne kopije od različice 0.9.5
+
+Nastavite jih po [BACKUPS.md](BACKUPS.md). Kopije ostanejo ločene po Compose
+projektu. DEV uporablja lokalno mapo datotek, LIVE pa Docker uploads volume.
+
 ## Promocija `develop` v LOCAL LIVE
 
 Promocijo izvedite šele, ko sprememba v DEV deluje in so vsa preverjanja uspešna.
@@ -287,7 +292,12 @@ git push origin develop
 
 ### 2. Izdelajte varnostno kopijo LIVE baze
 
-Varnostne kopije hranite zunaj Git worktree-a:
+Če je v LIVE že nameščena različica 0.9.5, najprej izvedite
+`npm run backup:pre-update` in počakajte na uspešen rezultat. Ukaz kopira bazo
+in njene datoteke; samodejno čiščenje te kopije ne odstrani.
+
+Za prvo namestitev 0.9.5 oziroma dosedanji ročni postopek uporabite spodnje
+ukaze. Varnostne kopije hranite zunaj Git worktree-a:
 
 ```powershell
 cd C:\Users\blazb\Documents\LocalProjects\ProRacuni\proracuni-live

@@ -23,6 +23,9 @@
 /data/
 /tmp/
 /backups/
+/database-backups/
+__pycache__/
+*.pyc
 
 # misc
 .DS_Store

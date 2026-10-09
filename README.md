@@ -2,7 +2,7 @@
 
 Produkcijsko usmerjeno ogrodje računovodske aplikacije za manjša slovenska podjetja, ki niso zavezanci za DDV. Uporabniški vmesnik je slovenski, koda in podatkovni model pa sta poenotena v angleščini.
 
-Različica 0.9.4 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, varno obnovitev in spremembo gesla, profil računovodje, podatkovno podprte seje, delovno ploščo računovodje, urejanje in varen izbris podjetij, popolno urejanje ter varen izbris neuporabljenih strank, filtriranje računov, sledljive ponudbe, računovodska obvestila, napredno interaktivno statistiko, ločen varen administratorski center, razširjen nabor produkcijskih testov ter popolnoma odziven vmesnik za telefon, tablico in računalnik.
+Različica 0.9.5 vsebuje delujočo registracijo in prijavo z obvezno e-poštno MFA kodo, varno obnovitev in spremembo gesla, profil računovodje, podatkovno podprte seje, delovno ploščo računovodje, urejanje in varen izbris podjetij, popolno urejanje ter varen izbris neuporabljenih strank, filtriranje računov, sledljive ponudbe, računovodska obvestila, napredno interaktivno statistiko, ločen varen administratorski center, razširjen nabor produkcijskih testov ter popolnoma odziven vmesnik za telefon, tablico in računalnik.
 
 ## Tehnologije
 
@@ -133,10 +133,17 @@ docker compose --profile production up --build -d
 
 DNS zapis domene mora kazati na strežnik, vrata 80 in 443 morajo biti odprta, aplikacijskih vrat 3000 pa ne izpostavljajte internetu. Caddy sam pridobi in obnavlja TLS certifikat. Za Raspberry Pi uporabite 64-bitni Raspberry Pi OS; uporabljene slike imajo `arm64` različice.
 
+## Samodejne varnostne kopije
+
+Različica 0.9.5 dodaja prenosljivo Docker backup storitev za localhost in VPS,
+ločene kopije DEV/LIVE, preverjanje datotek in preizkus obnove. Namestitev in
+ukazi so v [navodilih za backupe](docs/BACKUPS.md).
+
 ## Struktura in naslednji koraki
 
 - [Arhitektura](docs/ARCHITECTURE.md)
 - [DEV in LOCAL LIVE okolje](docs/LOCAL-ENVIRONMENTS.md)
+- [Samodejne varnostne kopije](docs/BACKUPS.md)
 - [Obvestila računovodje](docs/NOTIFICATIONS.md)
 - [Statistika in pomen metrik](docs/ANALYTICS.md)
 - [Administratorski center](docs/ADMIN-CENTER.md)

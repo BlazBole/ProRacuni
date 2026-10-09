@@ -70,6 +70,48 @@ services:
     security_opt:
       - no-new-privileges:true
 
+  backup:
+    profiles: ["backup"]
+    build:
+      context: .
+      dockerfile: deploy/backup.Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      PGHOST: database
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGCONNECT_TIMEOUT: 15
+      BACKUP_ENVIRONMENT: ${COMPOSE_PROJECT_NAME:-proracuni}
+      BACKUP_INTERVAL_HOURS: ${BACKUP_INTERVAL_HOURS:-24}
+      BACKUP_KEEP_AUTO: ${BACKUP_KEEP_AUTO:-30}
+    volumes:
+      - type: bind
+        source: ${BACKUP_DIRECTORY:-../database-backups}
+        target: /backups
+        bind:
+          create_host_path: true
+      - type: volume
+        source: uploads
+        target: /uploads
+        read_only: true
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "/opt/proracuni-backup/backup.py", "health"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 30m
+    stop_grace_period: 2m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
   mailpit:
     image: axllent/mailpit:latest
     profiles: ["development"]
