@@ -119,10 +119,6 @@ function formatDate(date: Date) {
   return `${date.getUTCDate()}. ${String(date.getUTCMonth() + 1).padStart(2, "0")}. ${date.getUTCFullYear()}`;
 }
 
-function formatUpnDate(date: Date) {
-  return `${String(date.getUTCDate()).padStart(2, "0")}.${String(date.getUTCMonth() + 1).padStart(2, "0")}.${date.getUTCFullYear()}`;
-}
-
 function formatAmount(value: number) {
   return new Intl.NumberFormat("sl-SI", {
     minimumFractionDigits: 2,
@@ -313,7 +309,7 @@ function createUpnQr(data: InvoicePdfData): Encoded | null {
     amount: data.invoice.total,
     purposeCode: "OTHR",
     purpose: `${isQuote ? "Plačilo predračuna" : "Plačilo računa"} ${data.invoice.number}`,
-    dueDate: formatUpnDate(data.invoice.validUntil ?? data.invoice.dueDate),
+    dueDate: "",
     recipientIban: data.issuer.iban,
     recipientReference: "SI99",
     recipientName: data.issuer.name,
